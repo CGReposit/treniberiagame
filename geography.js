@@ -1,10 +1,10 @@
 // Station coordinates in decimal degrees. Label positions never move the station itself.
 const stations = [
-  {"id":"madrid","name":"Madrid","region":"Comunidad de Madrid","lat":40.4168,"lon":-3.7038,"label":"E"},
+  {"id":"madrid","name":"Madrid","region":"Comunidad de Madrid","lat":40.4168,"lon":-3.7038,"label":"W"},
   {"id":"barcelona","name":"Barcelona","region":"Cataluña","lat":41.3874,"lon":2.1686,"label":"E"},
   {"id":"lisboa","name":"Lisboa","region":"Área Metropolitana de Lisboa","lat":38.7223,"lon":-9.1393,"label":"W"},
   {"id":"valencia","name":"Valencia","region":"Comunitat Valenciana","lat":39.4699,"lon":-0.3763,"label":"E"},
-  {"id":"bilbao","name":"Bilbao","region":"País Vasco","lat":43.263,"lon":-2.935,"label":"E"},
+  {"id":"bilbao","name":"Bilbao","region":"País Vasco","lat":43.263,"lon":-2.935,"label":"S"},
   {"id":"a-coruna","name":"A Coruña","region":"Galicia","lat":43.3623,"lon":-8.4115,"label":"E"},
   {"id":"malaga","name":"Málaga","region":"Andalucía","lat":36.7213,"lon":-4.4214,"label":"E"},
   {"id":"sevilla","name":"Sevilla","region":"Andalucía","lat":37.3891,"lon":-5.9845,"label":"W"},
@@ -12,7 +12,7 @@ const stations = [
   {"id":"cordoba","name":"Córdoba","region":"Andalucía","lat":37.8882,"lon":-4.7794,"label":"E"},
   {"id":"girona","name":"Girona","region":"Cataluña","lat":41.9794,"lon":2.8214,"label":"N"},
   {"id":"zaragoza","name":"Zaragoza","region":"Aragón","lat":41.6488,"lon":-0.8891,"label":"W"},
-  {"id":"zamora","name":"Zamora","region":"Castilla y León","lat":41.5033,"lon":-5.7446,"label":"N"},
+  {"id":"zamora","name":"Zamora","region":"Castilla y León","lat":41.5033,"lon":-5.7446,"label":"W"},
   {"id":"segovia","name":"Segovia","region":"Castilla y León","lat":40.9429,"lon":-4.1088,"label":"W"},
   {"id":"toledo","name":"Toledo","region":"Castilla-La Mancha","lat":39.8628,"lon":-4.0273,"label":"E"},
   {"id":"castellon","name":"Castellón","region":"Comunitat Valenciana","lat":39.9864,"lon":-0.0513,"label":"E"},
@@ -23,8 +23,19 @@ const stations = [
   {"id":"lleida","name":"Lleida","region":"Cataluña","lat":41.6176,"lon":0.62,"label":"N"},
   {"id":"porto","name":"Porto","region":"Norte, Portugal","lat":41.1579,"lon":-8.6291,"label":"W"},
   {"id":"faro","name":"Faro","region":"Algarve, Portugal","lat":37.0194,"lon":-7.9304,"label":"S"},
-  {"id":"badajoz","name":"Badajoz","region":"Extremadura","lat":38.8794,"lon":-6.9707,"label":"E"},
-  {"id":"caceres","name":"Cáceres","region":"Extremadura","lat":39.4753,"lon":-6.3724,"label":"E"}
+  {"id":"badajoz","name":"Badajoz","region":"Extremadura","lat":38.8794,"lon":-6.9707,"label":"W"},
+  {"id":"caceres","name":"Cáceres","region":"Extremadura","lat":39.4753,"lon":-6.3724,"label":"E"},
+  {"id":"guadalajara","name":"Guadalajara","region":"Castilla-La Mancha","lat":40.6344,"lon":-3.1625,"label":"E"},
+  {"id":"murcia","name":"Murcia","region":"Región de Murcia","lat":37.9844,"lon":-1.1286,"label":"E"},
+  {"id":"leon","name":"León","region":"Castilla y León","lat":42.5992,"lon":-5.5669,"label":"W"},
+  {"id":"valladolid","name":"Valladolid","region":"Castilla y León","lat":41.6522,"lon":-4.7231,"label":"N"},
+  {"id":"san-sebastian","name":"San Sebastián–Donosti","region":"País Vasco","lat":43.3172,"lon":-1.9819,"label":"E"},
+  {"id":"albacete","name":"Albacete","region":"Castilla-La Mancha","lat":38.9958,"lon":-1.8558,"label":"E"},
+  {"id":"almeria","name":"Almería","region":"Andalucía","lat":36.8383,"lon":-2.4672,"label":"E"},
+  {"id":"burgos","name":"Burgos","region":"Castilla y León","lat":42.3411,"lon":-3.7042,"label":"E"},
+  {"id":"merida","name":"Mérida","region":"Extremadura","lat":38.9173,"lon":-6.3399,"label":"E"},
+  {"id":"ciudad-real","name":"Ciudad Real","region":"Castilla-La Mancha","lat":38.9864,"lon":-3.9311,"label":"S"},
+  {"id":"cuenca","name":"Cuenca","region":"Castilla-La Mancha","lat":40.0767,"lon":-2.1314,"label":"E"}
 ];
 
 // Natural Earth, 1:50m. Mainland sections in [longitude, latitude] order.

@@ -86,16 +86,16 @@ function createAtlas({ stations, geography }) {
       [292,173,.76],[320,164,.94],[350,170,.67],[378,157,1.05],[414,162,.78],
       [451,151,.84],[476,154,.55],[793,188,.62],[821,197,.88],[855,205,1.1],
       [888,210,.77],[918,214,.92],[947,215,.54],[1018,238,.67],[1040,237,.82],
-      [341,445,.73],[371,431,.95],[399,423,.65],[421,413,.52],[527,417,.58],
-      [682,374,.66],[705,396,.92],[731,410,.62],[757,438,.71],
-      [569,824,.57],[658,843,.52],[691,844,.74]
+      [341,445,.73],[371,431,.95],[399,423,.65],[421,413,.52],[517,413,.48],
+      [682,374,.66],[705,370,.92],[731,380,.62],[757,376,.71],
+      [569,824,.57],[647,837,.52],[666,840,.56]
     ];
     const forests = [
       [184,179,1.3],[259,207],[331,243,.85],[497,207],[555,150,.9],[622,202,.8],
-      [705,180],[790,232,.88],[1063,277,.65],[644,325],[264,304],[204,397,.85],
-      [428,375,.71],[484,472],[280,502,.66],[195,559],[202,679],[272,724,.83],
-      [369,671],[479,661,.87],[537,624,.85],[633,572],[707,512,.83],
-      [823,426,.92],[758,642,.9],[789,729,.8],[510,785,.66],[445,835,.9]
+      [730,194],[790,232,.88],[1063,277,.65],[628,356],[252,286],[204,397,.85],
+      [416,375,.71],[453,496],[280,502,.66],[195,559],[202,679],[272,724,.83],
+      [369,671],[461,673,.87],[547,553,.85],[676,623,.75],[804,536,.83],
+      [850,425,.85],[745,666,.9],[769,751,.8],[510,785,.66],[445,835,.9]
     ];
     return `<defs>
       <linearGradient id="ocean" x2="0.35" y2="1">
@@ -161,7 +161,7 @@ function createAtlas({ stations, geography }) {
     </g>
     <g text-anchor="middle" font-family="Verdana, sans-serif" font-weight="bold">
       <g fill="#255337" opacity=".64" font-size="24" letter-spacing="7">
-        <text x="590" y="249">ESPAÑA</text>
+        <text x="675" y="555">ESPAÑA</text>
         <text transform="translate(250 444) rotate(-79)" font-size="19" letter-spacing="4">PORTUGAL</text>
       </g>
       <g fill="#c6f4fc" font-size="19" opacity=".82" letter-spacing="4">
@@ -186,7 +186,7 @@ function createAtlas({ stations, geography }) {
       const [dx,dy,anchor] = offsets[station.label];
       const side = station.label === 'W' ? -1 : 1;
       const labelX = station.id === 'barcelona' ? 18 : dx;
-      const nameWidth = Math.min(175, station.name.length * 15 + 8);
+      const nameWidth = station.name.length * 15 + 8;
       const hitX = anchor === 'middle' ? -nameWidth/2 : side > 0 ? 14 : -14-nameWidth;
       return `<g data-city="${station.id}" class="city" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${station.name}">
         <circle r="26" fill="#fff" opacity="0"/>

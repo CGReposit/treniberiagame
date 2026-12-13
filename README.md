@@ -9,10 +9,10 @@
   · <a href="#the-fleet">Fleet guide</a>
 </p>
 
-You start with €1,450, one Cercanías train and a line between Madrid and Segovia. Will you head west through Cáceres and Badajoz to Lisboa, or cross the Ebro valley to Barcelona? Carry passengers and freight to finance a network of **25 cities across Spain and Portugal**.
+You start with €1,450, one Cercanías train and a line between Madrid and Segovia. Extend the line north through Valladolid to León, head east through Guadalajara to Zaragoza, or follow the Guadiana from Mérida to Badajoz on your way to Lisboa. Carry passengers and freight to finance a network of **36 cities across Spain and Portugal**.
 
 <p align="center">
-  <img src="docs/network.svg" width="800" alt="The starting network of Iberia Rail Co. The Madrid–Segovia railway is open and 23 other cities are ready for expansion.">
+  <img src="docs/network.svg" width="800" alt="The starting network of Iberia Rail Co. The Madrid–Segovia railway is open and 34 other cities are ready for expansion.">
 </p>
 
 ## Your first line
@@ -51,4 +51,8 @@ The network is yours to design. Routes, travel times, capacities and prices are 
 
 The game is a static site. For GitHub Pages, select **Settings → Pages → Deploy from a branch**, then choose **main** and **/(root)**. To refresh the illustration after a map change, run `node scripts/preview.cjs` from the repository root. Node is only needed to regenerate the illustration.
 
-Geographic data comes from [Natural Earth](https://www.naturalearthdata.com/), using its public domain [country boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson) and [river lines](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_rivers_lake_centerlines.geojson) at 1:50 million scale. The game uses a mainland extract with a small adjustment at the Tagus estuary. The illustrated hills and trees are decorative.
+## Map sources
+
+The map uses [Natural Earth](https://www.naturalearthdata.com/) public domain [country boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson) and [river lines](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_rivers_lake_centerlines.geojson) at 1:50 million scale. The game uses a mainland extract with a small adjustment at the Tagus estuary. The illustrated hills and trees are decorative.
+
+Station markers represent cities. Coordinate references include the [Instituto Geográfico Nacional](https://www.ign.es/web/resources/acercaDe/libDigPub/Anuario2027.pdf#page=162) for Spanish provincial capitals and the [Museo Nacional de Arte Romano](https://www.cultura.gob.es/mnromano/en/actividades/iconab/la-ciudad.html) for Mérida.

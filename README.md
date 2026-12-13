@@ -4,18 +4,23 @@
 <h1 align="center">Iberia Rail Co.</h1>
 <p align="center"><strong>A railway management game set on the Iberian Peninsula</strong></p>
 <p align="center">
-  <a href="https://github.com/CGReposit/railtraingameiberia/raw/refs/heads/main/Iberia-Rail-Co-GitHub-Export.zip"><strong>Download the game</strong></a>
+  <a href="https://github.com/CGReposit/treniberiagame/raw/refs/heads/main/Iberia-Rail-Co-GitHub-Export.zip"><strong>Download the game</strong></a>
+  · <a href="#network-map">Network map</a>
   · <a href="#your-first-trip">How to play</a>
   · <a href="#the-fleet">Fleet guide</a>
 </p>
 
-You start with €1,450, one train and three **Madrid Cercanías** lines. From Madrid you can carry passengers directly to **Segovia**, **Guadalajara** or **Toledo**. Reinvest the fares to open stations, lay track and reach all **44 cities across Spain and Portugal**.
+Start with €1,450 and one Cercanías train. Reinvest your earnings from passenger and freight jobs to connect **44 cities across Spain and Portugal**.
+
+## Network map
+
+[![Map of 44 cities on the Iberian Peninsula. Three red lines connect Madrid to Segovia, Guadalajara and Toledo.](docs/network.png)](docs/network.svg)
+
+**Red tracks** show your starting Cercanías routes from **Madrid** to **Segovia**, **Guadalajara** and **Toledo**. The **40 grey markers** show stations you can unlock.
+
+[Open the full-size map](docs/network.svg)
 
 Head north through Valladolid and León to Oviedo and Gijón, link Porto to Vigo and Compostela, or extend your railway south from Sevilla to Cádiz.
-
-<p align="center">
-  <img src="docs/network.svg" width="800" alt="Madrid has direct lines to Segovia, Guadalajara and Toledo. The other 40 cities are available for expansion.">
-</p>
 
 ## Your first trip
 
@@ -51,7 +56,14 @@ The network is yours to design. Routes, travel times, capacities and prices are 
 | [geography.js](geography.js) | Station coordinates, coastlines, borders and rivers |
 | [map.js](map.js) | Map projection, pixel art, track routing and train movement |
 
-The game is a static site. For GitHub Pages, select **Settings → Pages → Deploy from a branch**, then choose **main** and **/(root)**. To refresh the illustration after a map change, run `node scripts/preview.cjs` from the repository root. Node is only needed to regenerate the illustration.
+The game is a static site. For GitHub Pages, select **Settings → Pages → Deploy from a branch**, then choose **main** and **/(root)**.
+
+To refresh both maps after a change, run these commands from the repository root with Node.js and Inkscape installed.
+
+```sh
+node scripts/preview.cjs
+inkscape docs/network.svg --export-width=1600 --export-filename=docs/network.png
+```
 
 ## Map sources
 

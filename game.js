@@ -7,17 +7,17 @@
   const key = (a,b) => [a,b].sort().join('/');
   const euro = n => '€' + n.toLocaleString('en-GB');
   const services = [
-    {id:'cercanias',name:'Cercanías',subtitle:'Commuter rail',icon:'🚈',cost:0,speed:82,capacity:4,color:'#d64d42',about:'Commuter service for short runs, included with your first line.'},
+    {id:'cercanias',name:'Cercanías',subtitle:'Commuter rail',icon:'🚈',cost:0,speed:82,capacity:4,color:'#d64d42',about:'Your starting train serves Segovia, Guadalajara and Toledo from Madrid.'},
     {id:'renfe',name:'Renfe Regional',subtitle:'Regional service',icon:'🚆',cost:680,speed:112,capacity:5,color:'#245e87',about:'A dependable all-rounder for connecting regional stations.'},
     {id:'ave',name:'Renfe AVE',subtitle:'High-speed rail',icon:'🚄',cost:1450,speed:205,capacity:5,color:'#303b4f',about:'Fast intercity service. Higher purchase cost, shorter journeys.'},
     {id:'ouigo',name:'OUIGO',subtitle:'High-speed service',icon:'🚄',cost:1190,speed:190,capacity:4,color:'#db4e9a',about:'A compact high-speed train for lighter loads.'},
     {id:'iryo',name:'iryo',subtitle:'Premium high-speed',icon:'🚄',cost:1780,speed:220,capacity:6,color:'#8d56aa',about:'Premium speed and the largest passenger capacity in the fleet.'}
   ];
   const initial = {
-    cash: 1450, owned:['madrid','segovia'], tracks:[['madrid','segovia']],
+    cash: 1450, owned:[], tracks:[],
     trains:[{id:'train-1',service:'cercanias',name:'Civia 465',busy:false}],
     jobs:[], trip:null, selectedCity:null, buildMode:false, buildOrigin:null,
-    delivered:0, year:1, logTitle:'The Madrid–Segovia line is open',logCopy:'Dispatch your first passenger or freight train.'
+    delivered:0, year:1, logTitle:'Madrid Cercanías is open',logCopy:'Choose your first trip to Segovia, Guadalajara or Toledo.'
   };
 
   const service = id => services.find(s => s.id === id);
@@ -62,28 +62,45 @@
     return paths;
   }
   const connected = () => [...routesFrom('madrid').keys()];
+  function openCercanias() {
+    if (state.madridCercaniasOpen) return;
+    const firstRun = !state.delivered && !state.trip && state.owned.length <= 2 && state.trains.length === 1;
+    // Merge the three starting lines into older games without charging twice or interrupting a trip.
+    for (const [hub,stop] of madridCercanias) {
+      for (const id of [hub,stop]) if (!state.owned.includes(id)) state.owned.push(id);
+      if (!links(hub).includes(stop)) state.tracks.push([hub,stop]);
+    }
+    if (firstRun) {
+      log(initial.logTitle,initial.logCopy);
+      state.jobs = madridCercanias.map(([hub,stop],i) => makeJob(hub,stop,true,i+2));
+    }
+    state.madridCercaniasOpen = true;
+  }
+  function makeJob(origin,destination,passenger,units) {
+    const km = distance(origin,destination);
+    const freight = ['mail','produce','machinery','post'];
+    const load = passenger ? (units===1 ? '1 passenger' : units+' passengers')
+      : units+' × '+freight[Math.floor(Math.random()*freight.length)];
+    return {id:'job-'+Math.random().toString(36).slice(2),origin,destination,km,
+      kind:passenger?'passenger':'cargo',load,units,reward:Math.round(75+km*.21+(passenger?28:0))};
+  }
   function offerJobs() {
     if (state.jobs.length >= 3) return;
     const cities = connected(), available = [];
     for (const a of cities) for (const b of cities) {
       if (a !== b && !state.jobs.some(job => job.origin === a && job.destination === b)) available.push([a,b]);
     }
-    const freight = ['mail','produce','machinery','post'];
     while (state.jobs.length < 3 && available.length) {
       const index = Math.floor(Math.random()*available.length);
       const [origin,destination] = available.splice(index,1)[0];
-      const km = distance(origin,destination);
       const passenger = Math.random() < .55;
       const units = 1+Math.floor(Math.random()*Math.min(6,Math.max(...state.trains.map(t => service(t.service).capacity))));
-      const goods = freight[Math.floor(Math.random()*freight.length)];
-      const load = passenger ? (units===1 ? '1 passenger' : units+' passengers') : `${units} × ${goods}`;
-      state.jobs.push({id:'job-'+Math.random().toString(36).slice(2),origin,destination,km,
-        kind:passenger?'passenger':'cargo', load,units, reward:Math.round(75+km*.21+(passenger?28:0))});
+      state.jobs.push(makeJob(origin,destination,passenger,units));
     }
   }
 
   let tab = 'jobs';
-  const atlas = createAtlas({stations, geography}).mount($('map'), chooseCity);
+  const atlas = createAtlas({stations, geography, madridCercanias}).mount($('map'), chooseCity);
   function chooseCity(id) {
     state.selectedCity = id;
     if (!state.buildMode || !state.owned.includes(id)) {
@@ -317,7 +334,7 @@
   };
   const modal = $('modal-backdrop');
   $('map-help').onclick = () => {
-    $('modal-copy').innerHTML = `<p>Your first line connects <b>Madrid and Segovia</b>. Choose a delivery in Dispatch to start earning fares.</p>
+    $('modal-copy').innerHTML = `<p>Your <b>Madrid Cercanías</b> network starts with direct lines to Segovia, Guadalajara and Toledo. Choose your first passenger trip in Dispatch.</p>
       <p>Click a city or its name and open a station. Choose a second open station to build a track. For two existing stations, use <b>Build track</b> first.</p>
       <p>Use <b>+</b> and drag to explore. Press <b>Fit</b> or Escape on the map to see the whole peninsula.</p>
       <p>Buy trains in <b>Fleet</b> and select one in <b>Dispatch</b>. Each passenger or freight unit needs one slot. One delivery runs at a time.</p>`;
@@ -331,6 +348,7 @@
     if (modal.classList.contains('show') && e.key === 'Escape') closeHelp();
   });
   window.addEventListener('pagehide',save);
+  openCercanias();
   render();
   setInterval(tick,100);
 })();

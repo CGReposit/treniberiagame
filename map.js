@@ -1,5 +1,5 @@
 // A single projection keeps the rendered landscape, stops and rolling stock aligned.
-function createAtlas({ stations, geography }) {
+function createAtlas({ stations, geography, madridCercanias }) {
   const width = 1280, height = 988;
   const project = ([lon, lat]) => [
     Math.round((640 + (lon + 3.1) * 85.18) * 10) / 10,
@@ -83,19 +83,19 @@ function createAtlas({ stations, geography }) {
     const scatter = (id, places) => places.map(([x,y,s=1]) =>
       `<use xlink:href="#${id}" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
     const peaks = [
-      [292,173,.76],[320,164,.94],[350,170,.67],[378,157,1.05],[414,162,.78],
-      [451,151,.84],[476,154,.55],[793,188,.62],[821,197,.88],[855,205,1.1],
+      [363,161,.67],[389,157,.8],[415,162,.78],
+      [451,160,.84],[476,164,.55],[812,197,.62],[835,197,.88],[864,205,1.1],
       [888,210,.77],[918,214,.92],[947,215,.54],[1018,238,.67],[1040,237,.82],
       [341,445,.73],[371,431,.95],[399,423,.65],[421,413,.52],[517,413,.48],
       [682,374,.66],[705,370,.92],[731,380,.62],[757,376,.71],
       [569,824,.57],[647,837,.52],[666,840,.56]
     ];
     const forests = [
-      [184,179,1.3],[259,207],[331,243,.85],[497,207],[555,150,.9],[622,202,.8],
-      [730,194],[790,232,.88],[1063,277,.65],[628,356],[252,286],[204,397,.85],
-      [416,375,.71],[453,496],[280,502,.66],[195,559],[202,679],[272,724,.83],
+      [230,119,.85],[247,220],[331,243,.85],[497,207],[555,150,.9],[616,177,.8],
+      [741,245],[790,232,.88],[1063,277,.65],[645,348],[240,281],[201,394,.85],
+      [470,375,.71],[453,496],[280,502,.66],[195,559],[202,679],[272,724,.83],
       [369,671],[461,673,.87],[547,553,.85],[676,623,.75],[804,536,.83],
-      [850,425,.85],[745,666,.9],[769,751,.8],[510,785,.66],[445,835,.9]
+      [870,400,.85],[745,666,.9],[769,751,.8],[510,785,.66],[445,835,.9]
     ];
     return `<defs>
       <linearGradient id="ocean" x2="0.35" y2="1">
@@ -167,9 +167,9 @@ function createAtlas({ stations, geography }) {
       <g fill="#c6f4fc" font-size="19" opacity=".82" letter-spacing="4">
         <text transform="translate(54 421) rotate(-90)">ATLÁNTICO</text>
         <text transform="translate(1080 726) rotate(-22)">MEDITERRÁNEO</text>
-        <text x="478" y="39" font-size="16">MAR CANTÁBRICO</text>
+        <text x="246" y="33" font-size="16">MAR CANTÁBRICO</text>
       </g>
-      ${scatter('boat',[[108,507,.85],[1164,533],[770,914,.9],[311,893,.6]])}
+      ${scatter('boat',[[108,507,.85],[1164,533],[770,914,.9],[95,797,.6]])}
       <g transform="translate(87 909)" font-size="18" fill="#eaffff">
         <path d="M0 0H200" stroke="#024260" stroke-width="9"/>
         <path d="M0 0h100" stroke="#edffff" stroke-width="9"/>
@@ -180,20 +180,25 @@ function createAtlas({ stations, geography }) {
 
 
   function stationMarkup() {
-    const offsets = { W: [-22,8,'end'], E: [22,8,'start'], N: [0,-23,'middle'], S:[0,40,'middle'] };
+    const offsets = { W: [-22,8,'end'], E: [22,8,'start'], N: [0,-23,'middle'], S:[0,40,'middle'], NW:[-24,-36,'middle'] };
     return stations.map(station => {
       const [x,y] = positions[station.id];
       const [dx,dy,anchor] = offsets[station.label];
+      // Separate the two Asturian pins while keeping them at their actual coordinates.
+      const compact = station.id === 'oviedo' || station.id === 'gijon';
       const side = station.label === 'W' ? -1 : 1;
       const labelX = station.id === 'barcelona' ? 18 : dx;
       const nameWidth = station.name.length * 15 + 8;
-      const hitX = anchor === 'middle' ? -nameWidth/2 : side > 0 ? 14 : -14-nameWidth;
+      const hitX = anchor === 'middle' ? labelX-nameWidth/2 : side > 0 ? 14 : -14-nameWidth;
       return `<g data-city="${station.id}" class="city" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${station.name}">
-        <circle r="26" fill="#fff" opacity="0"/>
+        <circle r="${compact ? 13 : 26}" fill="#fff" opacity="0"/>
         <rect x="${hitX}" y="${dy-27}" width="${nameWidth}" height="37" fill="#fff" opacity="0"/>
+        ${station.label === 'NW' ? '<path d="M0 0L-16-26" stroke="#173c48" stroke-width="3"/>' : ''}
+        <g transform="scale(${compact ? .66 : 1})">
         <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
         <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
         <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        </g>
         <text x="${labelX}" y="${dy}" text-anchor="${anchor}">${station.name}</text>
       </g>`;
     }).join('\n');
@@ -235,13 +240,13 @@ function createAtlas({ stations, geography }) {
       </g>`;
   }
   function preview() {
-    const firstLine = ['madrid','segovia'];
-    let art = content().replace('<g id="rails" pointer-events="none"></g>', trackMarkup(firstLine));
-    for (const id of firstLine) {
+    const starterRails = madridCercanias.map(trackMarkup).join('');
+    let art = content().replace('<g id="rails" pointer-events="none"></g>', starterRails);
+    for (const id of new Set(madridCercanias.flat())) {
       art = art.replace(`data-city="${id}" class="city"`, `data-city="${id}" class="city owned"`);
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="988" viewBox="${viewBox}">
-      <title>Iberia Rail Co. • Madrid and Segovia starting line</title>${art}</svg>`;
+      <title>Iberia Rail Co. • Madrid Cercanías to Segovia, Guadalajara and Toledo</title>${art}</svg>`;
   }
 
 

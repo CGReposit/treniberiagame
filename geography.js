@@ -4,8 +4,8 @@ const stations = [
   {"id":"barcelona","name":"Barcelona","region":"Cataluña","lat":41.3874,"lon":2.1686,"label":"E"},
   {"id":"lisboa","name":"Lisboa","region":"Área Metropolitana de Lisboa","lat":38.7223,"lon":-9.1393,"label":"W"},
   {"id":"valencia","name":"Valencia","region":"Comunitat Valenciana","lat":39.4699,"lon":-0.3763,"label":"E"},
-  {"id":"bilbao","name":"Bilbao","region":"País Vasco","lat":43.263,"lon":-2.935,"label":"S"},
-  {"id":"a-coruna","name":"A Coruña","region":"Galicia","lat":43.3623,"lon":-8.4115,"label":"E"},
+  {"id":"bilbao","name":"Bilbao","region":"País Vasco","lat":43.263,"lon":-2.935,"label":"N"},
+  {"id":"a-coruna","name":"A Coruña","region":"Galicia","lat":43.3623,"lon":-8.4115,"label":"W"},
   {"id":"malaga","name":"Málaga","region":"Andalucía","lat":36.7213,"lon":-4.4214,"label":"E"},
   {"id":"sevilla","name":"Sevilla","region":"Andalucía","lat":37.3891,"lon":-5.9845,"label":"W"},
   {"id":"granada","name":"Granada","region":"Andalucía","lat":37.1773,"lon":-3.5986,"label":"E"},
@@ -13,11 +13,11 @@ const stations = [
   {"id":"girona","name":"Girona","region":"Cataluña","lat":41.9794,"lon":2.8214,"label":"N"},
   {"id":"zaragoza","name":"Zaragoza","region":"Aragón","lat":41.6488,"lon":-0.8891,"label":"W"},
   {"id":"zamora","name":"Zamora","region":"Castilla y León","lat":41.5033,"lon":-5.7446,"label":"W"},
-  {"id":"segovia","name":"Segovia","region":"Castilla y León","lat":40.9429,"lon":-4.1088,"label":"W"},
+  {"id":"segovia","name":"Segovia","region":"Castilla y León","lat":40.9429,"lon":-4.1088,"label":"N"},
   {"id":"toledo","name":"Toledo","region":"Castilla-La Mancha","lat":39.8628,"lon":-4.0273,"label":"E"},
   {"id":"castellon","name":"Castellón","region":"Comunitat Valenciana","lat":39.9864,"lon":-0.0513,"label":"E"},
   {"id":"alicante","name":"Alicante","region":"Comunitat Valenciana","lat":38.3452,"lon":-0.481,"label":"E"},
-  {"id":"santander","name":"Santander","region":"Cantabria","lat":43.4623,"lon":-3.8099,"label":"W"},
+  {"id":"santander","name":"Santander","region":"Cantabria","lat":43.4623,"lon":-3.8099,"label":"NW"},
   {"id":"algeciras","name":"Algeciras","region":"Andalucía","lat":36.1408,"lon":-5.4562,"label":"S"},
   {"id":"tarragona","name":"Tarragona","region":"Cataluña","lat":41.1189,"lon":1.2445,"label":"S"},
   {"id":"lleida","name":"Lleida","region":"Cataluña","lat":41.6176,"lon":0.62,"label":"N"},
@@ -29,13 +29,28 @@ const stations = [
   {"id":"murcia","name":"Murcia","region":"Región de Murcia","lat":37.9844,"lon":-1.1286,"label":"E"},
   {"id":"leon","name":"León","region":"Castilla y León","lat":42.5992,"lon":-5.5669,"label":"W"},
   {"id":"valladolid","name":"Valladolid","region":"Castilla y León","lat":41.6522,"lon":-4.7231,"label":"N"},
-  {"id":"san-sebastian","name":"San Sebastián–Donosti","region":"País Vasco","lat":43.3172,"lon":-1.9819,"label":"E"},
+  {"id":"san-sebastian","name":"San Sebastián","region":"País Vasco","lat":43.3172,"lon":-1.9819,"label":"E"},
   {"id":"albacete","name":"Albacete","region":"Castilla-La Mancha","lat":38.9958,"lon":-1.8558,"label":"E"},
   {"id":"almeria","name":"Almería","region":"Andalucía","lat":36.8383,"lon":-2.4672,"label":"E"},
   {"id":"burgos","name":"Burgos","region":"Castilla y León","lat":42.3411,"lon":-3.7042,"label":"E"},
   {"id":"merida","name":"Mérida","region":"Extremadura","lat":38.9173,"lon":-6.3399,"label":"E"},
   {"id":"ciudad-real","name":"Ciudad Real","region":"Castilla-La Mancha","lat":38.9864,"lon":-3.9311,"label":"S"},
-  {"id":"cuenca","name":"Cuenca","region":"Castilla-La Mancha","lat":40.0767,"lon":-2.1314,"label":"E"}
+  {"id":"cuenca","name":"Cuenca","region":"Castilla-La Mancha","lat":40.0767,"lon":-2.1314,"label":"E"},
+  {"id":"cadiz","name":"Cádiz","region":"Andalucía","lat":36.5289,"lon":-6.2953,"label":"W"},
+  {"id":"salamanca","name":"Salamanca","region":"Castilla y León","lat":40.9606,"lon":-5.6661,"label":"W"},
+  {"id":"vitoria","name":"Vitoria","region":"País Vasco","lat":42.8506,"lon":-2.6728,"label":"E"},
+  {"id":"oviedo","name":"Oviedo","region":"Asturias","lat":43.3622,"lon":-5.8436,"label":"W"},
+  {"id":"gijon","name":"Gijón","region":"Asturias","lat":43.5392,"lon":-5.6592,"label":"N"},
+  {"id":"vigo","name":"Vigo","region":"Galicia","lat":42.2394,"lon":-8.7261,"label":"W"},
+  {"id":"compostela","name":"Compostela","region":"Galicia","lat":42.8804,"lon":-8.5462,"label":"E"},
+  {"id":"teruel","name":"Teruel","region":"Aragón","lat":40.3439,"lon":-1.1072,"label":"E"}
+];
+
+// Each pair is a direct starting line. The README uses the same network as the game.
+const madridCercanias = [
+  ['madrid','segovia'],
+  ['madrid','guadalajara'],
+  ['madrid','toledo']
 ];
 
 // Natural Earth, 1:50m. Mainland sections in [longitude, latitude] order.
@@ -56,7 +71,7 @@ const geography = {
     [-4.4349,36.7002],[-4.5022,36.6292],[-4.6741,36.5064],[-4.9353,36.5021],[-5.1715,36.4238],[-5.2305,36.3736],
     [-5.3297,36.2357],[-5.3609,36.1349],[-5.3816,36.1341],[-5.4072,36.1589],[-5.4436,36.1506],[-5.4625,36.0738],
     [-5.5513,36.0388],[-5.6255,36.0259],[-5.8084,36.0883],[-5.9607,36.1817],[-6.0407,36.1884],[-6.1705,36.3338],
-    [-6.2263,36.4265],[-6.2659,36.5265],[-6.2577,36.5648],[-6.2689,36.5967],[-6.3841,36.637],[-6.4123,36.7289],
+    [-6.2263,36.4265],[-6.2659,36.499],[-6.309,36.529],[-6.299,36.54],[-6.2577,36.5648],[-6.2689,36.5967],[-6.3841,36.637],[-6.4123,36.7289],
     [-6.3283,36.8481],[-6.2594,36.899],[-6.2168,36.9136],[-6.3209,36.9085],[-6.3962,36.8316],[-6.4924,36.9546],
     [-6.8846,37.1942],[-6.8594,37.2492],[-6.8638,37.2789],[-6.9295,37.2149],[-6.9747,37.1984],[-7.175,37.2088],
     [-7.4062,37.1794],[-7.4936,37.1683],[-7.8341,37.0057],[-7.9397,37.0054],[-8.1368,37.0771],[-8.4843,37.1],
@@ -180,4 +195,4 @@ const geography = {
     [-8.3756,39.468],[-8.5207,39.3712],[-8.6607,39.2493],[-8.7418,39.1154],[-8.7916,39.0782]]]
 };
 
-if (typeof module !== 'undefined') module.exports = { stations, geography };
+if (typeof module !== 'undefined') module.exports = { stations, geography, madridCercanias };

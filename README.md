@@ -5,28 +5,30 @@
 <p align="center"><strong>A railway management game set on the Iberian Peninsula</strong></p>
 <p align="center">
   <a href="https://github.com/CGReposit/railtraingameiberia/raw/refs/heads/main/Iberia-Rail-Co-GitHub-Export.zip"><strong>Download the game</strong></a>
-  · <a href="#your-first-line">How to play</a>
+  · <a href="#your-first-trip">How to play</a>
   · <a href="#the-fleet">Fleet guide</a>
 </p>
 
-You start with €1,450, one Cercanías train and a line between Madrid and Segovia. Extend the line north through Valladolid to León, head east through Guadalajara to Zaragoza, or follow the Guadiana from Mérida to Badajoz on your way to Lisboa. Carry passengers and freight to finance a network of **36 cities across Spain and Portugal**.
+You start with €1,450, one train and three **Madrid Cercanías** lines. From Madrid you can carry passengers directly to **Segovia**, **Guadalajara** or **Toledo**. Reinvest the fares to open stations, lay track and reach all **44 cities across Spain and Portugal**.
+
+Head north through Valladolid and León to Oviedo and Gijón, link Porto to Vigo and Compostela, or extend your railway south from Sevilla to Cádiz.
 
 <p align="center">
-  <img src="docs/network.svg" width="800" alt="The starting network of Iberia Rail Co. The Madrid–Segovia railway is open and 34 other cities are ready for expansion.">
+  <img src="docs/network.svg" width="800" alt="Madrid has direct lines to Segovia, Guadalajara and Toledo. The other 40 cities are available for expansion.">
 </p>
 
-## Your first line
+## Your first trip
 
 Download and extract the ZIP, then open **`index.html`** in a browser. Keep the extracted files together. No installation or internet connection is required to play.
 
-1. Choose a job in **Dispatch**. The first train runs between Madrid and Segovia. You collect the fare on arrival.
+1. Choose a passenger job in **Dispatch**. Each of the three starting lines has a trip ready to go. You collect the fare on arrival.
 2. Select a city on the map or in **Stations** to see its price. Opening a station starts a new line. Select an existing station to pay for the track and connect them.
 3. Use **Build track** to link two stations you already own. A service can travel through intermediate stations.
 4. Buy a train in **Fleet**. Pick it in **Dispatch** before your next trip. Each passenger or freight unit takes one slot. You can run one delivery at a time.
 
 Use **+** and **−** to zoom, drag the enlarged map to move around, and choose **Fit** for the full peninsula. You can also tab through stations and press Enter to select one.
 
-Progress saves locally when browser storage is available. The downloaded game and hosted copies have separate saves.
+Progress saves locally when browser storage is available. The downloaded game and hosted copies have separate saves. Existing saves gain any missing Madrid Cercanías connections for free.
 
 ## The fleet
 
@@ -55,4 +57,4 @@ The game is a static site. For GitHub Pages, select **Settings → Pages → Dep
 
 The map uses [Natural Earth](https://www.naturalearthdata.com/) public domain [country boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson) and [river lines](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_rivers_lake_centerlines.geojson) at 1:50 million scale. The game uses a mainland extract with a small adjustment at the Tagus estuary. The illustrated hills and trees are decorative.
 
-Station markers represent cities. Coordinate references include the [Instituto Geográfico Nacional](https://www.ign.es/web/resources/acercaDe/libDigPub/Anuario2027.pdf#page=162) for Spanish provincial capitals and the [Museo Nacional de Arte Romano](https://www.cultura.gob.es/mnromano/en/actividades/iconab/la-ciudad.html) for Mérida.
+Station markers represent cities. Coordinate references include the [Instituto Geográfico Nacional](https://www.ign.es/web/resources/acercaDe/libDigPub/Anuario2027.pdf#page=162), the [Museo Nacional de Arte Romano](https://www.cultura.gob.es/mnromano/en/actividades/iconab/la-ciudad.html) for Mérida and the [Xunta de Galicia](https://oficinaeconomicagalicia.xunta.gal/es/concellos/santiago-de-compostela/) for Santiago de Compostela.

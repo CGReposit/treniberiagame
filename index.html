@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102733">
+  <meta name="description" content="Build railways across 25 cities in Spain and Portugal. Dispatch trains, deliver freight and carry passengers in Iberia Rail Co., a pixel art railway management game.">
+  <title>Iberia Rail Co. — Railway Manager</title>
+  <link rel="icon" href="assets/iberia-rail-co.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iberia-rail-co.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geography.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" alt="" width="64" height="64" src="assets/iberia-rail-co.png">
+        <div><h1>Iberia Rail Co.</h1><small>Railway Manager</small></div>
+      </div>
+      <div class="top-metrics" aria-label="Railway company status">
+        <div class="metric"><span>Treasury</span><strong id="cash">€0</strong></div>
+        <div class="metric"><span>Stations</span><strong id="station-count">0 / 25</strong></div>
+        <div class="metric"><span>Rail lines</span><strong id="route-count">0</strong></div>
+        <div class="season"><i></i><span id="season-label">Spring · Year 1</span></div>
+      </div>
+    </header>
+
+    <noscript>Enable JavaScript to play Iberia Rail Co.</noscript>
+    <section class="layout">
+      <article class="map-card">
+        <div class="map-head">
+          <div><h2>Iberian Peninsula</h2><p>Select a city to open its station or build a line.</p></div>
+          <div class="map-actions">
+            <button class="btn" id="build-btn" type="button">＋ Build track</button>
+            <button class="btn gold" id="map-help" type="button">How to play</button>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            role="group" aria-label="Railway map of mainland Spain and Portugal" aria-describedby="map-note"></svg>
+        </div>
+        <div class="map-tools">
+          <div class="map-legend">
+            <span class="legend-item"><i class="legend-dot"></i>Open station</span>
+            <span class="legend-item"><i class="legend-dot locked"></i>Available</span>
+            <span class="legend-item"><i class="legend-line"></i>Track</span>
+          </div>
+          <div class="zoom" role="group" aria-label="Map controls">
+            <button type="button" class="btn" aria-label="Zoom out" id="zoom-out">−</button>
+            <button type="button" class="btn" aria-label="Fit the peninsula" id="zoom-fit">Fit</button>
+            <button type="button" class="btn" aria-label="Zoom in" id="zoom-in">+</button>
+          </div>
+        </div>
+        <div class="map-note" id="map-note" role="status">Zoom in and drag to explore the map.</div>
+      </article>
+
+      <aside class="panel">
+        <div class="panel-title">
+          <div class="panel-title-row"><h2 id="side-title">Dispatch office</h2><span class="tiny-tag" id="company-level">Level 1</span></div>
+          <p id="side-subtitle">Move people and goods to keep your railway growing.</p>
+        </div>
+        <nav class="tabs" aria-label="Management sections">
+          <button class="tab active" data-tab="jobs" type="button">Dispatch</button>
+          <button class="tab" data-tab="stations" type="button">Stations</button>
+          <button class="tab" data-tab="fleet" type="button">Fleet</button>
+        </nav>
+        <div id="panel-content"></div>
+        <div class="panel-foot">Progress saves in this browser.</div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="lower-card">
+        <div class="lower-head"><h2>Active rail lines</h2><span id="line-caption">Your network at a glance</span></div>
+        <div class="route-list" id="route-list"></div>
+      </article>
+      <article class="lower-card">
+        <div class="lower-head"><h2>Company log</h2><span id="log-date">Year 1</span></div>
+        <div class="milestone"><div class="milestone-badge">🚉</div><div><strong id="log-title">The Madrid–Segovia line is open</strong><small id="log-copy">Dispatch your first passenger or freight train.</small></div></div>
+      </article>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal"><h2 id="modal-title">How to play</h2><div id="modal-copy"></div><div class="modal-actions"><button class="btn primary" id="modal-close" type="button">Let’s play</button></div></div>
+  </div>
+
+</body>
+</html>

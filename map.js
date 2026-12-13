@@ -1,0 +1,357 @@
+// A single projection keeps the rendered landscape, stops and rolling stock aligned.
+function createAtlas({ stations, geography }) {
+  const width = 1280, height = 988;
+  const project = ([lon, lat]) => [
+    Math.round((640 + (lon + 3.1) * 85.18) * 10) / 10,
+    Math.round((494 - (lat - 39.9) * 111.2) * 10) / 10
+  ];
+  const points = list => list.map(project);
+  const line = list => 'M' + list.map(point => point.join(',')).join('L');
+  const outline = points([...geography.coast, ...geography.frontier.slice(1)]);
+  const positions = Object.fromEntries(stations.map(s => [s.id, project([s.lon, s.lat])]));
+  const viewBox = `0 0 ${width} ${height}`;
+
+  // Game links are schematic. Bend coastal routes inland where a chord would cross water.
+  const inside = ([x, y]) => {
+    let land = false;
+    for (let i = 0, j = outline.length-1; i < outline.length; j = i++) {
+      const [x1, y1] = outline[i], [x2, y2] = outline[j];
+      if ((y1 > y) !== (y2 > y) && x < x1 + (y-y1)*(x2-x1)/(y2-y1)) land = !land;
+    }
+    return land;
+  };
+  const length = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+  const mix = (a,b,t) => [a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])];
+  function onLand(a, b) {
+    const n = Math.ceil(length(a,b) / 5);
+    for (let i = 1; i < n; i++) if (!inside(mix(a,b,i/n))) return false;
+    return true;
+  }
+  // Waypoints are bends only. They never unlock stations or add intermediate jobs.
+  const inland = points([
+    [-8.35,42.96],[-8.37,42],[-8.4,41.05],[-8.52,40.5],[-8.69,39.45],
+    [-9.12,38.93],[-8.5,39.15],[-8.23,38.37],[-8.45,37.42],[-7.94,37.31],
+    [-7.3,37.51],[-6.59,37.5],[-6,37.2],[-5.92,36.73],[-5.41,36.46],
+    [-5.03,36.92],[-4.47,37.02],[-3.4,37.1],[-2.65,37.1],[-1.85,37.69],
+    [-1.25,38.12],[-0.74,38.55],[-0.55,39.55],[-0.35,40],[-0.09,40.37],
+    [0.35,40.91],[0.94,41.3],[1.84,41.46],[2.49,41.78],[2.11,41.9],
+    [-2.84,42.92],[-3.97,43.04],[-5.52,43.18],[-7.49,43.06],
+    [-6.2,39.81],[-3.58,40.1],[-3.7,38.3],[-1.65,41.1]
+  ]);
+  const visibility = new Map(), paths = new Map();
+  function visible(a,b) {
+    const key = a < b ? a+'|'+b : b+'|'+a;
+    if (!visibility.has(key)) visibility.set(key, onLand(a,b));
+    return visibility.get(key);
+  }
+  function routing(a,b) {
+    if (visible(a,b)) return [a,b];
+    const corners = [a,...inland,b], end = corners.length-1;
+    const cost = corners.map(() => Infinity), previous = [], seen = new Set();
+    cost[0] = 0;
+    for (;;) {
+      let next = -1, best = Infinity;
+      for (let i = 0; i <= end; i++) {
+        const estimate = cost[i]+length(corners[i],b);
+        if (!seen.has(i) && estimate < best) { next = i; best = estimate; }
+      }
+      if (next === end) break;
+      if (next === -1) return [a,b];
+      seen.add(next);
+      for (let i = 1; i <= end; i++) {
+        const value = cost[next]+length(corners[next],corners[i])+8;
+        if (!seen.has(i) && value < cost[i] && visible(corners[next],corners[i])) {
+          cost[i] = value;
+          previous[i] = next;
+        }
+      }
+    }
+    const route = [];
+    for (let i = end; i !== undefined; i = previous[i]) route.unshift(corners[i]);
+    return route;
+  }
+  function track(a,b) {
+    const key = [a,b].sort().join('/');
+    if (!paths.has(key)) paths.set(key, { from:a, d:line(routing(positions[a],positions[b])) });
+    return paths.get(key);
+  }
+
+
+  // Pixel art symbols stay independent of the geographic outlines and station hit areas.
+  function landscape() {
+    const path = coords => line(points(coords));
+    const scatter = (id, places) => places.map(([x,y,s=1]) =>
+      `<use xlink:href="#${id}" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
+    const peaks = [
+      [292,173,.76],[320,164,.94],[350,170,.67],[378,157,1.05],[414,162,.78],
+      [451,151,.84],[476,154,.55],[793,188,.62],[821,197,.88],[855,205,1.1],
+      [888,210,.77],[918,214,.92],[947,215,.54],[1018,238,.67],[1040,237,.82],
+      [341,445,.73],[371,431,.95],[399,423,.65],[421,413,.52],[527,417,.58],
+      [682,374,.66],[705,396,.92],[731,410,.62],[757,438,.71],
+      [569,824,.57],[658,843,.52],[691,844,.74]
+    ];
+    const forests = [
+      [184,179,1.3],[259,207],[331,243,.85],[497,207],[555,150,.9],[622,202,.8],
+      [705,180],[790,232,.88],[1063,277,.65],[644,325],[264,304],[204,397,.85],
+      [428,375,.71],[484,472],[280,502,.66],[195,559],[202,679],[272,724,.83],
+      [369,671],[479,661,.87],[537,624,.85],[633,572],[707,512,.83],
+      [823,426,.92],[758,642,.9],[789,729,.8],[510,785,.66],[445,835,.9]
+    ];
+    return `<defs>
+      <linearGradient id="ocean" x2="0.35" y2="1">
+        <stop stop-color="#218cbf"/><stop offset="1" stop-color="#1166a7"/>
+      </linearGradient>
+      <linearGradient id="grass" x1="0.14" y1="0" x2=".49" y2="1">
+        <stop stop-color="#68ad59"/><stop offset=".29" stop-color="#90c75f"/>
+        <stop offset=".68" stop-color="#aad460"/><stop offset="1" stop-color="#d8cd62"/>
+      </linearGradient>
+      <linearGradient id="west" x2=".35" y2="1">
+        <stop stop-color="#4ea971"/><stop offset="1" stop-color="#89c95e"/>
+      </linearGradient>
+      <linearGradient id="edge" x2="0" y2="1">
+        <stop stop-color="#a1c9bc" stop-opacity=".36"/><stop offset="1" stop-color="#bdd6ac"/>
+      </linearGradient>
+      <pattern id="waves" width="157" height="96" patternUnits="userSpaceOnUse">
+        <path d="M12 15h15v-3h14m-13 9h11m39 40h8v-3h16v3h8m-19 6h12" fill="none" stroke="#a3e6ee" stroke-width="2.6" opacity=".23"/>
+      </pattern>
+      <pattern id="grassTufts" width="78" height="62" patternUnits="userSpaceOnUse">
+        <path d="M5 10h5v4H5zm37 33h8v3h-8zm10-6h4v4h-4z" fill="#387a43" opacity=".18"/>
+        <path d="M55 12h7v4h-7zM11 45h4v4h-4z" fill="#fffebb" opacity=".35"/>
+      </pattern>
+      <g id="tree">
+        <path fill="#44773c" d="M-3 -8h6V2h-6z"/>
+        <path fill="#247a4a" d="M-3 -32h6v6h4v7h4v5H8v4h6v6h-28v-6h5v-4h-3v-5h5v-7h4z"/>
+        <path fill="#46a253" d="M-3 -32h5v8h-4v8h-4v5h-7v-2h4v-3h-3v-3h5v-7h4z"/>
+      </g>
+      <g id="grove" opacity=".78">
+        <use xlink:href="#tree" transform="translate(-13 0) scale(.7)"/>
+        <use xlink:href="#tree" transform="translate(5 -4) scale(.91)"/>
+        <use xlink:href="#tree" transform="translate(21 3) scale(.62)"/>
+      </g>
+      <g id="peak">
+        <path fill="#6a8848" d="M-28 0v-6h5v-7h6v-8h5v-8h6v-9H5v9h6v8h6v8h6v7h6v6z"/>
+        <path fill="#a5ad69" d="M-28 0v-6h5v-7h6v-8h5v-8h6v-9H1v18h-6v8h-6v9h-5V0z"/>
+        <path fill="#fff2c7" d="M-12 -21v-8h6v-9H5v9h6v8H4v-4h-8v4z"/>
+      </g>
+      <g id="boat">
+        <path fill="#144e79" d="M-22 4h44l-9 10h-26zM-2-29h3V6h-3z"/>
+        <path fill="#fff8d5" d="M-5-26V0h-16z"/><path fill="#ffc554" d="M4-21V0h13z"/>
+        <path stroke="#78d8e5" stroke-width="3" d="M-25 16h52m-59 6h12m7 0H9"/>
+      </g>
+      <path id="land" d="${line(outline)}Z"/>
+      <clipPath id="inland"><use xlink:href="#land"/></clipPath>
+    </defs>
+    <rect x="-1200" y="-600" width="3680" height="2188" fill="url(#ocean)"/>
+    <rect x="-1200" y="-600" width="3680" height="2188" fill="url(#waves)"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="${path(geography.coast)}" stroke="#39c6da" stroke-opacity=".35" stroke-width="44"/>
+      <path d="${path(geography.coast)}" stroke="#6de1dd" stroke-width="21" stroke-opacity=".76"/>
+      <path d="${path([...geography.context, ...geography.frontier.slice().reverse()])}Z" fill="url(#edge)"/>
+      <use xlink:href="#land" fill="url(#grass)"/>
+      <path d="${path(geography.portugal)}Z" fill="url(#west)"/>
+      <path d="${path(geography.andorra)}Z" fill="#87b675" stroke="#447c58" stroke-width="1.8"/>
+      <g clip-path="url(#inland)">
+        <use xlink:href="#land" fill="url(#grassTufts)"/>
+        <path d="${geography.rivers.map(path).join(' ')}" stroke="#4aa5bb" stroke-opacity=".8" stroke-width="3.7"/>
+        ${scatter('grove',forests)}${scatter('peak',peaks)}
+      </g>
+      <path d="${path(geography.coast)}" stroke="#fff1a7" stroke-width="5"/>
+      <path d="${path(geography.frontier)}" stroke="#416e51" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="${path(geography.spainPortugal)}" stroke="#336d4c" stroke-width="4" stroke-dasharray="7 7"/>
+    </g>
+    <g text-anchor="middle" font-family="Verdana, sans-serif" font-weight="bold">
+      <g fill="#255337" opacity=".64" font-size="24" letter-spacing="7">
+        <text x="590" y="249">ESPAÑA</text>
+        <text transform="translate(250 444) rotate(-79)" font-size="19" letter-spacing="4">PORTUGAL</text>
+      </g>
+      <g fill="#c6f4fc" font-size="19" opacity=".82" letter-spacing="4">
+        <text transform="translate(54 421) rotate(-90)">ATLÁNTICO</text>
+        <text transform="translate(1080 726) rotate(-22)">MEDITERRÁNEO</text>
+        <text x="478" y="39" font-size="16">MAR CANTÁBRICO</text>
+      </g>
+      ${scatter('boat',[[108,507,.85],[1164,533],[770,914,.9],[311,893,.6]])}
+      <g transform="translate(87 909)" font-size="18" fill="#eaffff">
+        <path d="M0 0H200" stroke="#024260" stroke-width="9"/>
+        <path d="M0 0h100" stroke="#edffff" stroke-width="9"/>
+        <text y="29">0</text><text x="100" y="29">100</text><text x="204" y="29">200 km</text>
+      </g>
+    </g>`;
+  }
+
+
+  function stationMarkup() {
+    const offsets = { W: [-22,8,'end'], E: [22,8,'start'], N: [0,-23,'middle'], S:[0,40,'middle'] };
+    return stations.map(station => {
+      const [x,y] = positions[station.id];
+      const [dx,dy,anchor] = offsets[station.label];
+      const side = station.label === 'W' ? -1 : 1;
+      const labelX = station.id === 'barcelona' ? 18 : dx;
+      const nameWidth = Math.min(175, station.name.length * 15 + 8);
+      const hitX = anchor === 'middle' ? -nameWidth/2 : side > 0 ? 14 : -14-nameWidth;
+      return `<g data-city="${station.id}" class="city" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${station.name}">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="${hitX}" y="${dy-27}" width="${nameWidth}" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="${labelX}" y="${dy}" text-anchor="${anchor}">${station.name}</text>
+      </g>`;
+    }).join('\n');
+  }
+
+  const mapStyle = `
+    .city { cursor:pointer; outline:none }
+    .city text { font: bold 24px Verdana,Arial,sans-serif; fill:#fffef0; stroke:#173c48; stroke-width:6px; stroke-linejoin:round; paint-order:stroke; }
+    .city .focus { opacity:0 }
+    .city.owned .pin { fill:#fffbdb; stroke:#693530 }
+    .city.owned .core { fill:#eb392f }
+    .city.owned text { fill:#fff1a8; stroke:#382e2c }
+    .city.selected .focus, .city:focus-visible .focus, .city:hover .focus { opacity:1 }
+    .city.selected .pin, .city:hover .pin { fill:#ffcf42 }
+    .city.selected text, .city:hover text { fill:#ffe363; stroke:#182f3c }
+    .track path { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    .track .ties { stroke:#642e2d; stroke-width:15; stroke-linecap:butt; stroke-dasharray:3 7 }
+    .track .railbed { stroke:#fff3ca; stroke-width:10 }
+    .track .rail { stroke:#d83427; stroke-width:6 }
+    .track.active .rail { stroke:#ff922b }
+  `;
+  const trackMarkup = ([a,b]) => {
+    const { d, from } = track(a,b);
+    return `<g class="track" data-pair="${[a,b].sort().join('/')}" data-from="${from}">
+      <path d="${d}" class="ties"/><path d="${d}" class="railbed"/><path d="${d}" class="rail"/>
+    </g>`;
+  };
+  function content() {
+    return `<style>${mapStyle}</style>
+      <g pointer-events="none">${landscape()}</g>
+      <g id="rails" pointer-events="none"></g>
+      <g id="cities">${stationMarkup()}</g>
+      <g id="engine" pointer-events="none" opacity="0">
+        <circle r="24" fill="#122f43" stroke="#fff3ac" stroke-width="3"/>
+        <path fill="#f84935" d="M-13 9V-12h5v-4H8v4h5V9z"/>
+        <path fill="#fff5c3" d="M-13-3H13V7H-13zM-7 11h14v4H-7z"/>
+        <path fill="#1e465b" d="M-10-10h8v9h-8zm12 0h8v9H2z"/>
+        <path fill="#ffc900" d="M-10 2h5v5h-5zM5 2h5v5H5z"/>
+      </g>`;
+  }
+  function preview() {
+    const firstLine = ['madrid','segovia'];
+    let art = content().replace('<g id="rails" pointer-events="none"></g>', trackMarkup(firstLine));
+    for (const id of firstLine) {
+      art = art.replace(`data-city="${id}" class="city"`, `data-city="${id}" class="city owned"`);
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="988" viewBox="${viewBox}">
+      <title>Iberia Rail Co. • Madrid and Segovia starting line</title>${art}</svg>`;
+  }
+
+
+  function mount(svg, chooseCity) {
+    svg.setAttribute('viewBox',viewBox);
+    svg.innerHTML = content();
+    const markers = svg.querySelectorAll('[data-city]');
+    const rails = svg.querySelector('#rails');
+    const engine = svg.querySelector('#engine');
+    const railByKey = new Map();
+    const zoomIn = document.getElementById('zoom-in');
+    const zoomOut = document.getElementById('zoom-out');
+    const reset = document.getElementById('zoom-fit');
+    let level = 1, cx = width/2, cy = height/2, drag, moved = false;
+    function frame() {
+      const w = width/level, h = height/level;
+      cx = Math.max(w/2,Math.min(width-w/2,cx));
+      cy = Math.max(h/2,Math.min(height-h/2,cy));
+      svg.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`);
+      svg.classList.toggle('zoomed',level>1);
+      zoomIn.disabled = level >= 3;
+      zoomOut.disabled = reset.disabled = level <= 1;
+    }
+    function zoom(delta) {
+      level = Math.max(1,Math.min(3,level+delta));
+      frame();
+    }
+    zoomIn.onclick = () => zoom(0.5);
+    zoomOut.onclick = () => zoom(-0.5);
+    reset.onclick = () => zoom(-3);
+    svg.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      moved = false;
+      if (level > 1) drag = { startX:e.clientX, startY:e.clientY, cx, cy, id:e.pointerId };
+    });
+    svg.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX-drag.startX, dy = e.clientY-drag.startY;
+      if (!moved && Math.hypot(dx,dy)<6) return;
+      moved = true;
+      svg.setPointerCapture(e.pointerId);
+      const scale = svg.getScreenCTM().a;
+      cx = drag.cx - dx/scale;
+      cy = drag.cy - dy/scale;
+      frame();
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture','pointerleave']) {
+      svg.addEventListener(event, e => { if (drag?.id === e.pointerId) drag = null; });
+    }
+    svg.addEventListener('click', e => {
+      const marker = e.target.closest('[data-city]');
+      if (marker && !moved) chooseCity(marker.dataset.city);
+    });
+    svg.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const marker = e.target.closest('[data-city]');
+        if (marker) { e.preventDefault(); chooseCity(marker.dataset.city); }
+      } else if (e.key === 'Escape') zoom(-3);
+      else if (e.key === '+') zoom(.5);
+      else if (e.key === '-') zoom(-.5);
+    });
+    svg.addEventListener('focusin', e => {
+      const marker = e.target.closest('[data-city]');
+      if (!marker || !marker.matches(':focus-visible') || level === 1) return;
+      [cx,cy] = positions[marker.dataset.city];
+      frame();
+    });
+    frame();
+    let currentRail;
+    function move(trip) {
+      if (!trip) {
+        engine.setAttribute('opacity','0');
+        currentRail?.classList.remove('active');
+        currentRail = null;
+        return;
+      }
+      const a = trip.path[trip.segment], b = trip.path[trip.segment+1];
+      const route = railByKey.get([a,b].sort().join('/'));
+      if (!route) return;
+      if (currentRail !== route) {
+        currentRail?.classList.remove('active');
+        currentRail = route;
+        route.classList.add('active');
+      }
+      const path = route.querySelector('.rail');
+      const ratio = Math.min(1,Math.max(0,trip.elapsed/trip.segmentDuration));
+      const t = a === route.dataset.from ? ratio : 1-ratio;
+      const {x,y} = path.getPointAtLength(path.getTotalLength()*t);
+      engine.setAttribute('transform',`translate(${x} ${y})`);
+      engine.setAttribute('opacity','1');
+    }
+    function render(state) {
+      if (railByKey.size !== state.tracks.length) {
+        rails.innerHTML = state.tracks.map(trackMarkup).join('');
+        railByKey.clear();
+        for (const route of rails.children) railByKey.set(route.dataset.pair,route);
+      }
+      markers.forEach(marker => {
+        const id = marker.dataset.city;
+        const open = state.owned.includes(id), selected = (state.buildOrigin || state.selectedCity) === id;
+        marker.classList.toggle('owned',open);
+        marker.classList.toggle('selected',selected);
+        marker.setAttribute('aria-pressed',String(selected));
+        marker.setAttribute('aria-label',marker.querySelector('text').textContent + (open?', open station':', available station'));
+      });
+      move(state.trip);
+    }
+    return {render, move};
+  }
+  return {mount, preview};
+}
+
+if (typeof module !== 'undefined') module.exports = createAtlas;

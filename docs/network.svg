@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="988" viewBox="0 0 1280 988">
+      <title>Iberia Rail Co. • Madrid and Segovia starting line</title><style>
+    .city { cursor:pointer; outline:none }
+    .city text { font: bold 24px Verdana,Arial,sans-serif; fill:#fffef0; stroke:#173c48; stroke-width:6px; stroke-linejoin:round; paint-order:stroke; }
+    .city .focus { opacity:0 }
+    .city.owned .pin { fill:#fffbdb; stroke:#693530 }
+    .city.owned .core { fill:#eb392f }
+    .city.owned text { fill:#fff1a8; stroke:#382e2c }
+    .city.selected .focus, .city:focus-visible .focus, .city:hover .focus { opacity:1 }
+    .city.selected .pin, .city:hover .pin { fill:#ffcf42 }
+    .city.selected text, .city:hover text { fill:#ffe363; stroke:#182f3c }
+    .track path { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    .track .ties { stroke:#642e2d; stroke-width:15; stroke-linecap:butt; stroke-dasharray:3 7 }
+    .track .railbed { stroke:#fff3ca; stroke-width:10 }
+    .track .rail { stroke:#d83427; stroke-width:6 }
+    .track.active .rail { stroke:#ff922b }
+  </style>
+      <g pointer-events="none"><defs>
+      <linearGradient id="ocean" x2="0.35" y2="1">
+        <stop stop-color="#218cbf"/><stop offset="1" stop-color="#1166a7"/>
+      </linearGradient>
+      <linearGradient id="grass" x1="0.14" y1="0" x2=".49" y2="1">
+        <stop stop-color="#68ad59"/><stop offset=".29" stop-color="#90c75f"/>
+        <stop offset=".68" stop-color="#aad460"/><stop offset="1" stop-color="#d8cd62"/>
+      </linearGradient>
+      <linearGradient id="west" x2=".35" y2="1">
+        <stop stop-color="#4ea971"/><stop offset="1" stop-color="#89c95e"/>
+      </linearGradient>
+      <linearGradient id="edge" x2="0" y2="1">
+        <stop stop-color="#a1c9bc" stop-opacity=".36"/><stop offset="1" stop-color="#bdd6ac"/>
+      </linearGradient>
+      <pattern id="waves" width="157" height="96" patternUnits="userSpaceOnUse">
+        <path d="M12 15h15v-3h14m-13 9h11m39 40h8v-3h16v3h8m-19 6h12" fill="none" stroke="#a3e6ee" stroke-width="2.6" opacity=".23"/>
+      </pattern>
+      <pattern id="grassTufts" width="78" height="62" patternUnits="userSpaceOnUse">
+        <path d="M5 10h5v4H5zm37 33h8v3h-8zm10-6h4v4h-4z" fill="#387a43" opacity=".18"/>
+        <path d="M55 12h7v4h-7zM11 45h4v4h-4z" fill="#fffebb" opacity=".35"/>
+      </pattern>
+      <g id="tree">
+        <path fill="#44773c" d="M-3 -8h6V2h-6z"/>
+        <path fill="#247a4a" d="M-3 -32h6v6h4v7h4v5H8v4h6v6h-28v-6h5v-4h-3v-5h5v-7h4z"/>
+        <path fill="#46a253" d="M-3 -32h5v8h-4v8h-4v5h-7v-2h4v-3h-3v-3h5v-7h4z"/>
+      </g>
+      <g id="grove" opacity=".78">
+        <use xlink:href="#tree" transform="translate(-13 0) scale(.7)"/>
+        <use xlink:href="#tree" transform="translate(5 -4) scale(.91)"/>
+        <use xlink:href="#tree" transform="translate(21 3) scale(.62)"/>
+      </g>
+      <g id="peak">
+        <path fill="#6a8848" d="M-28 0v-6h5v-7h6v-8h5v-8h6v-9H5v9h6v8h6v8h6v7h6v6z"/>
+        <path fill="#a5ad69" d="M-28 0v-6h5v-7h6v-8h5v-8h6v-9H1v18h-6v8h-6v9h-5V0z"/>
+        <path fill="#fff2c7" d="M-12 -21v-8h6v-9H5v9h6v8H4v-4h-8v4z"/>
+      </g>
+      <g id="boat">
+        <path fill="#144e79" d="M-22 4h44l-9 10h-26zM-2-29h3V6h-3z"/>
+        <path fill="#fff8d5" d="M-5-26V0h-16z"/><path fill="#ffc554" d="M4-21V0h13z"/>
+        <path stroke="#78d8e5" stroke-width="3" d="M-25 16h52m-59 6h12m7 0H9"/>
+      </g>
+      <path id="land" d="M1177.6,212.5L1180,219.6L1184.1,222.3L1185.7,228.3L1178.2,231.5L1173.8,232L1172.4,242.4L1174.5,245.4L1178.7,248.1L1179.9,251.3L1180.7,266.7L1172.1,275.9L1160,286.3L1100.9,319.8L1086.8,336L1081.5,339.7L1037.5,349.9L1006.8,360.8L992,364.8L973.6,383.7L964.9,391.4L971.9,393.5L980,402.5L977.2,406.6L965.4,412.8L960.3,414.7L957.5,413.7L954.8,414.5L935,447.4L917.6,471L907.7,481.3L897.7,496.7L876.2,536.3L876,547.7L886.6,587.1L892.7,597.5L901.2,606.2L917.3,613.6L921.2,620.9L915.7,627.8L899.6,640.2L871.6,656.8L859.7,670L857.1,682.7L849,688.4L845.9,706.2L840.9,717.9L839.9,721.9L834.7,730.9L833.9,737.4L842.6,746.3L838.3,750.2L834,751.9L824.2,753L791,754.1L764.3,773.4L750.9,790.6L738.9,822.5L724.2,841.3L717.7,844.8L707.7,836.5L695.1,835.3L683,838L676.6,844.5L666.6,848.2L656.9,845L635.8,843.3L626.4,843.6L611.8,849L599.2,845.4L578,843.6L532.1,847.8L526.3,849.8L520.6,857.7L505.9,871.4L483.7,871.8L463.5,880.6L458.5,886.1L450.1,901.5L447.4,912.7L445.7,912.8L443.5,910L440.4,910.9L438.8,919.5L431.2,923.4L424.9,924.8L409.3,917.9L396.3,907.5L389.5,906.7L378.5,890.6L373.7,880.3L370.3,869.1L371,864.9L370.1,861.3L360.3,856.8L357.9,846.6L365,833.4L370.9,827.7L374.5,826.1L365.6,826.7L359.2,835.2L351,821.5L317.6,794.9L319.8,788.8L319.4,785.5L313.8,792.6L310,794.4L292.9,793.3L273.2,796.5L265.8,797.8L236.7,815.8L227.8,815.9L211,807.9L181.4,805.4L171.7,803L159.7,808.2L150.4,808.1L142.9,814.7L137.6,812.9L143.7,798L153.3,768.6L152.9,750.6L155.2,735L152.5,719.5L147.7,709.9L154.3,684.8L153.5,671.9L147.6,655.6L165.7,658.1L160.1,651.6L154.6,647.7L149.2,648.6L144.7,648.3L129.3,654.7L121.5,656.6L119.3,655.5L120.1,645.3L116.1,632.3L122.3,628.8L129.5,627.8L135.6,622.2L139.4,616L137.4,604.9L142.7,594.3L155.2,585.4L148.7,586.7L141.3,592.3L129.7,612.5L125.9,622.7L125.5,626.9L121.3,628L115.9,626L107.1,627.7L102.5,626.6L97.1,624L96.6,616.5L97,610.4L100.7,598.5L102.1,581.6L107.4,566.5L107,562.5L105.5,556.5L110.2,550.6L116,546.7L124.8,533.7L137.1,502.8L151.3,470L150.1,466L147.1,462.9L148.3,454.1L156.8,415.5L160.3,410.5L164.3,399.2L165.2,381L166.8,368.4L166.4,362.1L165.2,354.5L159.7,340L154,309.4L153.6,299.2L158.3,294L150.5,293.3L147,286.7L147.8,279.2L156.4,267L150,268.6L147.8,266.4L147,248.8L156.8,237.1L163.8,230L160.5,228.6L153.1,228.8L153.6,223.3L157.1,220.6L160.4,214.7L156.5,212.1L153.4,208.2L153.6,197.9L154.5,193.8L153.5,189.3L138.5,195.4L134.6,194.4L134.4,186.8L142.8,175.2L143.6,171.7L133.9,170L126.6,164.3L122.2,159.2L117.4,151.8L117.4,145.3L122.3,129.9L129.3,125.5L135.4,122.7L148.2,112.1L165.9,114.1L176.9,111.8L186.7,106.4L192.3,105.2L201.4,100.4L201.1,94L198,89.3L200.8,84.8L210.9,79.3L222.2,72.1L235.2,70.7L248.3,64.3L257.1,68.4L264.9,67L273.8,71.9L285.5,83.2L302.6,87.7L316.3,84.2L340.4,83.4L352.5,84.9L373.9,82.1L386.2,83.1L406,77.5L421.4,84.5L451.3,87.8L469.2,93.5L518.8,103.1L536.7,103.2L562,97.8L572.8,93.7L582.6,96.1L597,91.5L603.9,92.5L612.9,99.1L644.6,108L653,100.4L659.2,98.8L682,103.4L705,112.8L716.9,113.5L734.4,110.9L748.3,104.7L751.2,104L751.4,107.8L754.7,113.2L758.2,115.1L765.5,117.9L771,118.2L778.7,119.5L783.9,122.6L784.2,127.4L782.9,132.7L779.7,137.6L777.9,141.4L779.6,143.5L782.4,145.2L785.3,145.7L787.3,145.1L788.8,142.1L791.7,138.5L793.3,138L793.2,140.1L794.6,142.7L803.9,146.9L824.5,154.9L832.6,155L839.1,156L841,159.3L854.1,171.6L857.2,171.3L863.1,171.6L870.1,170.6L875.2,168.3L878.6,168.7L882.2,171.1L886.6,173.2L892.1,177.2L897.1,182.2L900.5,183.9L921.2,180.5L925.8,183.4L930.7,183.4L936.2,182.6L948.2,184.2L957.9,183.8L958.7,182.6L959.6,171.5L961.1,167.6L963.4,166.5L969.2,167.3L990.1,173.9L998.7,178L1007,181.2L1014.2,181.5L1019,183.7L1025.7,194.2L1028.3,191.3L1031.9,189L1037.6,189.9L1049.7,193.3L1052.2,196.4L1052.3,198.6L1050.1,202L1049.4,204.5L1062.5,209.7L1068.3,213.1L1070.3,216.8L1073.3,220.6L1077.2,221.2L1082.8,217.5L1091.5,213.7L1106.3,217.1L1122.8,222L1129.9,222.6L1130.2,220.2L1131.5,216.8L1134.2,215.1L1138.3,214.6L1143.9,212.8L1150.3,209.8L1157,208.5L1164.1,210.8L1172.6,212.6L1177.6,212.5Z"/>
+      <clipPath id="inland"><use xlink:href="#land"/></clipPath>
+    </defs>
+    <rect x="-1200" y="-600" width="3680" height="2188" fill="url(#ocean)"/>
+    <rect x="-1200" y="-600" width="3680" height="2188" fill="url(#waves)"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M1177.6,212.5L1180,219.6L1184.1,222.3L1185.7,228.3L1178.2,231.5L1173.8,232L1172.4,242.4L1174.5,245.4L1178.7,248.1L1179.9,251.3L1180.7,266.7L1172.1,275.9L1160,286.3L1100.9,319.8L1086.8,336L1081.5,339.7L1037.5,349.9L1006.8,360.8L992,364.8L973.6,383.7L964.9,391.4L971.9,393.5L980,402.5L977.2,406.6L965.4,412.8L960.3,414.7L957.5,413.7L954.8,414.5L935,447.4L917.6,471L907.7,481.3L897.7,496.7L876.2,536.3L876,547.7L886.6,587.1L892.7,597.5L901.2,606.2L917.3,613.6L921.2,620.9L915.7,627.8L899.6,640.2L871.6,656.8L859.7,670L857.1,682.7L849,688.4L845.9,706.2L840.9,717.9L839.9,721.9L834.7,730.9L833.9,737.4L842.6,746.3L838.3,750.2L834,751.9L824.2,753L791,754.1L764.3,773.4L750.9,790.6L738.9,822.5L724.2,841.3L717.7,844.8L707.7,836.5L695.1,835.3L683,838L676.6,844.5L666.6,848.2L656.9,845L635.8,843.3L626.4,843.6L611.8,849L599.2,845.4L578,843.6L532.1,847.8L526.3,849.8L520.6,857.7L505.9,871.4L483.7,871.8L463.5,880.6L458.5,886.1L450.1,901.5L447.4,912.7L445.7,912.8L443.5,910L440.4,910.9L438.8,919.5L431.2,923.4L424.9,924.8L409.3,917.9L396.3,907.5L389.5,906.7L378.5,890.6L373.7,880.3L370.3,869.1L371,864.9L370.1,861.3L360.3,856.8L357.9,846.6L365,833.4L370.9,827.7L374.5,826.1L365.6,826.7L359.2,835.2L351,821.5L317.6,794.9L319.8,788.8L319.4,785.5L313.8,792.6L310,794.4L292.9,793.3L273.2,796.5L265.8,797.8L236.7,815.8L227.8,815.9L211,807.9L181.4,805.4L171.7,803L159.7,808.2L150.4,808.1L142.9,814.7L137.6,812.9L143.7,798L153.3,768.6L152.9,750.6L155.2,735L152.5,719.5L147.7,709.9L154.3,684.8L153.5,671.9L147.6,655.6L165.7,658.1L160.1,651.6L154.6,647.7L149.2,648.6L144.7,648.3L129.3,654.7L121.5,656.6L119.3,655.5L120.1,645.3L116.1,632.3L122.3,628.8L129.5,627.8L135.6,622.2L139.4,616L137.4,604.9L142.7,594.3L155.2,585.4L148.7,586.7L141.3,592.3L129.7,612.5L125.9,622.7L125.5,626.9L121.3,628L115.9,626L107.1,627.7L102.5,626.6L97.1,624L96.6,616.5L97,610.4L100.7,598.5L102.1,581.6L107.4,566.5L107,562.5L105.5,556.5L110.2,550.6L116,546.7L124.8,533.7L137.1,502.8L151.3,470L150.1,466L147.1,462.9L148.3,454.1L156.8,415.5L160.3,410.5L164.3,399.2L165.2,381L166.8,368.4L166.4,362.1L165.2,354.5L159.7,340L154,309.4L153.6,299.2L158.3,294L150.5,293.3L147,286.7L147.8,279.2L156.4,267L150,268.6L147.8,266.4L147,248.8L156.8,237.1L163.8,230L160.5,228.6L153.1,228.8L153.6,223.3L157.1,220.6L160.4,214.7L156.5,212.1L153.4,208.2L153.6,197.9L154.5,193.8L153.5,189.3L138.5,195.4L134.6,194.4L134.4,186.8L142.8,175.2L143.6,171.7L133.9,170L126.6,164.3L122.2,159.2L117.4,151.8L117.4,145.3L122.3,129.9L129.3,125.5L135.4,122.7L148.2,112.1L165.9,114.1L176.9,111.8L186.7,106.4L192.3,105.2L201.4,100.4L201.1,94L198,89.3L200.8,84.8L210.9,79.3L222.2,72.1L235.2,70.7L248.3,64.3L257.1,68.4L264.9,67L273.8,71.9L285.5,83.2L302.6,87.7L316.3,84.2L340.4,83.4L352.5,84.9L373.9,82.1L386.2,83.1L406,77.5L421.4,84.5L451.3,87.8L469.2,93.5L518.8,103.1L536.7,103.2L562,97.8L572.8,93.7L582.6,96.1L597,91.5L603.9,92.5L612.9,99.1L644.6,108L653,100.4L659.2,98.8L682,103.4L705,112.8L716.9,113.5L734.4,110.9L748.3,104.7L751.2,104" stroke="#39c6da" stroke-opacity=".35" stroke-width="44"/>
+      <path d="M1177.6,212.5L1180,219.6L1184.1,222.3L1185.7,228.3L1178.2,231.5L1173.8,232L1172.4,242.4L1174.5,245.4L1178.7,248.1L1179.9,251.3L1180.7,266.7L1172.1,275.9L1160,286.3L1100.9,319.8L1086.8,336L1081.5,339.7L1037.5,349.9L1006.8,360.8L992,364.8L973.6,383.7L964.9,391.4L971.9,393.5L980,402.5L977.2,406.6L965.4,412.8L960.3,414.7L957.5,413.7L954.8,414.5L935,447.4L917.6,471L907.7,481.3L897.7,496.7L876.2,536.3L876,547.7L886.6,587.1L892.7,597.5L901.2,606.2L917.3,613.6L921.2,620.9L915.7,627.8L899.6,640.2L871.6,656.8L859.7,670L857.1,682.7L849,688.4L845.9,706.2L840.9,717.9L839.9,721.9L834.7,730.9L833.9,737.4L842.6,746.3L838.3,750.2L834,751.9L824.2,753L791,754.1L764.3,773.4L750.9,790.6L738.9,822.5L724.2,841.3L717.7,844.8L707.7,836.5L695.1,835.3L683,838L676.6,844.5L666.6,848.2L656.9,845L635.8,843.3L626.4,843.6L611.8,849L599.2,845.4L578,843.6L532.1,847.8L526.3,849.8L520.6,857.7L505.9,871.4L483.7,871.8L463.5,880.6L458.5,886.1L450.1,901.5L447.4,912.7L445.7,912.8L443.5,910L440.4,910.9L438.8,919.5L431.2,923.4L424.9,924.8L409.3,917.9L396.3,907.5L389.5,906.7L378.5,890.6L373.7,880.3L370.3,869.1L371,864.9L370.1,861.3L360.3,856.8L357.9,846.6L365,833.4L370.9,827.7L374.5,826.1L365.6,826.7L359.2,835.2L351,821.5L317.6,794.9L319.8,788.8L319.4,785.5L313.8,792.6L310,794.4L292.9,793.3L273.2,796.5L265.8,797.8L236.7,815.8L227.8,815.9L211,807.9L181.4,805.4L171.7,803L159.7,808.2L150.4,808.1L142.9,814.7L137.6,812.9L143.7,798L153.3,768.6L152.9,750.6L155.2,735L152.5,719.5L147.7,709.9L154.3,684.8L153.5,671.9L147.6,655.6L165.7,658.1L160.1,651.6L154.6,647.7L149.2,648.6L144.7,648.3L129.3,654.7L121.5,656.6L119.3,655.5L120.1,645.3L116.1,632.3L122.3,628.8L129.5,627.8L135.6,622.2L139.4,616L137.4,604.9L142.7,594.3L155.2,585.4L148.7,586.7L141.3,592.3L129.7,612.5L125.9,622.7L125.5,626.9L121.3,628L115.9,626L107.1,627.7L102.5,626.6L97.1,624L96.6,616.5L97,610.4L100.7,598.5L102.1,581.6L107.4,566.5L107,562.5L105.5,556.5L110.2,550.6L116,546.7L124.8,533.7L137.1,502.8L151.3,470L150.1,466L147.1,462.9L148.3,454.1L156.8,415.5L160.3,410.5L164.3,399.2L165.2,381L166.8,368.4L166.4,362.1L165.2,354.5L159.7,340L154,309.4L153.6,299.2L158.3,294L150.5,293.3L147,286.7L147.8,279.2L156.4,267L150,268.6L147.8,266.4L147,248.8L156.8,237.1L163.8,230L160.5,228.6L153.1,228.8L153.6,223.3L157.1,220.6L160.4,214.7L156.5,212.1L153.4,208.2L153.6,197.9L154.5,193.8L153.5,189.3L138.5,195.4L134.6,194.4L134.4,186.8L142.8,175.2L143.6,171.7L133.9,170L126.6,164.3L122.2,159.2L117.4,151.8L117.4,145.3L122.3,129.9L129.3,125.5L135.4,122.7L148.2,112.1L165.9,114.1L176.9,111.8L186.7,106.4L192.3,105.2L201.4,100.4L201.1,94L198,89.3L200.8,84.8L210.9,79.3L222.2,72.1L235.2,70.7L248.3,64.3L257.1,68.4L264.9,67L273.8,71.9L285.5,83.2L302.6,87.7L316.3,84.2L340.4,83.4L352.5,84.9L373.9,82.1L386.2,83.1L406,77.5L421.4,84.5L451.3,87.8L469.2,93.5L518.8,103.1L536.7,103.2L562,97.8L572.8,93.7L582.6,96.1L597,91.5L603.9,92.5L612.9,99.1L644.6,108L653,100.4L659.2,98.8L682,103.4L705,112.8L716.9,113.5L734.4,110.9L748.3,104.7L751.2,104" stroke="#6de1dd" stroke-width="21" stroke-opacity=".76"/>
+      <path d="M751.2,104L765.1,100.6L777.6,86.6L789.4,35.8L798,-24.2L801.8,-184.3L1500.3,-184.3L1500.3,98.1L1276.8,98.5L1263.9,95.9L1258.6,93.3L1254.4,86.7L1251.2,84.6L1249.3,83.3L1237.2,86.7L1233,91.9L1226.4,98L1181.7,127.8L1173.5,140.3L1164,158.7L1163.3,167.3L1167.3,194.8L1176.5,209.2L1177.6,212.5L1177.6,212.5L1172.6,212.6L1164.1,210.8L1157,208.5L1150.3,209.8L1143.9,212.8L1138.3,214.6L1134.2,215.1L1131.5,216.8L1130.2,220.2L1129.9,222.6L1122.8,222L1106.3,217.1L1091.5,213.7L1082.8,217.5L1077.2,221.2L1073.3,220.6L1070.3,216.8L1068.3,213.1L1062.5,209.7L1049.4,204.5L1050.1,202L1052.3,198.6L1052.2,196.4L1049.7,193.3L1037.6,189.9L1031.9,189L1028.3,191.3L1025.7,194.2L1019,183.7L1014.2,181.5L1007,181.2L998.7,178L990.1,173.9L969.2,167.3L963.4,166.5L961.1,167.6L959.6,171.5L958.7,182.6L957.9,183.8L948.2,184.2L936.2,182.6L930.7,183.4L925.8,183.4L921.2,180.5L900.5,183.9L897.1,182.2L892.1,177.2L886.6,173.2L882.2,171.1L878.6,168.7L875.2,168.3L870.1,170.6L863.1,171.6L857.2,171.3L854.1,171.6L841,159.3L839.1,156L832.6,155L824.5,154.9L803.9,146.9L794.6,142.7L793.2,140.1L793.3,138L791.7,138.5L788.8,142.1L787.3,145.1L785.3,145.7L782.4,145.2L779.6,143.5L777.9,141.4L779.7,137.6L782.9,132.7L784.2,127.4L783.9,122.6L778.7,119.5L771,118.2L765.5,117.9L758.2,115.1L754.7,113.2L751.4,107.8L751.2,104Z" fill="url(#edge)"/>
+      <use xlink:href="#land" fill="url(#grass)"/>
+      <path d="M156.4,267L164.4,259.5L172.4,254.6L176.8,252.8L195.1,247.7L200,245.2L204.5,245.6L205.2,248L207.8,252.8L210.8,256L211.5,258.5L204.4,268.6L203.5,272.1L207.2,278.6L207.8,280.5L209.6,281.4L214.6,281.1L223.4,276.9L229.4,273.4L231.4,274.9L248.8,272.9L252.9,274.5L255.6,276.3L264.1,278.7L273.4,279L284.9,275.6L289.9,272.1L290.9,268.3L291.2,265.5L292.6,263.6L295.3,262.6L299.4,264.5L305.2,266L319.3,266.6L322,264.5L326.8,265.1L333,267.8L340.3,266.9L344,270.1L345.5,274.5L345.9,283.9L345.4,293.4L346.8,296.9L351.7,297.8L359.6,297.7L366.7,300.3L372.3,304.8L374.1,309.4L374.9,312.5L372.2,314.3L368.3,321.1L358.6,329.9L344.8,337.9L334.2,347.8L326.9,359.7L317.8,364.7L315,367.5L313.9,370.7L319.9,385.2L321.8,396.4L323.3,410.1L322.3,414L321.8,429.1L320.4,433.6L320.8,437.2L323,441L324,444.7L319.8,449.4L312.2,454.9L306.5,459.7L305,464.2L305.4,467L314.9,476.6L316.6,480.5L315.4,489.9L309.9,505.3L304.7,514.7L303.8,515.6L297.8,518.3L269.1,518.4L262.2,520.5L263.1,522.4L269.9,534.5L276.9,540.9L279.2,542.4L281.7,556.5L293.1,579L304.1,582.2L308,587.8L307.3,595.7L303.9,604.4L297.1,613.3L289.1,619.6L283.8,625.8L283.4,633.1L281.7,642.3L279.2,649.5L278.6,654.4L298.7,685.2L309.9,683.7L311.4,684.4L309.4,691.7L305.8,700.3L301.6,701.9L292,704.6L282.9,715.7L275.5,729L270,735.5L264.9,751.4L265.5,758.3L268,768.9L273.2,796.5L265.8,797.8L236.7,815.8L227.8,815.9L211,807.9L181.4,805.4L171.7,803L159.7,808.2L150.4,808.1L142.9,814.7L137.6,812.9L143.7,798L153.3,768.6L152.9,750.6L155.2,735L152.5,719.5L147.7,709.9L154.3,684.8L153.5,671.9L147.6,655.6L165.7,658.1L160.1,651.6L154.6,647.7L149.2,648.6L144.7,648.3L129.3,654.7L121.5,656.6L119.3,655.5L120.1,645.3L116.1,632.3L122.3,628.8L129.5,627.8L135.6,622.2L139.4,616L137.4,604.9L142.7,594.3L155.2,585.4L148.7,586.7L141.3,592.3L129.7,612.5L125.9,622.7L125.5,626.9L121.3,628L115.9,626L107.1,627.7L102.5,626.6L97.1,624L96.6,616.5L97,610.4L100.7,598.5L102.1,581.6L107.4,566.5L107,562.5L105.5,556.5L110.2,550.6L116,546.7L124.8,533.7L137.1,502.8L151.3,470L150.1,466L147.1,462.9L148.3,454.1L156.8,415.5L160.3,410.5L164.3,399.2L165.2,381L166.8,368.4L166.4,362.1L165.2,354.5L159.7,340L154,309.4L153.6,299.2L158.3,294L150.5,293.3L147,286.7L147.8,279.2L156.4,267Z" fill="url(#west)"/>
+      <path d="M1049.4,204.5L1047,205.2L1039.2,209.8L1034.7,211.4L1030.7,212.2L1027.5,211.8L1025.7,209.2L1025.9,205.1L1025.2,201.5L1024.6,199.5L1025.7,194.2L1028.3,191.3L1031.9,189L1037.6,189.9L1049.7,193.3L1052.2,196.4L1052.3,198.6L1050.1,202L1049.4,204.5Z" fill="#87b675" stroke="#447c58" stroke-width="1.8"/>
+      <g clip-path="url(#inland)">
+        <use xlink:href="#land" fill="url(#grassTufts)"/>
+        <path d="M393.4,499.3L405.7,504.3L422.3,505.4L459.9,503.8 M671.2,424.1L684.6,402.3 M662.4,268.5L687.5,277.2L695.9,283.1L695.8,289.1L697.6,295.2L703.3,304.4L691.3,313.7L681.2,315.5L669,313L660,312.8L654.1,315.2L645.3,313.4L633.5,307.4L613.5,301.3L585.2,295.2L568.4,294.6L563.2,299.6L550.9,301.5L531.6,300.6L505.3,305.8L471.8,317.3L452,320.1L445.9,314.3L434,313L416.3,316.3L406.8,317L402.5,319L395.5,317.1L385.1,311.3L377.8,310.6L372.2,314.3L368.3,321.1L358.6,329.9L344.8,337.9L334.2,347.8L326.9,359.7L317.8,364.7L306.8,363L300.6,359.1L299,353.2L287,350.6L252.3,351.5L202.6,361.5L186.4,362.3L175.3,357.5L165.2,354.5 M547.2,148L554.6,149.1L558.7,154.6L561.8,164.7L566.5,168.7L572.7,166.6L578.5,166.9L584,169.6L588.1,167.9L590.8,161.7L595.1,160.6L604,166.5L610.1,170.8L619.8,172.4L635.3,172.9L647.6,176.5L656.6,183.2L661.9,188.8L663.6,193.6L669.3,198.2L679.1,202.9L685.7,204.1L689.2,201.8L700,203.3L718.1,208.6L734.2,217L755.2,234.2L784.4,262.9L809.5,282.5L840.3,302.6L859.2,318.4L866.2,330.1L878.4,337.3L895.8,340.1L907.5,337.6L913.5,330L918.3,326L921.8,325.7L926.4,327.3L932.2,330.8L934.9,335.2L934.5,340.5L935.1,343.2L937.7,343.4L948.8,344L954.3,347.3L957.9,353.4L959.6,358.4L959.6,362.4L956.3,367.5L949.9,373.6L948.1,382.4L951,393.7L959.5,400.1L980,402.6 M393.4,499.3L365.2,509.2L347.6,511.1L331.1,508.4L316.6,509.9L297.8,518.3 M671.3,424.1L651.8,452.3L640,465.5L629.3,473.2L616.1,477.5L600.3,478.6L585.6,483.4L571.8,491.8L558.3,496.1L545.2,496.3L536.2,500.7L526.9,497.7L509.8,488.7L498.8,484.9L493.9,486.4L487.6,491.7L480,500.6L472.1,504.8L459.7,503.8 M741.7,416L728.6,400L721.4,394.2L713.1,392.7L684.6,402.3 M297.8,518.3L269.1,518.4L252.1,523.6L237.3,533.9L224.1,539.3L206.9,540.2L190.6,542L178.3,552.8L166.3,566.4L159.4,581.2L155.2,585.4" stroke="#4aa5bb" stroke-opacity=".8" stroke-width="3.7"/>
+        <use xlink:href="#grove" transform="translate(184 179) scale(1.3)"/><use xlink:href="#grove" transform="translate(259 207) scale(1)"/><use xlink:href="#grove" transform="translate(331 243) scale(0.85)"/><use xlink:href="#grove" transform="translate(497 207) scale(1)"/><use xlink:href="#grove" transform="translate(555 150) scale(0.9)"/><use xlink:href="#grove" transform="translate(622 202) scale(0.8)"/><use xlink:href="#grove" transform="translate(705 180) scale(1)"/><use xlink:href="#grove" transform="translate(790 232) scale(0.88)"/><use xlink:href="#grove" transform="translate(1063 277) scale(0.65)"/><use xlink:href="#grove" transform="translate(644 325) scale(1)"/><use xlink:href="#grove" transform="translate(264 304) scale(1)"/><use xlink:href="#grove" transform="translate(204 397) scale(0.85)"/><use xlink:href="#grove" transform="translate(428 375) scale(0.71)"/><use xlink:href="#grove" transform="translate(484 472) scale(1)"/><use xlink:href="#grove" transform="translate(280 502) scale(0.66)"/><use xlink:href="#grove" transform="translate(195 559) scale(1)"/><use xlink:href="#grove" transform="translate(202 679) scale(1)"/><use xlink:href="#grove" transform="translate(272 724) scale(0.83)"/><use xlink:href="#grove" transform="translate(369 671) scale(1)"/><use xlink:href="#grove" transform="translate(479 661) scale(0.87)"/><use xlink:href="#grove" transform="translate(537 624) scale(0.85)"/><use xlink:href="#grove" transform="translate(633 572) scale(1)"/><use xlink:href="#grove" transform="translate(707 512) scale(0.83)"/><use xlink:href="#grove" transform="translate(823 426) scale(0.92)"/><use xlink:href="#grove" transform="translate(758 642) scale(0.9)"/><use xlink:href="#grove" transform="translate(789 729) scale(0.8)"/><use xlink:href="#grove" transform="translate(510 785) scale(0.66)"/><use xlink:href="#grove" transform="translate(445 835) scale(0.9)"/><use xlink:href="#peak" transform="translate(292 173) scale(0.76)"/><use xlink:href="#peak" transform="translate(320 164) scale(0.94)"/><use xlink:href="#peak" transform="translate(350 170) scale(0.67)"/><use xlink:href="#peak" transform="translate(378 157) scale(1.05)"/><use xlink:href="#peak" transform="translate(414 162) scale(0.78)"/><use xlink:href="#peak" transform="translate(451 151) scale(0.84)"/><use xlink:href="#peak" transform="translate(476 154) scale(0.55)"/><use xlink:href="#peak" transform="translate(793 188) scale(0.62)"/><use xlink:href="#peak" transform="translate(821 197) scale(0.88)"/><use xlink:href="#peak" transform="translate(855 205) scale(1.1)"/><use xlink:href="#peak" transform="translate(888 210) scale(0.77)"/><use xlink:href="#peak" transform="translate(918 214) scale(0.92)"/><use xlink:href="#peak" transform="translate(947 215) scale(0.54)"/><use xlink:href="#peak" transform="translate(1018 238) scale(0.67)"/><use xlink:href="#peak" transform="translate(1040 237) scale(0.82)"/><use xlink:href="#peak" transform="translate(341 445) scale(0.73)"/><use xlink:href="#peak" transform="translate(371 431) scale(0.95)"/><use xlink:href="#peak" transform="translate(399 423) scale(0.65)"/><use xlink:href="#peak" transform="translate(421 413) scale(0.52)"/><use xlink:href="#peak" transform="translate(527 417) scale(0.58)"/><use xlink:href="#peak" transform="translate(682 374) scale(0.66)"/><use xlink:href="#peak" transform="translate(705 396) scale(0.92)"/><use xlink:href="#peak" transform="translate(731 410) scale(0.62)"/><use xlink:href="#peak" transform="translate(757 438) scale(0.71)"/><use xlink:href="#peak" transform="translate(569 824) scale(0.57)"/><use xlink:href="#peak" transform="translate(658 843) scale(0.52)"/><use xlink:href="#peak" transform="translate(691 844) scale(0.74)"/>
+      </g>
+      <path d="M1177.6,212.5L1180,219.6L1184.1,222.3L1185.7,228.3L1178.2,231.5L1173.8,232L1172.4,242.4L1174.5,245.4L1178.7,248.1L1179.9,251.3L1180.7,266.7L1172.1,275.9L1160,286.3L1100.9,319.8L1086.8,336L1081.5,339.7L1037.5,349.9L1006.8,360.8L992,364.8L973.6,383.7L964.9,391.4L971.9,393.5L980,402.5L977.2,406.6L965.4,412.8L960.3,414.7L957.5,413.7L954.8,414.5L935,447.4L917.6,471L907.7,481.3L897.7,496.7L876.2,536.3L876,547.7L886.6,587.1L892.7,597.5L901.2,606.2L917.3,613.6L921.2,620.9L915.7,627.8L899.6,640.2L871.6,656.8L859.7,670L857.1,682.7L849,688.4L845.9,706.2L840.9,717.9L839.9,721.9L834.7,730.9L833.9,737.4L842.6,746.3L838.3,750.2L834,751.9L824.2,753L791,754.1L764.3,773.4L750.9,790.6L738.9,822.5L724.2,841.3L717.7,844.8L707.7,836.5L695.1,835.3L683,838L676.6,844.5L666.6,848.2L656.9,845L635.8,843.3L626.4,843.6L611.8,849L599.2,845.4L578,843.6L532.1,847.8L526.3,849.8L520.6,857.7L505.9,871.4L483.7,871.8L463.5,880.6L458.5,886.1L450.1,901.5L447.4,912.7L445.7,912.8L443.5,910L440.4,910.9L438.8,919.5L431.2,923.4L424.9,924.8L409.3,917.9L396.3,907.5L389.5,906.7L378.5,890.6L373.7,880.3L370.3,869.1L371,864.9L370.1,861.3L360.3,856.8L357.9,846.6L365,833.4L370.9,827.7L374.5,826.1L365.6,826.7L359.2,835.2L351,821.5L317.6,794.9L319.8,788.8L319.4,785.5L313.8,792.6L310,794.4L292.9,793.3L273.2,796.5L265.8,797.8L236.7,815.8L227.8,815.9L211,807.9L181.4,805.4L171.7,803L159.7,808.2L150.4,808.1L142.9,814.7L137.6,812.9L143.7,798L153.3,768.6L152.9,750.6L155.2,735L152.5,719.5L147.7,709.9L154.3,684.8L153.5,671.9L147.6,655.6L165.7,658.1L160.1,651.6L154.6,647.7L149.2,648.6L144.7,648.3L129.3,654.7L121.5,656.6L119.3,655.5L120.1,645.3L116.1,632.3L122.3,628.8L129.5,627.8L135.6,622.2L139.4,616L137.4,604.9L142.7,594.3L155.2,585.4L148.7,586.7L141.3,592.3L129.7,612.5L125.9,622.7L125.5,626.9L121.3,628L115.9,626L107.1,627.7L102.5,626.6L97.1,624L96.6,616.5L97,610.4L100.7,598.5L102.1,581.6L107.4,566.5L107,562.5L105.5,556.5L110.2,550.6L116,546.7L124.8,533.7L137.1,502.8L151.3,470L150.1,466L147.1,462.9L148.3,454.1L156.8,415.5L160.3,410.5L164.3,399.2L165.2,381L166.8,368.4L166.4,362.1L165.2,354.5L159.7,340L154,309.4L153.6,299.2L158.3,294L150.5,293.3L147,286.7L147.8,279.2L156.4,267L150,268.6L147.8,266.4L147,248.8L156.8,237.1L163.8,230L160.5,228.6L153.1,228.8L153.6,223.3L157.1,220.6L160.4,214.7L156.5,212.1L153.4,208.2L153.6,197.9L154.5,193.8L153.5,189.3L138.5,195.4L134.6,194.4L134.4,186.8L142.8,175.2L143.6,171.7L133.9,170L126.6,164.3L122.2,159.2L117.4,151.8L117.4,145.3L122.3,129.9L129.3,125.5L135.4,122.7L148.2,112.1L165.9,114.1L176.9,111.8L186.7,106.4L192.3,105.2L201.4,100.4L201.1,94L198,89.3L200.8,84.8L210.9,79.3L222.2,72.1L235.2,70.7L248.3,64.3L257.1,68.4L264.9,67L273.8,71.9L285.5,83.2L302.6,87.7L316.3,84.2L340.4,83.4L352.5,84.9L373.9,82.1L386.2,83.1L406,77.5L421.4,84.5L451.3,87.8L469.2,93.5L518.8,103.1L536.7,103.2L562,97.8L572.8,93.7L582.6,96.1L597,91.5L603.9,92.5L612.9,99.1L644.6,108L653,100.4L659.2,98.8L682,103.4L705,112.8L716.9,113.5L734.4,110.9L748.3,104.7L751.2,104" stroke="#fff1a7" stroke-width="5"/>
+      <path d="M751.2,104L751.4,107.8L754.7,113.2L758.2,115.1L765.5,117.9L771,118.2L778.7,119.5L783.9,122.6L784.2,127.4L782.9,132.7L779.7,137.6L777.9,141.4L779.6,143.5L782.4,145.2L785.3,145.7L787.3,145.1L788.8,142.1L791.7,138.5L793.3,138L793.2,140.1L794.6,142.7L803.9,146.9L824.5,154.9L832.6,155L839.1,156L841,159.3L854.1,171.6L857.2,171.3L863.1,171.6L870.1,170.6L875.2,168.3L878.6,168.7L882.2,171.1L886.6,173.2L892.1,177.2L897.1,182.2L900.5,183.9L921.2,180.5L925.8,183.4L930.7,183.4L936.2,182.6L948.2,184.2L957.9,183.8L958.7,182.6L959.6,171.5L961.1,167.6L963.4,166.5L969.2,167.3L990.1,173.9L998.7,178L1007,181.2L1014.2,181.5L1019,183.7L1025.7,194.2L1028.3,191.3L1031.9,189L1037.6,189.9L1049.7,193.3L1052.2,196.4L1052.3,198.6L1050.1,202L1049.4,204.5L1062.5,209.7L1068.3,213.1L1070.3,216.8L1073.3,220.6L1077.2,221.2L1082.8,217.5L1091.5,213.7L1106.3,217.1L1122.8,222L1129.9,222.6L1130.2,220.2L1131.5,216.8L1134.2,215.1L1138.3,214.6L1143.9,212.8L1150.3,209.8L1157,208.5L1164.1,210.8L1172.6,212.6L1177.6,212.5" stroke="#416e51" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="M156.4,267L164.4,259.5L172.4,254.6L176.8,252.8L195.1,247.7L200,245.2L204.5,245.6L205.2,248L207.8,252.8L210.8,256L211.5,258.5L204.4,268.6L203.5,272.1L207.2,278.6L207.8,280.5L209.6,281.4L214.6,281.1L223.4,276.9L229.4,273.4L231.4,274.9L248.8,272.9L252.9,274.5L255.6,276.3L264.1,278.7L273.4,279L284.9,275.6L289.9,272.1L290.9,268.3L291.2,265.5L292.6,263.6L295.3,262.6L299.4,264.5L305.2,266L319.3,266.6L322,264.5L326.8,265.1L333,267.8L340.3,266.9L344,270.1L345.5,274.5L345.9,283.9L345.4,293.4L346.8,296.9L351.7,297.8L359.6,297.7L366.7,300.3L372.3,304.8L374.1,309.4L374.9,312.5L372.2,314.3L368.3,321.1L358.6,329.9L344.8,337.9L334.2,347.8L326.9,359.7L317.8,364.7L315,367.5L313.9,370.7L319.9,385.2L321.8,396.4L323.3,410.1L322.3,414L321.8,429.1L320.4,433.6L320.8,437.2L323,441L324,444.7L319.8,449.4L312.2,454.9L306.5,459.7L305,464.2L305.4,467L314.9,476.6L316.6,480.5L315.4,489.9L309.9,505.3L304.7,514.7L303.8,515.6L297.8,518.3L269.1,518.4L262.2,520.5L263.1,522.4L269.9,534.5L276.9,540.9L279.2,542.4L281.7,556.5L293.1,579L304.1,582.2L308,587.8L307.3,595.7L303.9,604.4L297.1,613.3L289.1,619.6L283.8,625.8L283.4,633.1L281.7,642.3L279.2,649.5L278.6,654.4L298.7,685.2L309.9,683.7L311.4,684.4L309.4,691.7L305.8,700.3L301.6,701.9L292,704.6L282.9,715.7L275.5,729L270,735.5L264.9,751.4L265.5,758.3L268,768.9L273.2,796.5" stroke="#336d4c" stroke-width="4" stroke-dasharray="7 7"/>
+    </g>
+    <g text-anchor="middle" font-family="Verdana, sans-serif" font-weight="bold">
+      <g fill="#255337" opacity=".64" font-size="24" letter-spacing="7">
+        <text x="590" y="249">ESPAÑA</text>
+        <text transform="translate(250 444) rotate(-79)" font-size="19" letter-spacing="4">PORTUGAL</text>
+      </g>
+      <g fill="#c6f4fc" font-size="19" opacity=".82" letter-spacing="4">
+        <text transform="translate(54 421) rotate(-90)">ATLÁNTICO</text>
+        <text transform="translate(1080 726) rotate(-22)">MEDITERRÁNEO</text>
+        <text x="478" y="39" font-size="16">MAR CANTÁBRICO</text>
+      </g>
+      <use xlink:href="#boat" transform="translate(108 507) scale(0.85)"/><use xlink:href="#boat" transform="translate(1164 533) scale(1)"/><use xlink:href="#boat" transform="translate(770 914) scale(0.9)"/><use xlink:href="#boat" transform="translate(311 893) scale(0.6)"/>
+      <g transform="translate(87 909)" font-size="18" fill="#eaffff">
+        <path d="M0 0H200" stroke="#024260" stroke-width="9"/>
+        <path d="M0 0h100" stroke="#edffff" stroke-width="9"/>
+        <text y="29">0</text><text x="100" y="29">100</text><text x="204" y="29">200 km</text>
+      </g>
+    </g></g>
+      <g class="track" data-pair="madrid/segovia" data-from="madrid">
+      <path d="M588.6,436.5L554.1,378" class="ties"/><path d="M588.6,436.5L554.1,378" class="railbed"/><path d="M588.6,436.5L554.1,378" class="rail"/>
+    </g>
+      <g id="cities"><g data-city="madrid" class="city owned" transform="translate(588.6 436.5)" tabindex="0" role="button" aria-label="Madrid">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Madrid</text>
+      </g>
+<g data-city="barcelona" class="city" transform="translate(1088.8 328.6)" tabindex="0" role="button" aria-label="Barcelona">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="143" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="18" y="8" text-anchor="start">Barcelona</text>
+      </g>
+<g data-city="lisboa" class="city" transform="translate(125.6 625)" tabindex="0" role="button" aria-label="Lisboa">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-112" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="-22" y="8" text-anchor="end">Lisboa</text>
+      </g>
+<g data-city="valencia" class="city" transform="translate(872 541.8)" tabindex="0" role="button" aria-label="Valencia">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Valencia</text>
+      </g>
+<g data-city="bilbao" class="city" transform="translate(654.1 120)" tabindex="0" role="button" aria-label="Bilbao">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Bilbao</text>
+      </g>
+<g data-city="a-coruna" class="city" transform="translate(187.6 109)" tabindex="0" role="button" aria-label="A Coruña">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">A Coruña</text>
+      </g>
+<g data-city="malaga" class="city" transform="translate(527.4 847.5)" tabindex="0" role="button" aria-label="Málaga">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Málaga</text>
+      </g>
+<g data-city="sevilla" class="city" transform="translate(394.3 773.2)" tabindex="0" role="button" aria-label="Sevilla">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-127" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="-22" y="8" text-anchor="end">Sevilla</text>
+      </g>
+<g data-city="granada" class="city" transform="translate(597.5 796.8)" tabindex="0" role="button" aria-label="Granada">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Granada</text>
+      </g>
+<g data-city="cordoba" class="city" transform="translate(496.9 717.7)" tabindex="0" role="button" aria-label="Córdoba">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Córdoba</text>
+      </g>
+<g data-city="girona" class="city" transform="translate(1144.4 262.8)" tabindex="0" role="button" aria-label="Girona">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-49" y="-50" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="0" y="-23" text-anchor="middle">Girona</text>
+      </g>
+<g data-city="zaragoza" class="city" transform="translate(828.3 299.5)" tabindex="0" role="button" aria-label="Zaragoza">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-142" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="-22" y="8" text-anchor="end">Zaragoza</text>
+      </g>
+<g data-city="zamora" class="city" transform="translate(414.7 315.7)" tabindex="0" role="button" aria-label="Zamora">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-49" y="-50" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="0" y="-23" text-anchor="middle">Zamora</text>
+      </g>
+<g data-city="segovia" class="city owned" transform="translate(554.1 378)" tabindex="0" role="button" aria-label="Segovia">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-127" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="-22" y="8" text-anchor="end">Segovia</text>
+      </g>
+<g data-city="toledo" class="city" transform="translate(561 498.1)" tabindex="0" role="button" aria-label="Toledo">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Toledo</text>
+      </g>
+<g data-city="castellon" class="city" transform="translate(899.7 484.4)" tabindex="0" role="button" aria-label="Castellón">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="143" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Castellón</text>
+      </g>
+<g data-city="alicante" class="city" transform="translate(863.1 666.9)" tabindex="0" role="button" aria-label="Alicante">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Alicante</text>
+      </g>
+<g data-city="santander" class="city" transform="translate(579.5 97.9)" tabindex="0" role="button" aria-label="Santander">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-157" y="-19" width="143" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="-22" y="8" text-anchor="end">Santander</text>
+      </g>
+<g data-city="algeciras" class="city" transform="translate(439.3 912)" tabindex="0" role="button" aria-label="Algeciras">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-71.5" y="13" width="143" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="0" y="40" text-anchor="middle">Algeciras</text>
+      </g>
+<g data-city="tarragona" class="city" transform="translate(1010.1 358.5)" tabindex="0" role="button" aria-label="Tarragona">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-71.5" y="13" width="143" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="0" y="40" text-anchor="middle">Tarragona</text>
+      </g>
+<g data-city="lleida" class="city" transform="translate(956.9 303)" tabindex="0" role="button" aria-label="Lleida">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-49" y="-50" width="98" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="0" y="-23" text-anchor="middle">Lleida</text>
+      </g>
+<g data-city="porto" class="city" transform="translate(169 354.1)" tabindex="0" role="button" aria-label="Porto">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-97" y="-19" width="83" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="-22" y="8" text-anchor="end">Porto</text>
+      </g>
+<g data-city="faro" class="city" transform="translate(228.5 814.3)" tabindex="0" role="button" aria-label="Faro">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="-34" y="13" width="68" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="0" y="40" text-anchor="middle">Faro</text>
+      </g>
+<g data-city="badajoz" class="city" transform="translate(310.3 607.5)" tabindex="0" role="button" aria-label="Badajoz">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Badajoz</text>
+      </g>
+<g data-city="caceres" class="city" transform="translate(361.3 541.2)" tabindex="0" role="button" aria-label="Cáceres">
+        <circle r="26" fill="#fff" opacity="0"/>
+        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
+        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
+        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
+        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
+        <text x="22" y="8" text-anchor="start">Cáceres</text>
+      </g></g>
+      <g id="engine" pointer-events="none" opacity="0">
+        <circle r="24" fill="#122f43" stroke="#fff3ac" stroke-width="3"/>
+        <path fill="#f84935" d="M-13 9V-12h5v-4H8v4h5V9z"/>
+        <path fill="#fff5c3" d="M-13-3H13V7H-13zM-7 11h14v4H-7z"/>
+        <path fill="#1e465b" d="M-10-10h8v9h-8zm12 0h8v9H2z"/>
+        <path fill="#ffc900" d="M-10 2h5v5h-5zM5 2h5v5H5z"/>
+      </g></svg>

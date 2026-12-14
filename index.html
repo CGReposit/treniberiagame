@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102733">
-  <meta name="description" content="Start with Madrid Cercanías and build railways across 44 cities in Spain and Portugal. Dispatch trains, deliver freight and carry passengers in Iberia Rail Co.">
+  <meta name="description" content="Start with Madrid Cercanías and build railways across 55 cities in Spain and Portugal. Dispatch trains, deliver freight and carry passengers in Iberia Rail Co.">
   <title>Iberia Rail Co. — Railway Manager</title>
   <link rel="icon" href="assets/iberia-rail-co.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/iberia-rail-co.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="geography.js"></script>
+  <script defer src="network.js"></script>
   <script defer src="map.js"></script>
   <script defer src="game.js"></script>
 </head>
@@ -22,7 +23,7 @@
       </div>
       <div class="top-metrics" aria-label="Railway company status">
         <div class="metric"><span>Treasury</span><strong id="cash">€1,450</strong></div>
-        <div class="metric"><span>Stations</span><strong id="station-count">4 / 44</strong></div>
+        <div class="metric"><span>Stations</span><strong id="station-count">4 / 55</strong></div>
         <div class="metric"><span>Rail lines</span><strong id="route-count">3</strong></div>
         <div class="season"><i></i><span id="season-label">Spring · Year 1</span></div>
       </div>
@@ -32,28 +33,30 @@
     <section class="layout">
       <article class="map-card">
         <div class="map-head">
-          <div><h2>Iberian Peninsula</h2><p>Select a city to open its station or build a line.</p></div>
+          <div><h2>Red ferroviaria</h2><p>Spain &amp; Portugal · 55 cities</p></div>
           <div class="map-actions">
-            <button class="btn" id="build-btn" type="button">＋ Build track</button>
+            <button class="btn" id="build-btn" type="button">Plan a line</button>
             <button class="btn gold" id="map-help" type="button">How to play</button>
           </div>
         </div>
         <div class="map-wrap">
           <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
             role="group" aria-label="Railway map of mainland Spain and Portugal" aria-describedby="map-note"></svg>
-        </div>
-        <div class="map-tools">
-          <div class="map-legend">
-            <span class="legend-item"><i class="legend-dot"></i>Open station</span>
-            <span class="legend-item"><i class="legend-dot locked"></i>Available</span>
-            <span class="legend-item"><i class="legend-line"></i>Track</span>
-          </div>
           <div class="zoom" role="group" aria-label="Map controls">
             <button type="button" class="btn" aria-label="Zoom out" id="zoom-out">−</button>
             <button type="button" class="btn" aria-label="Fit the peninsula" id="zoom-fit">Fit</button>
             <button type="button" class="btn" aria-label="Zoom in" id="zoom-in">+</button>
           </div>
         </div>
+        <div class="map-tools">
+          <div class="map-legend">
+            <label class="legend-toggle"><input type="checkbox" id="show-lines" checked> Network</label>
+            <span class="legend-item"><i class="legend-line"></i>Open</span>
+            <span class="legend-item proposed"><i class="legend-line fast"></i>High-speed</span>
+            <span class="legend-item proposed"><i class="legend-line local"></i>Conventional</span>
+          </div>
+        </div>
+        <div class="tier-legend"><span><i class="tier-symbol hub">★</i>Major hub</span><span><i class="tier-symbol mid">■</i>Mid-sized city</span><span><i class="tier-symbol">●</i>Provincial capital</span><span><i class="tier-symbol"></i>Regional / Portugal</span></div>
         <div class="map-note" id="map-note" role="status">Zoom in and drag to explore the map.</div>
       </article>
 

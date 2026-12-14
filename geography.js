@@ -43,7 +43,18 @@ const stations = [
   {"id":"gijon","name":"Gijón","region":"Asturias","lat":43.5392,"lon":-5.6592,"label":"N"},
   {"id":"vigo","name":"Vigo","region":"Galicia","lat":42.2394,"lon":-8.7261,"label":"W"},
   {"id":"compostela","name":"Compostela","region":"Galicia","lat":42.8804,"lon":-8.5462,"label":"E"},
-  {"id":"teruel","name":"Teruel","region":"Aragón","lat":40.3439,"lon":-1.1072,"label":"E"}
+  {"id":"teruel","name":"Teruel","region":"Aragón","lat":40.3439,"lon":-1.1072,"label":"E"},
+  {"id":"avila","name":"Ávila","region":"Castilla y León","lat":40.6558,"lon":-4.6975,"label":"W"},
+  {"id":"huelva","name":"Huelva","region":"Andalucía","lat":37.2631,"lon":-6.9522,"label":"W"},
+  {"id":"huesca","name":"Huesca","region":"Aragón","lat":42.1406,"lon":-0.4083,"label":"N"},
+  {"id":"jaen","name":"Jaén","region":"Andalucía","lat":37.7653,"lon":-3.7903,"label":"E"},
+  {"id":"logrono","name":"Logroño","region":"La Rioja","lat":42.4664,"lon":-2.4456,"label":"S"},
+  {"id":"lugo","name":"Lugo","region":"Galicia","lat":43.0092,"lon":-7.5578,"label":"N"},
+  {"id":"ourense","name":"Ourense","region":"Galicia","lat":42.3367,"lon":-7.8633,"label":"E"},
+  {"id":"palencia","name":"Palencia","region":"Castilla y León","lat":42.0111,"lon":-4.5369,"label":"W"},
+  {"id":"pamplona","name":"Pamplona","region":"Navarra","lat":42.8197,"lon":-1.6408,"label":"E"},
+  {"id":"pontevedra","name":"Pontevedra","region":"Galicia","lat":42.4339,"lon":-8.6478,"label":"W"},
+  {"id":"soria","name":"Soria","region":"Castilla y León","lat":41.7661,"lon":-2.4592,"label":"W"}
 ];
 
 // Each pair is a direct starting line. The README uses the same network as the game.

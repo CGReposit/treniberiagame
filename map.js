@@ -1,5 +1,5 @@
 // A single projection keeps the rendered landscape, stops and rolling stock aligned.
-function createAtlas({ stations, geography, madridCercanias }) {
+function createAtlas({ stations, geography, madridCercanias, network }) {
   const width = 1280, height = 988;
   const project = ([lon, lat]) => [
     Math.round((640 + (lon + 3.1) * 85.18) * 10) / 10,
@@ -72,7 +72,13 @@ function createAtlas({ stations, geography, madridCercanias }) {
   }
   function track(a,b) {
     const key = [a,b].sort().join('/');
-    if (!paths.has(key)) paths.set(key, { from:a, d:line(routing(positions[a],positions[b])) });
+    if (!paths.has(key)) {
+      const corridor = network.edge(a,b);
+      const stops = corridor ? [positions[corridor.a], ...points(corridor.via), positions[corridor.b]] : [positions[a],positions[b]];
+      const route = [stops[0]];
+      for (let i=1;i<stops.length;i++) route.push(...(corridor ? [stops[i]] : routing(stops[i-1],stops[i]).slice(1)));
+      paths.set(key, { from:corridor?.a || a, d:line(route) });
+    }
     return paths.get(key);
   }
 
@@ -161,7 +167,7 @@ function createAtlas({ stations, geography, madridCercanias }) {
     </g>
     <g text-anchor="middle" font-family="Verdana, sans-serif" font-weight="bold">
       <g fill="#255337" opacity=".64" font-size="24" letter-spacing="7">
-        <text x="675" y="555">ESPAÑA</text>
+
         <text transform="translate(250 444) rotate(-79)" font-size="19" letter-spacing="4">PORTUGAL</text>
       </g>
       <g fill="#c6f4fc" font-size="19" opacity=".82" letter-spacing="4">
@@ -179,58 +185,95 @@ function createAtlas({ stations, geography, madridCercanias }) {
   }
 
 
-  function stationMarkup() {
-    const offsets = { W: [-22,8,'end'], E: [22,8,'start'], N: [0,-23,'middle'], S:[0,40,'middle'], NW:[-24,-36,'middle'] };
-    return stations.map(station => {
-      const [x,y] = positions[station.id];
-      const [dx,dy,anchor] = offsets[station.label];
-      // Separate the two Asturian pins while keeping them at their actual coordinates.
-      const compact = station.id === 'oviedo' || station.id === 'gijon';
-      const side = station.label === 'W' ? -1 : 1;
-      const labelX = station.id === 'barcelona' ? 18 : dx;
-      const nameWidth = station.name.length * 15 + 8;
-      const hitX = anchor === 'middle' ? labelX-nameWidth/2 : side > 0 ? 14 : -14-nameWidth;
-      return `<g data-city="${station.id}" class="city" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${station.name}">
-        <circle r="${compact ? 13 : 26}" fill="#fff" opacity="0"/>
-        <rect x="${hitX}" y="${dy-27}" width="${nameWidth}" height="37" fill="#fff" opacity="0"/>
-        ${station.label === 'NW' ? '<path d="M0 0L-16-26" stroke="#173c48" stroke-width="3"/>' : ''}
-        <g transform="scale(${compact ? .66 : 1})">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="${labelX}" y="${dy}" text-anchor="${anchor}">${station.name}</text>
+  function stationMarkup(owned = new Set()) {
+    // Adjust only labels, never station positions. Keep the two pairs of close coastal stops distinct.
+    const custom = {
+      bilbao:[0,-29], santander:[-29,-40], 'san-sebastian':[17,5,'start'],
+      gijon:[-1,-21], oviedo:[-14,6,'end'], lugo:[0,-19],
+      pontevedra:[-13,-4,'end'], vigo:[-14,13,'end'], compostela:[-14,6,'end'],
+      ourense:[14,8,'start'], leon:[-17,-10,'end'], vitoria:[-17,6,'end'],
+      burgos:[-19,-7,'end'], logrono:[12,33,'start'], soria:[-17,-3,'end'],
+      valladolid:[14,8,'start'], segovia:[15,0,'start'], avila:[-14,13,'end'],
+      zamora:[-17,6,'end'], madrid:[-28,15,'end'], toledo:[-17,15,'end'],
+      guadalajara:[16,1,'start'], cuenca:[16,7,'start'], teruel:[18,6,'start'],
+      albacete:[18,8,'start'], huesca:[12,-18], zaragoza:[-16,25,'end'],
+      lleida:[24,-22], tarragona:[18,31,'start'], barcelona:[24,10,'start'],
+      cordoba:[-21,0,'end'], sevilla:[-23,-6,'end'], malaga:[22,24,'start'],
+      cadiz:[-17,7,'end'], 'ciudad-real':[22,12,'start'],
+      merida:[12,20,'start'], caceres:[-14,-9,'end'], badajoz:[-13,-10,'end'],
+      almeria:[14,13,'start'], jaen:[17,7,'start'], murcia:[13,22,'start'],
+      granada:[21,5,'start'], pamplona:[19,3,'start']
+    };
+    const offsets = { W: [-17,7,'end'], E: [17,7,'start'], N: [0,-19], S:[0,33] };
+    return stations.map(({id,name,label}) => {
+      const [x,y] = positions[id], p = network.profiles[id];
+      const [dx,dy,anchor='middle'] = custom[id] || offsets[label];
+      const compact = ['oviedo','gijon','vigo','pontevedra'].includes(id);
+      const size = p.tier==='hub' ? 28 : p.tier==='mid' ? 24 : 21;
+      const nameWidth = name.length * size * .59 + 5;
+      const hitX = dx - (anchor==='middle'?nameWidth/2:anchor==='end'?nameWidth:0);
+      const pin = p.tier==='hub' ?
+        '<circle class="pin" r="18" fill="#ffce55"/><path class="core" d="M0-14 3.8-4.8 13-4 6 2 8 12 0 7 -8 12 -6 2 -13-4 -3.8-4.8Z"/>' :
+        p.tier==='mid' ? '<rect class="pin" x="-13" y="-13" width="26" height="26" rx="4" fill="#fff2ae"/><rect class="core" x="-6" y="-6" width="12" height="12" rx="1"/>' :
+        '<circle class="pin" r="'+(compact?8:10)+'" fill="#fffdee"/><circle class="core" r="'+(compact?3:4)+'"/>';
+      return `<g data-city="${id}" data-tier="${p.tier}" class="city${owned.has(id)?' owned':''}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${name}">
+        <title>${name} · ${p.label} · ${p.links} ${p.links===1?'link':'links'}</title>
+        <circle r="${compact?11:19}" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="${hitX}" y="${dy-size}" width="${nameWidth}" height="${size+7}" fill="#fff" opacity="0"/>
+        ${id==='santander'?'<path d="M0 0L-21-31" stroke="#173c48" stroke-width="3"/>':''}
+        <circle class="focus" r="${p.tier==='hub'?24:18}" fill="none" stroke="#ffed50" stroke-width="6"/>
+        ${pin}
+        <text x="${dx}" y="${dy}" font-size="${size}" text-anchor="${anchor}">${name}</text>
       </g>`;
     }).join('\n');
   }
-
   const mapStyle = `
     .city { cursor:pointer; outline:none }
-    .city text { font: bold 24px Verdana,Arial,sans-serif; fill:#fffef0; stroke:#173c48; stroke-width:6px; stroke-linejoin:round; paint-order:stroke; }
+    .city text { font-family:Arial,sans-serif; font-weight:bold; fill:#fffef0; stroke:#173c48; stroke-width:5px; stroke-linejoin:round; paint-order:stroke; }
+    .city[data-tier=hub] text { fill:#ffde72; stroke-width:7px }
     .city .focus { opacity:0 }
-    .city.owned .pin { fill:#fffbdb; stroke:#693530 }
-    .city.owned .core { fill:#eb392f }
-    .city.owned text { fill:#fff1a8; stroke:#382e2c }
+    .city .pin { stroke:#193949; stroke-width:3 }
+    .city .core { fill:#18374a }
+    .city.owned .pin { stroke:#952d21; stroke-width:4; fill:#fff3b7 }
+    .city.owned .core { fill:#e53224 }
+    .city[data-tier=regional] .core, .city[data-tier=pt] .core { opacity:0 }
+    .city.owned circle.core { r:6px }
+    .city[data-tier=regional].owned .pin, .city[data-tier=pt].owned .pin { stroke:#ed3022 }
+    .city.owned text { fill:#fff2a1; stroke:#542a28 }
     .city.selected .focus, .city:focus-visible .focus, .city:hover .focus { opacity:1 }
     .city.selected .pin, .city:hover .pin { fill:#ffcf42 }
     .city.selected text, .city:hover text { fill:#ffe363; stroke:#182f3c }
-    .track path { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    .corridor path, .track path { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    .corridor .rim { stroke:#fff5cb; stroke-width:7 }
+    .corridor .line { stroke:#ad5445; stroke-width:3.6 }
+    .corridor.express .rim { stroke-width:9 }
+    .corridor.express .line { stroke:#243955; stroke-width:5.7 }
+    .corridor.planned .rim { stroke:#1c3e45; stroke-width:12 }
+    .corridor.planned .line { stroke:#ffda4b; stroke-width:7 }
     .track .ties { stroke:#642e2d; stroke-width:15; stroke-linecap:butt; stroke-dasharray:3 7 }
     .track .railbed { stroke:#fff3ca; stroke-width:10 }
-    .track .rail { stroke:#d83427; stroke-width:6 }
-    .track.active .rail { stroke:#ff922b }
+    .track .rail { stroke:#eb3022; stroke-width:6 }
+    .track.active .rail { stroke:#ffb22b }
   `;
+  function corridorMarkup() {
+    return [...network.edges.values()].sort((a,b)=>a.fast-b.fast).map(({a,b,fast}) => {
+      const d = track(a,b).d;
+      return `<g class="corridor${fast?' express':''}" data-edge="${network.key(a,b)}">
+        <path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`;
+    }).join('');
+  }
   const trackMarkup = ([a,b]) => {
     const { d, from } = track(a,b);
     return `<g class="track" data-pair="${[a,b].sort().join('/')}" data-from="${from}">
       <path d="${d}" class="ties"/><path d="${d}" class="railbed"/><path d="${d}" class="rail"/>
     </g>`;
   };
-  function content() {
+  function content(owned) {
     return `<style>${mapStyle}</style>
       <g pointer-events="none">${landscape()}</g>
+      <g id="corridors" pointer-events="none">${corridorMarkup()}</g>
       <g id="rails" pointer-events="none"></g>
-      <g id="cities">${stationMarkup()}</g>
+      <g id="cities">${stationMarkup(owned)}</g>
       <g id="engine" pointer-events="none" opacity="0">
         <circle r="24" fill="#122f43" stroke="#fff3ac" stroke-width="3"/>
         <path fill="#f84935" d="M-13 9V-12h5v-4H8v4h5V9z"/>
@@ -241,12 +284,11 @@ function createAtlas({ stations, geography, madridCercanias }) {
   }
   function preview() {
     const starterRails = madridCercanias.map(trackMarkup).join('');
-    let art = content().replace('<g id="rails" pointer-events="none"></g>', starterRails);
-    for (const id of new Set(madridCercanias.flat())) {
-      art = art.replace(`data-city="${id}" class="city"`, `data-city="${id}" class="city owned"`);
-    }
+    const art = content(new Set(madridCercanias.flat()))
+      .replace('<g id="rails" pointer-events="none"></g>', starterRails)
+      .replace(/^[ \t]+$/gm,'');
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="988" viewBox="${viewBox}">
-      <title>Iberia Rail Co. • Madrid Cercanías to Segovia, Guadalajara and Toledo</title>${art}</svg>`;
+      <title>Iberia Rail Co. • Red ferroviaria • Spain and Portugal</title>${art}</svg>`;
   }
 
 
@@ -338,7 +380,11 @@ function createAtlas({ stations, geography, madridCercanias }) {
       engine.setAttribute('transform',`translate(${x} ${y})`);
       engine.setAttribute('opacity','1');
     }
-    function render(state) {
+    const corridors = svg.querySelectorAll('[data-edge]');
+    function render(state, plan=[]) {
+      const planned = new Set(plan.slice(1).map((b,i) => network.key(plan[i],b)));
+      corridors.forEach(g => g.classList.toggle('planned',planned.has(g.dataset.edge)));
+      svg.querySelector('#corridors').style.display = state.hideCorridors && !planned.size ? 'none' : '';
       if (railByKey.size !== state.tracks.length) {
         rails.innerHTML = state.tracks.map(trackMarkup).join('');
         railByKey.clear();
@@ -346,11 +392,11 @@ function createAtlas({ stations, geography, madridCercanias }) {
       }
       markers.forEach(marker => {
         const id = marker.dataset.city;
-        const open = state.owned.includes(id), selected = (state.buildOrigin || state.selectedCity) === id;
+        const open = state.owned.includes(id), selected = state.selectedCity === id;
         marker.classList.toggle('owned',open);
         marker.classList.toggle('selected',selected);
         marker.setAttribute('aria-pressed',String(selected));
-        marker.setAttribute('aria-label',marker.querySelector('text').textContent + (open?', open station':', available station'));
+        marker.setAttribute('aria-label',marker.querySelector('title').textContent + (open?', open station':', available station'));
       });
       move(state.trip);
     }

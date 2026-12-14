@@ -1,19 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="988" viewBox="0 0 1280 988">
-      <title>Iberia Rail Co. • Madrid Cercanías to Segovia, Guadalajara and Toledo</title><style>
+      <title>Iberia Rail Co. • Red ferroviaria • Spain and Portugal</title><style>
     .city { cursor:pointer; outline:none }
-    .city text { font: bold 24px Verdana,Arial,sans-serif; fill:#fffef0; stroke:#173c48; stroke-width:6px; stroke-linejoin:round; paint-order:stroke; }
+    .city text { font-family:Arial,sans-serif; font-weight:bold; fill:#fffef0; stroke:#173c48; stroke-width:5px; stroke-linejoin:round; paint-order:stroke; }
+    .city[data-tier=hub] text { fill:#ffde72; stroke-width:7px }
     .city .focus { opacity:0 }
-    .city.owned .pin { fill:#fffbdb; stroke:#693530 }
-    .city.owned .core { fill:#eb392f }
-    .city.owned text { fill:#fff1a8; stroke:#382e2c }
+    .city .pin { stroke:#193949; stroke-width:3 }
+    .city .core { fill:#18374a }
+    .city.owned .pin { stroke:#952d21; stroke-width:4; fill:#fff3b7 }
+    .city.owned .core { fill:#e53224 }
+    .city[data-tier=regional] .core, .city[data-tier=pt] .core { opacity:0 }
+    .city.owned circle.core { r:6px }
+    .city[data-tier=regional].owned .pin, .city[data-tier=pt].owned .pin { stroke:#ed3022 }
+    .city.owned text { fill:#fff2a1; stroke:#542a28 }
     .city.selected .focus, .city:focus-visible .focus, .city:hover .focus { opacity:1 }
     .city.selected .pin, .city:hover .pin { fill:#ffcf42 }
     .city.selected text, .city:hover text { fill:#ffe363; stroke:#182f3c }
-    .track path { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    .corridor path, .track path { fill:none; stroke-linejoin:round; stroke-linecap:round }
+    .corridor .rim { stroke:#fff5cb; stroke-width:7 }
+    .corridor .line { stroke:#ad5445; stroke-width:3.6 }
+    .corridor.express .rim { stroke-width:9 }
+    .corridor.express .line { stroke:#243955; stroke-width:5.7 }
+    .corridor.planned .rim { stroke:#1c3e45; stroke-width:12 }
+    .corridor.planned .line { stroke:#ffda4b; stroke-width:7 }
     .track .ties { stroke:#642e2d; stroke-width:15; stroke-linecap:butt; stroke-dasharray:3 7 }
     .track .railbed { stroke:#fff3ca; stroke-width:10 }
-    .track .rail { stroke:#d83427; stroke-width:6 }
-    .track.active .rail { stroke:#ff922b }
+    .track .rail { stroke:#eb3022; stroke-width:6 }
+    .track.active .rail { stroke:#ffb22b }
   </style>
       <g pointer-events="none"><defs>
       <linearGradient id="ocean" x2="0.35" y2="1">
@@ -79,7 +91,7 @@
     </g>
     <g text-anchor="middle" font-family="Verdana, sans-serif" font-weight="bold">
       <g fill="#255337" opacity=".64" font-size="24" letter-spacing="7">
-        <text x="675" y="555">ESPAÑA</text>
+
         <text transform="translate(250 444) rotate(-79)" font-size="19" letter-spacing="4">PORTUGAL</text>
       </g>
       <g fill="#c6f4fc" font-size="19" opacity=".82" letter-spacing="4">
@@ -94,496 +106,586 @@
         <text y="29">0</text><text x="100" y="29">100</text><text x="204" y="29">200 km</text>
       </g>
     </g></g>
+      <g id="corridors" pointer-events="none"><g class="corridor" data-edge="a-coruna/lugo">
+        <path class="rim" d="M187.6,109L208.1,118.1L249,128.2L260.3,148.3"/><path class="line" d="M187.6,109L208.1,118.1L249,128.2L260.3,148.3"/></g><g class="corridor" data-edge="lugo/ourense">
+        <path class="rim" d="M260.3,148.3L234.3,223"/><path class="line" d="M260.3,148.3L234.3,223"/></g><g class="corridor" data-edge="ourense/vigo">
+        <path class="rim" d="M234.3,223L208.1,241.6L176.6,247.1L160.8,233.9"/><path class="line" d="M234.3,223L208.1,241.6L176.6,247.1L160.8,233.9"/></g><g class="corridor" data-edge="pontevedra/vigo">
+        <path class="rim" d="M160.8,233.9L170.7,229.3L167.4,212.2"/><path class="line" d="M160.8,233.9L170.7,229.3L167.4,212.2"/></g><g class="corridor" data-edge="compostela/pontevedra">
+        <path class="rim" d="M167.4,212.2L176.1,162.6"/><path class="line" d="M167.4,212.2L176.1,162.6"/></g><g class="corridor" data-edge="leon/lugo">
+        <path class="rim" d="M260.3,148.3L274.6,196L342.7,198.2L389.6,209.3L429.9,193.8"/><path class="line" d="M260.3,148.3L274.6,196L342.7,198.2L389.6,209.3L429.9,193.8"/></g><g class="corridor" data-edge="leon/ourense">
+        <path class="rim" d="M234.3,223L260.9,207.1L315.5,217.1L379.3,209.3L429.9,193.8"/><path class="line" d="M234.3,223L260.9,207.1L315.5,217.1L379.3,209.3L429.9,193.8"/></g><g class="corridor" data-edge="porto/vigo">
+        <path class="rim" d="M160.8,233.9L169.8,256L157,293.8L175.8,321.6L169,354.1"/><path class="line" d="M160.8,233.9L169.8,256L157,293.8L175.8,321.6L169,354.1"/></g><g class="corridor" data-edge="lisboa/porto">
+        <path class="rim" d="M169,354.1L173.2,398.4L185.1,458.4L167.3,547.4L138.3,598.5L125.6,625"/><path class="line" d="M169,354.1L173.2,398.4L185.1,458.4L167.3,547.4L138.3,598.5L125.6,625"/></g><g class="corridor" data-edge="faro/lisboa">
+        <path class="rim" d="M125.6,625L130.6,636.3L174.1,647.5L185.1,708.6L199.6,780.9L204.7,799.8L228.5,814.3"/><path class="line" d="M125.6,625L130.6,636.3L174.1,647.5L185.1,708.6L199.6,780.9L204.7,799.8L228.5,814.3"/></g><g class="corridor" data-edge="badajoz/lisboa">
+        <path class="rim" d="M125.6,625L149.4,621.9L186.8,629.7L229.4,641.9L275.4,611.9L310.3,607.5"/><path class="line" d="M125.6,625L149.4,621.9L186.8,629.7L229.4,641.9L275.4,611.9L310.3,607.5"/></g><g class="corridor" data-edge="badajoz/merida">
+        <path class="rim" d="M310.3,607.5L364,603.3"/><path class="line" d="M310.3,607.5L364,603.3"/></g><g class="corridor" data-edge="caceres/merida">
+        <path class="rim" d="M364,603.3L361.3,541.2"/><path class="line" d="M364,603.3L361.3,541.2"/></g><g class="corridor" data-edge="caceres/madrid">
+        <path class="rim" d="M361.3,541.2L376.8,496.2L422.8,495.1L489.2,487.3L539.5,484L588.6,436.5"/><path class="line" d="M361.3,541.2L376.8,496.2L422.8,495.1L489.2,487.3L539.5,484L588.6,436.5"/></g><g class="corridor" data-edge="ciudad-real/merida">
+        <path class="rim" d="M364,603.3L404.9,599.6L477.3,623L554,627.4L569.2,595.6"/><path class="line" d="M364,603.3L404.9,599.6L477.3,623L554,627.4L569.2,595.6"/></g><g class="corridor" data-edge="merida/sevilla">
+        <path class="rim" d="M364,603.3L358.1,657.5L402.3,709.7L401.5,754.2L394.3,773.2"/><path class="line" d="M364,603.3L358.1,657.5L402.3,709.7L401.5,754.2L394.3,773.2"/></g><g class="corridor" data-edge="avila/madrid">
+        <path class="rim" d="M588.6,436.5L556.5,413.9L532.7,405L503.9,410"/><path class="line" d="M588.6,436.5L556.5,413.9L532.7,405L503.9,410"/></g><g class="corridor" data-edge="avila/salamanca">
+        <path class="rim" d="M503.9,410L421.4,376.1"/><path class="line" d="M503.9,410L421.4,376.1"/></g><g class="corridor" data-edge="salamanca/valladolid">
+        <path class="rim" d="M421.4,376.1L457.7,357.2L483.3,337.2L495.2,316.1L501.7,299.2"/><path class="line" d="M421.4,376.1L457.7,357.2L483.3,337.2L495.2,316.1L501.7,299.2"/></g><g class="corridor" data-edge="avila/valladolid">
+        <path class="rim" d="M503.9,410L502,365L490.1,339.4L501.7,299.2"/><path class="line" d="M503.9,410L502,365L490.1,339.4L501.7,299.2"/></g><g class="corridor" data-edge="gijon/oviedo">
+        <path class="rim" d="M406.3,109L422,89.3"/><path class="line" d="M406.3,109L422,89.3"/></g><g class="corridor" data-edge="palencia/santander">
+        <path class="rim" d="M517.6,259.2L536.1,194.9L552.3,150.4L561.6,112.6L579.5,97.9"/><path class="line" d="M517.6,259.2L536.1,194.9L552.3,150.4L561.6,112.6L579.5,97.9"/></g><g class="corridor" data-edge="bilbao/santander">
+        <path class="rim" d="M579.5,97.9L611,110.4L627.2,125.9L642.6,125.9L654.1,120"/><path class="line" d="M579.5,97.9L611,110.4L627.2,125.9L642.6,125.9L654.1,120"/></g><g class="corridor" data-edge="bilbao/san-sebastian">
+        <path class="rim" d="M654.1,120L683.4,129.3L700.5,120.4L715.8,120.4L735.2,114"/><path class="line" d="M654.1,120L683.4,129.3L700.5,120.4L715.8,120.4L735.2,114"/></g><g class="corridor" data-edge="bilbao/burgos">
+        <path class="rim" d="M588.5,222.5L619.6,186L649.4,177.1L649.4,145.9L654.1,120"/><path class="line" d="M588.5,222.5L619.6,186L649.4,177.1L649.4,145.9L654.1,120"/></g><g class="corridor" data-edge="burgos/vitoria">
+        <path class="rim" d="M588.5,222.5L617.9,202.7L652.8,184.9L676.4,165.9"/><path class="line" d="M588.5,222.5L617.9,202.7L652.8,184.9L676.4,165.9"/></g><g class="corridor" data-edge="san-sebastian/vitoria">
+        <path class="rim" d="M676.4,165.9L710.7,153.7L729.4,134.8L735.2,114"/><path class="line" d="M676.4,165.9L710.7,153.7L729.4,134.8L735.2,114"/></g><g class="corridor" data-edge="pamplona/vitoria">
+        <path class="rim" d="M676.4,165.9L709.8,164.8L738.8,172.6L764.3,169.3"/><path class="line" d="M676.4,165.9L709.8,164.8L738.8,172.6L764.3,169.3"/></g><g class="corridor" data-edge="pamplona/zaragoza">
+        <path class="rim" d="M764.3,169.3L763.5,223.8L773.7,253.8L828.3,299.5"/><path class="line" d="M764.3,169.3L763.5,223.8L773.7,253.8L828.3,299.5"/></g><g class="corridor" data-edge="burgos/logrono">
+        <path class="rim" d="M588.5,222.5L630.6,202.7L662.1,198.2L695.7,208.6"/><path class="line" d="M588.5,222.5L630.6,202.7L662.1,198.2L695.7,208.6"/></g><g class="corridor" data-edge="logrono/zaragoza">
+        <path class="rim" d="M695.7,208.6L745.6,228.2L778.8,247.1L801.8,268.3L828.3,299.5"/><path class="line" d="M695.7,208.6L745.6,228.2L778.8,247.1L801.8,268.3L828.3,299.5"/></g><g class="corridor" data-edge="guadalajara/soria">
+        <path class="rim" d="M634.7,412.3L687.7,357.2L697.1,336.1L694.6,286.5"/><path class="line" d="M634.7,412.3L687.7,357.2L697.1,336.1L694.6,286.5"/></g><g class="corridor" data-edge="teruel/zaragoza">
+        <path class="rim" d="M828.3,299.5L799.3,336.1L792.5,380.6L809.7,444.6"/><path class="line" d="M828.3,299.5L799.3,336.1L792.5,380.6L809.7,444.6"/></g><g class="corridor" data-edge="teruel/valencia">
+        <path class="rim" d="M809.7,444.6L839.3,489.6L880.2,518.5L872,541.8"/><path class="line" d="M809.7,444.6L839.3,489.6L880.2,518.5L872,541.8"/></g><g class="corridor" data-edge="castellon/valencia">
+        <path class="rim" d="M872,541.8L899.7,484.4"/><path class="line" d="M872,541.8L899.7,484.4"/></g><g class="corridor" data-edge="castellon/tarragona">
+        <path class="rim" d="M899.7,484.4L931.3,416.2L947.5,385L984.1,359.4L1010.1,358.5"/><path class="line" d="M899.7,484.4L931.3,416.2L947.5,385L984.1,359.4L1010.1,358.5"/></g><g class="corridor" data-edge="tarragona/zaragoza">
+        <path class="rim" d="M828.3,299.5L886.2,346.1L950.9,356.1L987.5,358.3L1010.1,358.5"/><path class="line" d="M828.3,299.5L886.2,346.1L950.9,356.1L987.5,358.3L1010.1,358.5"/></g><g class="corridor" data-edge="barcelona/lleida">
+        <path class="rim" d="M956.9,303L1010.5,297.2L1060.8,293.8L1071,318.3L1088.8,328.6"/><path class="line" d="M956.9,303L1010.5,297.2L1060.8,293.8L1071,318.3L1088.8,328.6"/></g><g class="corridor" data-edge="albacete/valencia">
+        <path class="rim" d="M872,541.8L848.7,593L812.9,604.1L746,594.5"/><path class="line" d="M872,541.8L848.7,593L812.9,604.1L746,594.5"/></g><g class="corridor" data-edge="albacete/murcia">
+        <path class="rim" d="M746,594.5L761.8,638.6L791.6,680.8L807.9,707"/><path class="line" d="M746,594.5L761.8,638.6L791.6,680.8L807.9,707"/></g><g class="corridor" data-edge="alicante/valencia">
+        <path class="rim" d="M872,541.8L859.8,590.7L846.1,629.7L863.1,666.9"/><path class="line" d="M872,541.8L859.8,590.7L846.1,629.7L863.1,666.9"/></g><g class="corridor" data-edge="albacete/madrid">
+        <path class="rim" d="M588.6,436.5L617.9,502.9L635.7,544L681.7,549.6L746,594.5"/><path class="line" d="M588.6,436.5L617.9,502.9L635.7,544L681.7,549.6L746,594.5"/></g><g class="corridor" data-edge="jaen/madrid">
+        <path class="rim" d="M588.6,436.5L605.9,477.3L630.6,550.7L610.2,616.3L597.4,698.6L581.2,731.4"/><path class="line" d="M588.6,436.5L605.9,477.3L630.6,550.7L610.2,616.3L597.4,698.6L581.2,731.4"/></g><g class="corridor" data-edge="cordoba/jaen">
+        <path class="rim" d="M581.2,731.4L496.9,717.7"/><path class="line" d="M581.2,731.4L496.9,717.7"/></g><g class="corridor" data-edge="almeria/jaen">
+        <path class="rim" d="M581.2,731.4L607.6,737.5L637.4,778.7L680,805.4L693.9,834.5"/><path class="line" d="M581.2,731.4L607.6,737.5L637.4,778.7L680,805.4L693.9,834.5"/></g><g class="corridor" data-edge="almeria/granada">
+        <path class="rim" d="M693.9,834.5L673.2,803.1L640,789.8L597.5,796.8"/><path class="line" d="M693.9,834.5L673.2,803.1L640,789.8L597.5,796.8"/></g><g class="corridor" data-edge="cadiz/sevilla">
+        <path class="rim" d="M394.3,773.2L396.4,812L382.8,852.1L377.6,871L367.8,868.9"/><path class="line" d="M394.3,773.2L396.4,812L382.8,852.1L377.6,871L367.8,868.9"/></g><g class="corridor" data-edge="huelva/sevilla">
+        <path class="rim" d="M394.3,773.2L311.9,787.2"/><path class="line" d="M394.3,773.2L311.9,787.2"/></g><g class="corridor" data-edge="malaga/sevilla">
+        <path class="rim" d="M394.3,773.2L416,796.5L466.2,790.9L495.2,813.1L527.4,847.5"/><path class="line" d="M394.3,773.2L416,796.5L466.2,790.9L495.2,813.1L527.4,847.5"/></g><g class="corridor" data-edge="algeciras/malaga">
+        <path class="rim" d="M527.4,847.5L485.8,823.2L461.1,844.3L440.7,881L439.3,912"/><path class="line" d="M527.4,847.5L485.8,823.2L461.1,844.3L440.7,881L439.3,912"/></g><g class="corridor express" data-edge="guadalajara/madrid">
+        <path class="rim" d="M588.6,436.5L634.7,412.3"/><path class="line" d="M588.6,436.5L634.7,412.3"/></g><g class="corridor express" data-edge="guadalajara/zaragoza">
+        <path class="rim" d="M634.7,412.3L678.3,369.5L764.4,331.6L793.3,316.1L828.3,299.5"/><path class="line" d="M634.7,412.3L678.3,369.5L764.4,331.6L793.3,316.1L828.3,299.5"/></g><g class="corridor express" data-edge="lleida/zaragoza">
+        <path class="rim" d="M828.3,299.5L881.9,313.9L932.2,311.6L956.9,303"/><path class="line" d="M828.3,299.5L881.9,313.9L932.2,311.6L956.9,303"/></g><g class="corridor express" data-edge="lleida/tarragona">
+        <path class="rim" d="M956.9,303L992.6,321.6L1008.8,341.7L1010.1,358.5"/><path class="line" d="M956.9,303L992.6,321.6L1008.8,341.7L1010.1,358.5"/></g><g class="corridor express" data-edge="barcelona/tarragona">
+        <path class="rim" d="M1010.1,358.5L1032.7,346.1L1055.7,331.6L1088.8,328.6"/><path class="line" d="M1010.1,358.5L1032.7,346.1L1055.7,331.6L1088.8,328.6"/></g><g class="corridor express" data-edge="barcelona/girona">
+        <path class="rim" d="M1088.8,328.6L1101.7,303.8L1129.8,287.2L1144.4,262.8"/><path class="line" d="M1088.8,328.6L1101.7,303.8L1129.8,287.2L1144.4,262.8"/></g><g class="corridor express" data-edge="huesca/zaragoza">
+        <path class="rim" d="M828.3,299.5L869.3,244.8"/><path class="line" d="M828.3,299.5L869.3,244.8"/></g><g class="corridor express" data-edge="madrid/segovia">
+        <path class="rim" d="M588.6,436.5L587.2,411.7L565,388.4L554.1,378"/><path class="line" d="M588.6,436.5L587.2,411.7L565,388.4L554.1,378"/></g><g class="corridor express" data-edge="segovia/valladolid">
+        <path class="rim" d="M554.1,378L526.7,345L505.4,322.8L501.7,299.2"/><path class="line" d="M554.1,378L526.7,345L505.4,322.8L501.7,299.2"/></g><g class="corridor express" data-edge="palencia/valladolid">
+        <path class="rim" d="M501.7,299.2L517.6,259.2"/><path class="line" d="M501.7,299.2L517.6,259.2"/></g><g class="corridor express" data-edge="leon/palencia">
+        <path class="rim" d="M517.6,259.2L499.5,229.3L469.6,217.1L429.9,193.8"/><path class="line" d="M517.6,259.2L499.5,229.3L469.6,217.1L429.9,193.8"/></g><g class="corridor express" data-edge="leon/oviedo">
+        <path class="rim" d="M429.9,193.8L420.2,156L408.3,134.8L406.3,109"/><path class="line" d="M429.9,193.8L420.2,156L408.3,134.8L406.3,109"/></g><g class="corridor express" data-edge="burgos/palencia">
+        <path class="rim" d="M517.6,259.2L588.5,222.5"/><path class="line" d="M517.6,259.2L588.5,222.5"/></g><g class="corridor express" data-edge="segovia/zamora">
+        <path class="rim" d="M554.1,378L512.2,343.9L483.3,337.2L446.6,320.5L414.7,315.7"/><path class="line" d="M554.1,378L512.2,343.9L483.3,337.2L446.6,320.5L414.7,315.7"/></g><g class="corridor express" data-edge="ourense/zamora">
+        <path class="rim" d="M414.7,315.7L387.9,288.3L341,256L294.2,251.6L253.3,239.4L234.3,223"/><path class="line" d="M414.7,315.7L387.9,288.3L341,256L294.2,251.6L253.3,239.4L234.3,223"/></g><g class="corridor express" data-edge="compostela/ourense">
+        <path class="rim" d="M234.3,223L215.8,196L190.2,177.1L176.1,162.6"/><path class="line" d="M234.3,223L215.8,196L190.2,177.1L176.1,162.6"/></g><g class="corridor express" data-edge="a-coruna/compostela">
+        <path class="rim" d="M176.1,162.6L187.6,109"/><path class="line" d="M176.1,162.6L187.6,109"/></g><g class="corridor express" data-edge="madrid/toledo">
+        <path class="rim" d="M588.6,436.5L561,498.1"/><path class="line" d="M588.6,436.5L561,498.1"/></g><g class="corridor express" data-edge="ciudad-real/madrid">
+        <path class="rim" d="M588.6,436.5L590.6,477.3L582.1,542.9L569.2,595.6"/><path class="line" d="M588.6,436.5L590.6,477.3L582.1,542.9L569.2,595.6"/></g><g class="corridor express" data-edge="ciudad-real/cordoba">
+        <path class="rim" d="M569.2,595.6L554,628.6L508,669.7L496.9,717.7"/><path class="line" d="M569.2,595.6L554,628.6L508,669.7L496.9,717.7"/></g><g class="corridor express" data-edge="cordoba/sevilla">
+        <path class="rim" d="M496.9,717.7L456.9,728.6L430.5,749.8L394.3,773.2"/><path class="line" d="M496.9,717.7L456.9,728.6L430.5,749.8L394.3,773.2"/></g><g class="corridor express" data-edge="cordoba/malaga">
+        <path class="rim" d="M496.9,717.7L499.5,769.8L503.7,806.5L516.5,832L527.4,847.5"/><path class="line" d="M496.9,717.7L499.5,769.8L503.7,806.5L516.5,832L527.4,847.5"/></g><g class="corridor express" data-edge="cordoba/granada">
+        <path class="rim" d="M496.9,717.7L513.1,764.2L522.5,793.1L553.1,797.6L597.5,796.8"/><path class="line" d="M496.9,717.7L513.1,764.2L522.5,793.1L553.1,797.6L597.5,796.8"/></g><g class="corridor express" data-edge="cuenca/madrid">
+        <path class="rim" d="M588.6,436.5L614.4,456.2L652.8,465.1L722.5,474.4"/><path class="line" d="M588.6,436.5L614.4,456.2L652.8,465.1L722.5,474.4"/></g><g class="corridor express" data-edge="cuenca/valencia">
+        <path class="rim" d="M722.5,474.4L762.7,501.8L805.2,536.3L848.7,541.8L872,541.8"/><path class="line" d="M722.5,474.4L762.7,501.8L805.2,536.3L848.7,541.8L872,541.8"/></g><g class="corridor express" data-edge="albacete/cuenca">
+        <path class="rim" d="M722.5,474.4L715,526.2L728.6,559.6L746,594.5"/><path class="line" d="M722.5,474.4L715,526.2L728.6,559.6L746,594.5"/></g><g class="corridor express" data-edge="albacete/alicante">
+        <path class="rim" d="M746,594.5L810.4,607.4L832.5,636.3L863.1,666.9"/><path class="line" d="M746,594.5L810.4,607.4L832.5,636.3L863.1,666.9"/></g><g class="corridor express" data-edge="alicante/murcia">
+        <path class="rim" d="M863.1,666.9L844.4,676.4L824,695.3L807.9,707"/><path class="line" d="M863.1,666.9L844.4,676.4L824,695.3L807.9,707"/></g></g>
       <g class="track" data-pair="madrid/segovia" data-from="madrid">
-      <path d="M588.6,436.5L554.1,378" class="ties"/><path d="M588.6,436.5L554.1,378" class="railbed"/><path d="M588.6,436.5L554.1,378" class="rail"/>
+      <path d="M588.6,436.5L587.2,411.7L565,388.4L554.1,378" class="ties"/><path d="M588.6,436.5L587.2,411.7L565,388.4L554.1,378" class="railbed"/><path d="M588.6,436.5L587.2,411.7L565,388.4L554.1,378" class="rail"/>
     </g><g class="track" data-pair="guadalajara/madrid" data-from="madrid">
       <path d="M588.6,436.5L634.7,412.3" class="ties"/><path d="M588.6,436.5L634.7,412.3" class="railbed"/><path d="M588.6,436.5L634.7,412.3" class="rail"/>
     </g><g class="track" data-pair="madrid/toledo" data-from="madrid">
       <path d="M588.6,436.5L561,498.1" class="ties"/><path d="M588.6,436.5L561,498.1" class="railbed"/><path d="M588.6,436.5L561,498.1" class="rail"/>
     </g>
-      <g id="cities"><g data-city="madrid" class="city owned" transform="translate(588.6 436.5)" tabindex="0" role="button" aria-label="Madrid">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-112" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Madrid</text>
+      <g id="cities"><g data-city="madrid" data-tier="hub" class="city owned" transform="translate(588.6 436.5)" tabindex="0" role="button" aria-label="Madrid">
+        <title>Madrid · Major hub · 9 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-132.12" y="-13" width="104.11999999999999" height="35" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="24" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="18" fill="#ffce55"/><path class="core" d="M0-14 3.8-4.8 13-4 6 2 8 12 0 7 -8 12 -6 2 -13-4 -3.8-4.8Z"/>
+        <text x="-28" y="15" font-size="28" text-anchor="end">Madrid</text>
       </g>
-<g data-city="barcelona" class="city" transform="translate(1088.8 328.6)" tabindex="0" role="button" aria-label="Barcelona">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="143" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="18" y="8" text-anchor="start">Barcelona</text>
+<g data-city="barcelona" data-tier="hub" class="city" transform="translate(1088.8 328.6)" tabindex="0" role="button" aria-label="Barcelona">
+        <title>Barcelona · Major hub · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="24" y="-18" width="153.67999999999998" height="35" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="24" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="18" fill="#ffce55"/><path class="core" d="M0-14 3.8-4.8 13-4 6 2 8 12 0 7 -8 12 -6 2 -13-4 -3.8-4.8Z"/>
+        <text x="24" y="10" font-size="28" text-anchor="start">Barcelona</text>
       </g>
-<g data-city="lisboa" class="city" transform="translate(125.6 625)" tabindex="0" role="button" aria-label="Lisboa">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-112" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Lisboa</text>
+<g data-city="lisboa" data-tier="pt" class="city" transform="translate(125.6 625)" tabindex="0" role="button" aria-label="Lisboa">
+        <title>Lisboa · Portuguese station · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-96.33999999999999" y="-14" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="7" font-size="21" text-anchor="end">Lisboa</text>
       </g>
-<g data-city="valencia" class="city" transform="translate(872 541.8)" tabindex="0" role="button" aria-label="Valencia">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Valencia</text>
+<g data-city="valencia" data-tier="hub" class="city" transform="translate(872 541.8)" tabindex="0" role="button" aria-label="Valencia">
+        <title>Valencia · Major hub · 5 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="17" y="-21" width="137.16" height="35" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="24" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="18" fill="#ffce55"/><path class="core" d="M0-14 3.8-4.8 13-4 6 2 8 12 0 7 -8 12 -6 2 -13-4 -3.8-4.8Z"/>
+        <text x="17" y="7" font-size="28" text-anchor="start">Valencia</text>
       </g>
-<g data-city="bilbao" class="city" transform="translate(654.1 120)" tabindex="0" role="button" aria-label="Bilbao">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-49" y="-50" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="-23" text-anchor="middle">Bilbao</text>
+<g data-city="bilbao" data-tier="hub" class="city" transform="translate(654.1 120)" tabindex="0" role="button" aria-label="Bilbao">
+        <title>Bilbao · Major hub · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-52.059999999999995" y="-57" width="104.11999999999999" height="35" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="24" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="18" fill="#ffce55"/><path class="core" d="M0-14 3.8-4.8 13-4 6 2 8 12 0 7 -8 12 -6 2 -13-4 -3.8-4.8Z"/>
+        <text x="0" y="-29" font-size="28" text-anchor="middle">Bilbao</text>
       </g>
-<g data-city="a-coruna" class="city" transform="translate(187.6 109)" tabindex="0" role="button" aria-label="A Coruña">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-142" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">A Coruña</text>
+<g data-city="a-coruna" data-tier="mid" class="city" transform="translate(187.6 109)" tabindex="0" role="button" aria-label="A Coruña">
+        <title>A Coruña · Mid-sized city · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-135.28" y="-17" width="118.28" height="31" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <rect class="pin" x="-13" y="-13" width="26" height="26" rx="4" fill="#fff2ae"/><rect class="core" x="-6" y="-6" width="12" height="12" rx="1"/>
+        <text x="-17" y="7" font-size="24" text-anchor="end">A Coruña</text>
       </g>
-<g data-city="malaga" class="city" transform="translate(527.4 847.5)" tabindex="0" role="button" aria-label="Málaga">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Málaga</text>
+<g data-city="malaga" data-tier="mid" class="city" transform="translate(527.4 847.5)" tabindex="0" role="button" aria-label="Málaga">
+        <title>Málaga · Mid-sized city · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="22" y="0" width="89.96" height="31" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <rect class="pin" x="-13" y="-13" width="26" height="26" rx="4" fill="#fff2ae"/><rect class="core" x="-6" y="-6" width="12" height="12" rx="1"/>
+        <text x="22" y="24" font-size="24" text-anchor="start">Málaga</text>
       </g>
-<g data-city="sevilla" class="city" transform="translate(394.3 773.2)" tabindex="0" role="button" aria-label="Sevilla">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-127" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Sevilla</text>
+<g data-city="sevilla" data-tier="hub" class="city" transform="translate(394.3 773.2)" tabindex="0" role="button" aria-label="Sevilla">
+        <title>Sevilla · Major hub · 5 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-143.64" y="-34" width="120.64" height="35" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="24" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="18" fill="#ffce55"/><path class="core" d="M0-14 3.8-4.8 13-4 6 2 8 12 0 7 -8 12 -6 2 -13-4 -3.8-4.8Z"/>
+        <text x="-23" y="-6" font-size="28" text-anchor="end">Sevilla</text>
       </g>
-<g data-city="granada" class="city" transform="translate(597.5 796.8)" tabindex="0" role="button" aria-label="Granada">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Granada</text>
+<g data-city="granada" data-tier="mid" class="city" transform="translate(597.5 796.8)" tabindex="0" role="button" aria-label="Granada">
+        <title>Granada · Mid-sized city · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="21" y="-19" width="104.11999999999999" height="31" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <rect class="pin" x="-13" y="-13" width="26" height="26" rx="4" fill="#fff2ae"/><rect class="core" x="-6" y="-6" width="12" height="12" rx="1"/>
+        <text x="21" y="5" font-size="24" text-anchor="start">Granada</text>
       </g>
-<g data-city="cordoba" class="city" transform="translate(496.9 717.7)" tabindex="0" role="button" aria-label="Córdoba">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Córdoba</text>
+<g data-city="cordoba" data-tier="mid" class="city" transform="translate(496.9 717.7)" tabindex="0" role="button" aria-label="Córdoba">
+        <title>Córdoba · Mid-sized city · 5 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-125.11999999999999" y="-24" width="104.11999999999999" height="31" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <rect class="pin" x="-13" y="-13" width="26" height="26" rx="4" fill="#fff2ae"/><rect class="core" x="-6" y="-6" width="12" height="12" rx="1"/>
+        <text x="-21" y="0" font-size="24" text-anchor="end">Córdoba</text>
       </g>
-<g data-city="girona" class="city" transform="translate(1144.4 262.8)" tabindex="0" role="button" aria-label="Girona">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-49" y="-50" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="-23" text-anchor="middle">Girona</text>
+<g data-city="girona" data-tier="capital" class="city" transform="translate(1144.4 262.8)" tabindex="0" role="button" aria-label="Girona">
+        <title>Girona · Provincial capital · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-39.669999999999995" y="-40" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="0" y="-19" font-size="21" text-anchor="middle">Girona</text>
       </g>
-<g data-city="zaragoza" class="city" transform="translate(828.3 299.5)" tabindex="0" role="button" aria-label="Zaragoza">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-142" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Zaragoza</text>
+<g data-city="zaragoza" data-tier="capital" class="city" transform="translate(828.3 299.5)" tabindex="0" role="button" aria-label="Zaragoza">
+        <title>Zaragoza · Provincial capital · 7 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-120.11999999999999" y="4" width="104.11999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-16" y="25" font-size="21" text-anchor="end">Zaragoza</text>
       </g>
-<g data-city="zamora" class="city" transform="translate(414.7 315.7)" tabindex="0" role="button" aria-label="Zamora">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-112" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Zamora</text>
+<g data-city="zamora" data-tier="capital" class="city" transform="translate(414.7 315.7)" tabindex="0" role="button" aria-label="Zamora">
+        <title>Zamora · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-96.33999999999999" y="-15" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="6" font-size="21" text-anchor="end">Zamora</text>
       </g>
-<g data-city="segovia" class="city owned" transform="translate(554.1 378)" tabindex="0" role="button" aria-label="Segovia">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-56.5" y="-50" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="-23" text-anchor="middle">Segovia</text>
+<g data-city="segovia" data-tier="capital" class="city owned" transform="translate(554.1 378)" tabindex="0" role="button" aria-label="Segovia">
+        <title>Segovia · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="15" y="-21" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="15" y="0" font-size="21" text-anchor="start">Segovia</text>
       </g>
-<g data-city="toledo" class="city owned" transform="translate(561 498.1)" tabindex="0" role="button" aria-label="Toledo">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Toledo</text>
+<g data-city="toledo" data-tier="capital" class="city owned" transform="translate(561 498.1)" tabindex="0" role="button" aria-label="Toledo">
+        <title>Toledo · Provincial capital · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-96.33999999999999" y="-6" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="15" font-size="21" text-anchor="end">Toledo</text>
       </g>
-<g data-city="castellon" class="city" transform="translate(899.7 484.4)" tabindex="0" role="button" aria-label="Castellón">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="143" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Castellón</text>
+<g data-city="castellon" data-tier="capital" class="city" transform="translate(899.7 484.4)" tabindex="0" role="button" aria-label="Castellón">
+        <title>Castellón · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="17" y="-14" width="116.50999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="17" y="7" font-size="21" text-anchor="start">Castellón</text>
       </g>
-<g data-city="alicante" class="city" transform="translate(863.1 666.9)" tabindex="0" role="button" aria-label="Alicante">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Alicante</text>
+<g data-city="alicante" data-tier="capital" class="city" transform="translate(863.1 666.9)" tabindex="0" role="button" aria-label="Alicante">
+        <title>Alicante · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="17" y="-14" width="104.11999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="17" y="7" font-size="21" text-anchor="start">Alicante</text>
       </g>
-<g data-city="santander" class="city" transform="translate(579.5 97.9)" tabindex="0" role="button" aria-label="Santander">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-95.5" y="-63" width="143" height="37" fill="#fff" opacity="0"/>
-        <path d="M0 0L-16-26" stroke="#173c48" stroke-width="3"/>
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-24" y="-36" text-anchor="middle">Santander</text>
+<g data-city="santander" data-tier="capital" class="city" transform="translate(579.5 97.9)" tabindex="0" role="button" aria-label="Santander">
+        <title>Santander · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-87.255" y="-61" width="116.50999999999999" height="28" fill="#fff" opacity="0"/>
+        <path d="M0 0L-21-31" stroke="#173c48" stroke-width="3"/>
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-29" y="-40" font-size="21" text-anchor="middle">Santander</text>
       </g>
-<g data-city="algeciras" class="city" transform="translate(439.3 912)" tabindex="0" role="button" aria-label="Algeciras">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-71.5" y="13" width="143" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="40" text-anchor="middle">Algeciras</text>
+<g data-city="algeciras" data-tier="regional" class="city" transform="translate(439.3 912)" tabindex="0" role="button" aria-label="Algeciras">
+        <title>Algeciras · Regional stop · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-58.254999999999995" y="12" width="116.50999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="0" y="33" font-size="21" text-anchor="middle">Algeciras</text>
       </g>
-<g data-city="tarragona" class="city" transform="translate(1010.1 358.5)" tabindex="0" role="button" aria-label="Tarragona">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-71.5" y="13" width="143" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="40" text-anchor="middle">Tarragona</text>
+<g data-city="tarragona" data-tier="capital" class="city" transform="translate(1010.1 358.5)" tabindex="0" role="button" aria-label="Tarragona">
+        <title>Tarragona · Provincial capital · 4 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="18" y="10" width="116.50999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="18" y="31" font-size="21" text-anchor="start">Tarragona</text>
       </g>
-<g data-city="lleida" class="city" transform="translate(956.9 303)" tabindex="0" role="button" aria-label="Lleida">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-49" y="-50" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="-23" text-anchor="middle">Lleida</text>
+<g data-city="lleida" data-tier="capital" class="city" transform="translate(956.9 303)" tabindex="0" role="button" aria-label="Lleida">
+        <title>Lleida · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-15.669999999999995" y="-43" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="24" y="-22" font-size="21" text-anchor="middle">Lleida</text>
       </g>
-<g data-city="porto" class="city" transform="translate(169 354.1)" tabindex="0" role="button" aria-label="Porto">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-97" y="-19" width="83" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Porto</text>
+<g data-city="porto" data-tier="pt" class="city" transform="translate(169 354.1)" tabindex="0" role="button" aria-label="Porto">
+        <title>Porto · Portuguese station · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-83.94999999999999" y="-14" width="66.94999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="7" font-size="21" text-anchor="end">Porto</text>
       </g>
-<g data-city="faro" class="city" transform="translate(228.5 814.3)" tabindex="0" role="button" aria-label="Faro">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-34" y="13" width="68" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="40" text-anchor="middle">Faro</text>
+<g data-city="faro" data-tier="pt" class="city" transform="translate(228.5 814.3)" tabindex="0" role="button" aria-label="Faro">
+        <title>Faro · Portuguese station · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-27.279999999999998" y="12" width="54.559999999999995" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="0" y="33" font-size="21" text-anchor="middle">Faro</text>
       </g>
-<g data-city="badajoz" class="city" transform="translate(310.3 607.5)" tabindex="0" role="button" aria-label="Badajoz">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-127" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Badajoz</text>
+<g data-city="badajoz" data-tier="capital" class="city" transform="translate(310.3 607.5)" tabindex="0" role="button" aria-label="Badajoz">
+        <title>Badajoz · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-104.72999999999999" y="-31" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-13" y="-10" font-size="21" text-anchor="end">Badajoz</text>
       </g>
-<g data-city="caceres" class="city" transform="translate(361.3 541.2)" tabindex="0" role="button" aria-label="Cáceres">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Cáceres</text>
+<g data-city="caceres" data-tier="capital" class="city" transform="translate(361.3 541.2)" tabindex="0" role="button" aria-label="Cáceres">
+        <title>Cáceres · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-105.72999999999999" y="-30" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-14" y="-9" font-size="21" text-anchor="end">Cáceres</text>
       </g>
-<g data-city="guadalajara" class="city owned" transform="translate(634.7 412.3)" tabindex="0" role="button" aria-label="Guadalajara">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="173" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Guadalajara</text>
+<g data-city="guadalajara" data-tier="capital" class="city owned" transform="translate(634.7 412.3)" tabindex="0" role="button" aria-label="Guadalajara">
+        <title>Guadalajara · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="16" y="-20" width="141.29" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="16" y="1" font-size="21" text-anchor="start">Guadalajara</text>
       </g>
-<g data-city="murcia" class="city" transform="translate(807.9 707)" tabindex="0" role="button" aria-label="Murcia">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Murcia</text>
+<g data-city="murcia" data-tier="capital" class="city" transform="translate(807.9 707)" tabindex="0" role="button" aria-label="Murcia">
+        <title>Murcia · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="13" y="1" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="13" y="22" font-size="21" text-anchor="start">Murcia</text>
       </g>
-<g data-city="leon" class="city" transform="translate(429.9 193.8)" tabindex="0" role="button" aria-label="León">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-82" y="-19" width="68" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">León</text>
+<g data-city="leon" data-tier="capital" class="city" transform="translate(429.9 193.8)" tabindex="0" role="button" aria-label="León">
+        <title>León · Provincial capital · 4 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-71.56" y="-31" width="54.559999999999995" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="-10" font-size="21" text-anchor="end">León</text>
       </g>
-<g data-city="valladolid" class="city" transform="translate(501.7 299.2)" tabindex="0" role="button" aria-label="Valladolid">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-79" y="-50" width="158" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="-23" text-anchor="middle">Valladolid</text>
+<g data-city="valladolid" data-tier="capital" class="city" transform="translate(501.7 299.2)" tabindex="0" role="button" aria-label="Valladolid">
+        <title>Valladolid · Provincial capital · 4 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="14" y="-13" width="128.89999999999998" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="14" y="8" font-size="21" text-anchor="start">Valladolid</text>
       </g>
-<g data-city="san-sebastian" class="city" transform="translate(735.2 114)" tabindex="0" role="button" aria-label="San Sebastián">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="203" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">San Sebastián</text>
+<g data-city="san-sebastian" data-tier="capital" class="city" transform="translate(735.2 114)" tabindex="0" role="button" aria-label="San Sebastián">
+        <title>San Sebastián · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="17" y="-16" width="166.07" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="17" y="5" font-size="21" text-anchor="start">San Sebastián</text>
       </g>
-<g data-city="albacete" class="city" transform="translate(746 594.5)" tabindex="0" role="button" aria-label="Albacete">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="128" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Albacete</text>
+<g data-city="albacete" data-tier="capital" class="city" transform="translate(746 594.5)" tabindex="0" role="button" aria-label="Albacete">
+        <title>Albacete · Provincial capital · 5 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="18" y="-13" width="104.11999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="18" y="8" font-size="21" text-anchor="start">Albacete</text>
       </g>
-<g data-city="almeria" class="city" transform="translate(693.9 834.5)" tabindex="0" role="button" aria-label="Almería">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Almería</text>
+<g data-city="almeria" data-tier="capital" class="city" transform="translate(693.9 834.5)" tabindex="0" role="button" aria-label="Almería">
+        <title>Almería · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="14" y="-8" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="14" y="13" font-size="21" text-anchor="start">Almería</text>
       </g>
-<g data-city="burgos" class="city" transform="translate(588.5 222.5)" tabindex="0" role="button" aria-label="Burgos">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Burgos</text>
+<g data-city="burgos" data-tier="capital" class="city" transform="translate(588.5 222.5)" tabindex="0" role="button" aria-label="Burgos">
+        <title>Burgos · Provincial capital · 4 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-98.33999999999999" y="-28" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-19" y="-7" font-size="21" text-anchor="end">Burgos</text>
       </g>
-<g data-city="merida" class="city" transform="translate(364 603.3)" tabindex="0" role="button" aria-label="Mérida">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Mérida</text>
+<g data-city="merida" data-tier="regional" class="city" transform="translate(364 603.3)" tabindex="0" role="button" aria-label="Mérida">
+        <title>Mérida · Regional stop · 4 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="12" y="-1" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="12" y="20" font-size="21" text-anchor="start">Mérida</text>
       </g>
-<g data-city="ciudad-real" class="city" transform="translate(569.2 595.6)" tabindex="0" role="button" aria-label="Ciudad Real">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-86.5" y="13" width="173" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="40" text-anchor="middle">Ciudad Real</text>
+<g data-city="ciudad-real" data-tier="capital" class="city" transform="translate(569.2 595.6)" tabindex="0" role="button" aria-label="Ciudad Real">
+        <title>Ciudad Real · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="22" y="-9" width="141.29" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="22" y="12" font-size="21" text-anchor="start">Ciudad Real</text>
       </g>
-<g data-city="cuenca" class="city" transform="translate(722.5 474.4)" tabindex="0" role="button" aria-label="Cuenca">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Cuenca</text>
+<g data-city="cuenca" data-tier="capital" class="city" transform="translate(722.5 474.4)" tabindex="0" role="button" aria-label="Cuenca">
+        <title>Cuenca · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="16" y="-14" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="16" y="7" font-size="21" text-anchor="start">Cuenca</text>
       </g>
-<g data-city="cadiz" class="city" transform="translate(367.8 868.9)" tabindex="0" role="button" aria-label="Cádiz">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-97" y="-19" width="83" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Cádiz</text>
+<g data-city="cadiz" data-tier="capital" class="city" transform="translate(367.8 868.9)" tabindex="0" role="button" aria-label="Cádiz">
+        <title>Cádiz · Provincial capital · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-83.94999999999999" y="-14" width="66.94999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="7" font-size="21" text-anchor="end">Cádiz</text>
       </g>
-<g data-city="salamanca" class="city" transform="translate(421.4 376.1)" tabindex="0" role="button" aria-label="Salamanca">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-157" y="-19" width="143" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Salamanca</text>
+<g data-city="salamanca" data-tier="capital" class="city" transform="translate(421.4 376.1)" tabindex="0" role="button" aria-label="Salamanca">
+        <title>Salamanca · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-133.51" y="-14" width="116.50999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="7" font-size="21" text-anchor="end">Salamanca</text>
       </g>
-<g data-city="vitoria" class="city" transform="translate(676.4 165.9)" tabindex="0" role="button" aria-label="Vitoria">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="113" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Vitoria</text>
+<g data-city="vitoria" data-tier="capital" class="city" transform="translate(676.4 165.9)" tabindex="0" role="button" aria-label="Vitoria">
+        <title>Vitoria · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-108.72999999999999" y="-15" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="6" font-size="21" text-anchor="end">Vitoria</text>
       </g>
-<g data-city="oviedo" class="city" transform="translate(406.3 109)" tabindex="0" role="button" aria-label="Oviedo">
-        <circle r="13" fill="#fff" opacity="0"/>
-        <rect x="-112" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(0.66)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Oviedo</text>
+<g data-city="oviedo" data-tier="capital" class="city" transform="translate(406.3 109)" tabindex="0" role="button" aria-label="Oviedo">
+        <title>Oviedo · Provincial capital · 2 links</title>
+        <circle r="11" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-93.33999999999999" y="-15" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="8" fill="#fffdee"/><circle class="core" r="3"/>
+        <text x="-14" y="6" font-size="21" text-anchor="end">Oviedo</text>
       </g>
-<g data-city="gijon" class="city" transform="translate(422 89.3)" tabindex="0" role="button" aria-label="Gijón">
-        <circle r="13" fill="#fff" opacity="0"/>
-        <rect x="-41.5" y="-50" width="83" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(0.66)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="0" y="-23" text-anchor="middle">Gijón</text>
+<g data-city="gijon" data-tier="regional" class="city" transform="translate(422 89.3)" tabindex="0" role="button" aria-label="Gijón">
+        <title>Gijón · Regional stop · 1 link</title>
+        <circle r="11" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-34.474999999999994" y="-42" width="66.94999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="8" fill="#fffdee"/><circle class="core" r="3"/>
+        <text x="-1" y="-21" font-size="21" text-anchor="middle">Gijón</text>
       </g>
-<g data-city="vigo" class="city" transform="translate(160.8 233.9)" tabindex="0" role="button" aria-label="Vigo">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="-82" y="-19" width="68" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="-22" y="8" text-anchor="end">Vigo</text>
+<g data-city="vigo" data-tier="regional" class="city" transform="translate(160.8 233.9)" tabindex="0" role="button" aria-label="Vigo">
+        <title>Vigo · Regional stop · 3 links</title>
+        <circle r="11" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-68.56" y="-8" width="54.559999999999995" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="8" fill="#fffdee"/><circle class="core" r="3"/>
+        <text x="-14" y="13" font-size="21" text-anchor="end">Vigo</text>
       </g>
-<g data-city="compostela" class="city" transform="translate(176.1 162.6)" tabindex="0" role="button" aria-label="Compostela">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="158" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Compostela</text>
+<g data-city="compostela" data-tier="regional" class="city" transform="translate(176.1 162.6)" tabindex="0" role="button" aria-label="Compostela">
+        <title>Compostela · Regional stop · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-142.89999999999998" y="-15" width="128.89999999999998" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-14" y="6" font-size="21" text-anchor="end">Compostela</text>
       </g>
-<g data-city="teruel" class="city" transform="translate(809.7 444.6)" tabindex="0" role="button" aria-label="Teruel">
-        <circle r="26" fill="#fff" opacity="0"/>
-        <rect x="14" y="-19" width="98" height="37" fill="#fff" opacity="0"/>
-        
-        <g transform="scale(1)">
-        <circle class="focus" r="20" fill="none" stroke="#fff595" stroke-width="5"/>
-        <path class="pin" d="M-6-12H6v3h4v4h3V6h-3v4H6v3H-6v-3h-4V6h-3V-5h3v-4h4z" fill="#ffffec" stroke="#193949" stroke-width="3"/>
-        <rect class="core" x="-5.5" y="-5.5" width="11" height="11" fill="#506776"/>
-        </g>
-        <text x="22" y="8" text-anchor="start">Teruel</text>
+<g data-city="teruel" data-tier="capital" class="city" transform="translate(809.7 444.6)" tabindex="0" role="button" aria-label="Teruel">
+        <title>Teruel · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="18" y="-15" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="18" y="6" font-size="21" text-anchor="start">Teruel</text>
+      </g>
+<g data-city="avila" data-tier="capital" class="city" transform="translate(503.9 410)" tabindex="0" role="button" aria-label="Ávila">
+        <title>Ávila · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-80.94999999999999" y="-8" width="66.94999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-14" y="13" font-size="21" text-anchor="end">Ávila</text>
+      </g>
+<g data-city="huelva" data-tier="capital" class="city" transform="translate(311.9 787.2)" tabindex="0" role="button" aria-label="Huelva">
+        <title>Huelva · Provincial capital · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-96.33999999999999" y="-14" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="7" font-size="21" text-anchor="end">Huelva</text>
+      </g>
+<g data-city="huesca" data-tier="capital" class="city" transform="translate(869.3 244.8)" tabindex="0" role="button" aria-label="Huesca">
+        <title>Huesca · Provincial capital · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-27.669999999999995" y="-39" width="79.33999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="12" y="-18" font-size="21" text-anchor="middle">Huesca</text>
+      </g>
+<g data-city="jaen" data-tier="capital" class="city" transform="translate(581.2 731.4)" tabindex="0" role="button" aria-label="Jaén">
+        <title>Jaén · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="17" y="-14" width="54.559999999999995" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="17" y="7" font-size="21" text-anchor="start">Jaén</text>
+      </g>
+<g data-city="logrono" data-tier="capital" class="city" transform="translate(695.7 208.6)" tabindex="0" role="button" aria-label="Logroño">
+        <title>Logroño · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="12" y="12" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="12" y="33" font-size="21" text-anchor="start">Logroño</text>
+      </g>
+<g data-city="lugo" data-tier="capital" class="city" transform="translate(260.3 148.3)" tabindex="0" role="button" aria-label="Lugo">
+        <title>Lugo · Provincial capital · 3 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-27.279999999999998" y="-40" width="54.559999999999995" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="0" y="-19" font-size="21" text-anchor="middle">Lugo</text>
+      </g>
+<g data-city="ourense" data-tier="capital" class="city" transform="translate(234.3 223)" tabindex="0" role="button" aria-label="Ourense">
+        <title>Ourense · Provincial capital · 5 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="14" y="-13" width="91.72999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="14" y="8" font-size="21" text-anchor="start">Ourense</text>
+      </g>
+<g data-city="palencia" data-tier="capital" class="city" transform="translate(517.6 259.2)" tabindex="0" role="button" aria-label="Palencia">
+        <title>Palencia · Provincial capital · 4 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-121.11999999999999" y="-14" width="104.11999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="7" font-size="21" text-anchor="end">Palencia</text>
+      </g>
+<g data-city="pamplona" data-tier="capital" class="city" transform="translate(764.3 169.3)" tabindex="0" role="button" aria-label="Pamplona">
+        <title>Pamplona · Provincial capital · 2 links</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="19" y="-18" width="104.11999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="19" y="3" font-size="21" text-anchor="start">Pamplona</text>
+      </g>
+<g data-city="pontevedra" data-tier="capital" class="city" transform="translate(167.4 212.2)" tabindex="0" role="button" aria-label="Pontevedra">
+        <title>Pontevedra · Provincial capital · 2 links</title>
+        <circle r="11" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-141.89999999999998" y="-25" width="128.89999999999998" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="8" fill="#fffdee"/><circle class="core" r="3"/>
+        <text x="-13" y="-4" font-size="21" text-anchor="end">Pontevedra</text>
+      </g>
+<g data-city="soria" data-tier="capital" class="city" transform="translate(694.6 286.5)" tabindex="0" role="button" aria-label="Soria">
+        <title>Soria · Provincial capital · 1 link</title>
+        <circle r="19" fill="#fff" opacity="0"/>
+        <rect class="label-target" x="-83.94999999999999" y="-24" width="66.94999999999999" height="28" fill="#fff" opacity="0"/>
+
+        <circle class="focus" r="18" fill="none" stroke="#ffed50" stroke-width="6"/>
+        <circle class="pin" r="10" fill="#fffdee"/><circle class="core" r="4"/>
+        <text x="-17" y="-3" font-size="21" text-anchor="end">Soria</text>
       </g></g>
       <g id="engine" pointer-events="none" opacity="0">
         <circle r="24" fill="#122f43" stroke="#fff3ac" stroke-width="3"/>

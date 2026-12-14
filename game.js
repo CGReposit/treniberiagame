@@ -4,7 +4,8 @@
   const $ = id => document.getElementById(id);
   const city = Object.fromEntries(stations.map(s => [s.id,s]));
   const name = id => city[id].name;
-  const key = (a,b) => [a,b].sort().join('/');
+  const network = createNetwork({stations,madridCercanias});
+  const {key, profiles, neighbors, stationCost, trackCost, km:distance} = network;
   const euro = n => '€' + n.toLocaleString('en-GB');
   const services = [
     {id:'cercanias',name:'Cercanías',subtitle:'Commuter rail',icon:'🚈',cost:0,speed:82,capacity:4,color:'#d64d42',about:'Your starting train serves Segovia, Guadalajara and Toledo from Madrid.'},
@@ -16,7 +17,7 @@
   const initial = {
     cash: 1450, owned:[], tracks:[],
     trains:[{id:'train-1',service:'cercanias',name:'Civia 465',busy:false}],
-    jobs:[], trip:null, selectedCity:null, buildMode:false, buildOrigin:null,
+    jobs:[], trip:null, selectedCity:null,
     delivered:0, year:1, logTitle:'Madrid Cercanías is open',logCopy:'Choose your first trip to Segovia, Guadalajara or Toledo.'
   };
 
@@ -43,25 +44,11 @@
     state.logTitle = title;
     state.logCopy = copy;
   }
-  // Prices and distances use city coordinates, independent of map zoom and track bends.
-  function distance(a,b) {
-    const rad = n => n * Math.PI / 180;
-    const A = city[a], B = city[b];
-    const dLat = rad(B.lat-A.lat), dLon = rad(B.lon-A.lon);
-    const h = Math.sin(dLat/2)**2 + Math.cos(rad(A.lat))*Math.cos(rad(B.lat))*Math.sin(dLon/2)**2;
-    return Math.round(12742*Math.atan2(Math.sqrt(h), Math.sqrt(1-h)));
-  }
-  const stationCost = id => 240+Math.round(distance('madrid',id)*.16);
-  const trackCost = (a,b) => 185+Math.round(distance(a,b)*.24);
   const links = id => state.tracks.filter(edge => edge.includes(id)).map(([a,b]) => a===id ? b : a);
-  function routesFrom(start) {
-    const paths = new Map([[start,[start]]]);
-    for (const [stop,path] of paths) {
-      for (const next of links(stop)) if (!paths.has(next)) paths.set(next,[...path,next]);
-    }
-    return paths;
-  }
+  const routesFrom = start => network.paths([start], links, distance);
   const connected = () => [...routesFrom('madrid').keys()];
+  const linked = (a,b) => links(a).includes(b);
+  const demand = id => profiles[id].demand + Math.min(links(id).length,8)*.5;
   function openCercanias() {
     if (state.madridCercaniasOpen) return;
     const firstRun = !state.delivered && !state.trip && state.owned.length <= 2 && state.trains.length === 1;
@@ -77,67 +64,77 @@
     state.madridCercaniasOpen = true;
   }
   function makeJob(origin,destination,passenger,units) {
-    const km = distance(origin,destination);
+    const km = routesFrom(origin).get(destination).total;
+    const bonus = passenger ? Math.round(4*(demand(origin)+demand(destination))) : 0;
     const freight = ['mail','produce','machinery','post'];
     const load = passenger ? (units===1 ? '1 passenger' : units+' passengers')
       : units+' × '+freight[Math.floor(Math.random()*freight.length)];
     return {id:'job-'+Math.random().toString(36).slice(2),origin,destination,km,
-      kind:passenger?'passenger':'cargo',load,units,reward:Math.round(75+km*.21+(passenger?28:0))};
+      kind:passenger?'passenger':'cargo',load,units,bonus,reward:Math.round(75+km*.21+(passenger?28:0))+bonus};
   }
   function offerJobs() {
-    if (state.jobs.length >= 3) return;
+    const limit = state.jobs.some(job => job.inaugural) ? 4 : 3;
+    if (state.jobs.length >= limit) return;
     const cities = connected(), available = [];
     for (const a of cities) for (const b of cities) {
       if (a !== b && !state.jobs.some(job => job.origin === a && job.destination === b)) available.push([a,b]);
     }
-    while (state.jobs.length < 3 && available.length) {
-      const index = Math.floor(Math.random()*available.length);
+    while (state.jobs.length < limit && available.length) {
+      // More lines at a junction draw more travelers, even at smaller stations.
+      const passenger = Math.random() < .6;
+      const weights = available.map(([a,b]) => passenger ? demand(a)*demand(b) : 1);
+      let pick = Math.random()*weights.reduce((sum,w) => sum+w,0);
+      const index = weights.findIndex(w => (pick -= w) <= 0);
       const [origin,destination] = available.splice(index,1)[0];
-      const passenger = Math.random() < .55;
       const units = 1+Math.floor(Math.random()*Math.min(6,Math.max(...state.trains.map(t => service(t.service).capacity))));
       state.jobs.push(makeJob(origin,destination,passenger,units));
     }
   }
 
   let tab = 'jobs';
-  const atlas = createAtlas({stations, geography, madridCercanias}).mount($('map'), chooseCity);
+  const atlas = createAtlas({stations, geography, madridCercanias, network}).mount($('map'), chooseCity);
+  let sortMode = 'rank', plans, reachable;
   function chooseCity(id) {
+    tab = 'stations';
     state.selectedCity = id;
-    if (!state.buildMode || !state.owned.includes(id)) {
-      tab = 'stations';
-      $('panel-content').scrollTop = 0;
-    } else if (state.buildOrigin === id) {
-      state.buildOrigin = null;
-    } else if (!state.buildOrigin) {
-      state.buildOrigin = id;
-    } else {
-      const a = state.buildOrigin, cost = trackCost(a,id);
-      if (state.tracks.some(edge => key(...edge)===key(a,id))) {
-        toast('These stations already share a track.');
-      } else if (state.cash < cost) {
-        toast(`This line costs ${euro(cost)}. Complete a delivery to earn more.`);
-      } else {
-        state.cash -= cost;
-        state.tracks.push([a,id]);
-        state.buildMode = false;
-        state.buildOrigin = null;
-        log('New line opened',`${name(a)} and ${name(id)} are now connected.`);
-        tab = 'jobs';
-        toast(`${name(a)} – ${name(id)} opened for ${euro(cost)}.`);
-      }
-    }
+    $('panel-content').scrollTop = 0;
     render();
   }
-  function openStation(id) {
-    const cost = stationCost(id);
-    if (state.owned.includes(id) || state.cash < cost) return;
+
+  // A proposal always starts on the connected network. Pay only for missing segments.
+  function missing(path) {
+    return path.slice(1).map((b,i) => [path[i],b]).filter(([a,b]) => !linked(a,b));
+  }
+  function linePrice(a,b) {
+    return trackCost(a,b) + (state.owned.includes(b) ? 0 : stationCost(b));
+  }
+  function build(segments) {
+    if (!segments.length) return;
+    const available = new Set(reachable);
+    // A previous save can own a small network disconnected from Madrid.
+    // Reaching one of its stations also unlocks all of its existing tracks.
+    const addComponent = id => routesFrom(id).forEach((_,stop) => available.add(stop));
+    let cost = 0;
+    for (const [a,b] of segments) {
+      if (!network.edge(a,b) || !available.has(a) || linked(a,b)) return;
+      cost += linePrice(a,b);
+      addComponent(b);
+    }
+    if (cost > state.cash) return;
     state.cash -= cost;
-    state.owned.push(id);
-    state.selectedCity = id;
-    state.buildMode = true;
-    state.buildOrigin = id;
-    log('Station acquired',name(id)+' is ready for its first connection.');
-    toast(name(id)+' opened. Choose an open station to connect it.');
+    for (const [a,b] of segments) {
+      if (!state.owned.includes(b)) state.owned.push(b);
+      state.tracks.push([a,b]);
+    }
+    const a=segments[0][0], b=segments.at(-1)[1];
+    // Offer a first service immediately, keeping the three regular jobs intact.
+    state.jobs = state.jobs.filter(job => !job.inaugural);
+    state.jobs.unshift({...makeJob(a,b,true,3),inaugural:true});
+    const route = name(a)+' – '+name(b);
+    log('Line opened',route+' · '+euro(cost)+'. A passenger trip is ready in Dispatch.');
+    toast(route+' opened for '+euro(cost)+'.');
+    if (state.selectedCity && reachable.includes(state.selectedCity)) state.selectedCity = b;
+    $('panel-content').scrollTop = 0;
     render();
   }
   function buyTrain(id) {
@@ -156,12 +153,14 @@
 
   function duration(path,segment,train) {
     const km = distance(path[segment],path[segment+1]);
-    return 3+km/(service(train.service).speed*.5);
+    const speed = service(train.service).speed;
+    const limit = network.edge(path[segment],path[segment+1])?.fast ? speed : Math.min(speed,130);
+    return 3+km/(limit*.5);
   }
   function dispatch(id) {
     const job = state.jobs.find(j => j.id === id);
     if (!job || state.trip) return;
-    const train = selectedTrain(), path = routesFrom(job.origin).get(job.destination);
+    const train = selectedTrain(), path = routesFrom(job.origin).get(job.destination)?.path;
     if (!path || job.units > service(train.service).capacity) return;
     state.jobs = state.jobs.filter(j => j.id !== id);
     train.busy = true;
@@ -213,7 +212,8 @@
           <div class="job-route">${name(job.origin)} to ${name(job.destination)}</div>
           <span class="job-kind ${job.kind}">${job.kind==='passenger'?'Passengers':'Freight'}</span>
         </div>
-        <div class="job-meta"><span>${job.load} · ${job.km} km</span><strong>${euro(job.reward)}</strong></div>
+        <div class="job-meta"><span>${job.load} · ${routesFrom(job.origin).get(job.destination).total} km</span><strong>${euro(job.reward)}</strong></div>
+        ${job.bonus? `<div class="job-demand">${job.inaugural?'First service · ':''}Demand bonus included · ${euro(job.bonus)}</div>`:''}
         <button class="btn primary" data-dispatch="${job.id}" ${t||tooLarge?'disabled':''}>${action}</button>
       </article>`;
     }).join('');
@@ -226,27 +226,80 @@
     const choice = state.trains.length>1 ? `<label class="train-choice">Train for next delivery
       <select id="train-choice">${options}</select></label>` : '';
     return `${travel}${choice}<div class="section-label"><span>Available deliveries</span><span>${state.jobs.length} jobs</span></div>
-      ${board}<div class="tip">Select a city to open a station. Then choose a station on your network to connect it.</div>`;
+      ${board}<div class="tip">Pick a city on the map to preview the cheapest extension. More connections bring more passengers.</div>`;
+  }
+  function buildButton(action,title,price,primary=false) {
+    return `<button class="btn${primary?' primary':''}" ${action} ${state.cash<price?'disabled':''}>${title} · ${euro(price)}</button>`;
+  }
+  function extensionPanel(id) {
+    const {path,total} = plans.get(id);
+    const list = missing(path);
+    if (!list.length) return '';
+    const [a,b] = list[0], price = linePrice(a,b);
+    const newStops = list.filter(([,to])=>!state.owned.includes(to)).length;
+    return `<div class="extension">
+      <strong>Lowest-cost route · ${euro(total)}</strong>
+      <p class="itinerary">${path.map(name).join(' – ')}</p>
+      <p>${newStops} new station${newStops===1?'':'s'} · ${list.length} track${list.length===1?'':'s'}</p>
+      ${list.length>1?buildButton('data-extend="full"','Build entire route',total,state.cash>=total):''}
+      ${buildButton('data-extend="next"',(state.owned.includes(b)?'Connect ':'Open ')+name(b),price,true)}
+      <small>${state.owned.includes(b)?'':euro(stationCost(b))+' station + '}${euro(trackCost(a,b))} track from ${name(a)}${price>state.cash?' · Earn '+euro(price-state.cash)+' more':''}</small>
+    </div>`;
+  }
+  const linkLabel = id => neighbors(id).filter(other=>linked(id,other)).length+' / '+profiles[id].links;
+  const tierMark = id => `<span aria-hidden="true" class="tier-symbol ${profiles[id].tier}">${profiles[id].tier==='hub'?'★':profiles[id].tier==='mid'?'■':'●'}</span>`;
+  function stationDetail(id) {
+    const p = profiles[id];
+    const connections = [...new Set([...neighbors(id),...links(id)])].map(other => {
+      const corridor = network.edge(id,other);
+      const label = !corridor ? 'Legacy' : corridor.fast ? 'High-speed' : 'Conventional';
+      const open = linked(id,other);
+      const canConnect = !open && reachable.includes(id);
+      return `<div class="connection"><button class="city-link" data-city-id="${other}">
+        <strong>${name(other)}</strong><small>${label} · ${distance(id,other)} km</small></button>
+        ${canConnect ? buildButton('data-link="'+other+'"',state.owned.includes(other)?'Link':'Open',linePrice(id,other)) :
+          '<small class="'+(open?'operating':'')+'">'+(open?'Open':'Planned')+'</small>'}</div>`;
+    }).join('');
+    return `<section class="city-detail">
+      <div class="detail-title">${tierMark(id)}<h3>${name(id)}</h3><button class="plain" data-back="1">All cities</button></div>
+      <p>${p.rank?'#'+p.rank+' · ':''}${p.label} · ${city[id].region}</p>
+      <div class="stats"><span><small>Open links</small><b>${linkLabel(id)}</b></span>
+        <span><small>Demand</small><b>${demand(id).toFixed(1)}</b></span>
+        <span><small>Station</small><b>${state.owned.includes(id)?'Owned':euro(stationCost(id))}</b></span></div>
+      ${extensionPanel(id)}
+      <div class="section-label">Direct connections</div>${connections}
+      ${reachable.includes(id) ? '<small>Opening a stop includes its track. Extra links increase demand.</small>' : ''}
+    </section>`;
   }
   function stationPanel() {
     const focus = state.selectedCity;
-    const buyButton = id => `<button class="btn primary" data-buy="${id}" ${state.cash<stationCost(id)?'disabled':''}>Open · ${euro(stationCost(id))}</button>`;
-    const selection = focus ? `<div class="city-detail"><h3>${name(focus)}</h3><p>${city[focus].region}</p>
-      ${state.owned.includes(focus) ? 'Station open' : buyButton(focus)}</div>` : '';
-    const owned = state.owned.map(id => {
-      const count = links(id).length, from = state.buildOrigin;
-      let detail = count + (count===1?' line':' lines');
-      if (from && from !== id && !links(id).includes(from)) {
-        detail = `${euro(trackCost(from,id))} from ${name(from)}`;
-      }
-      return `<div class="station-row"><div class="station-icon">🚉</div><div class="row-copy">
-        <strong>${name(id)}</strong><small>${detail}</small></div></div>`;
-    }).join('');
-    const rest = stations.filter(c => !state.owned.includes(c.id) && c.id!==focus)
-      .sort((a,b) => a.name.localeCompare(b.name,'es'))
-      .map(c => `<div class="station-row"><div class="row-copy"><strong>${c.name}</strong><small>${c.region}</small></div>${buyButton(c.id)}</div>`).join('');
-    return `${selection}<div class="section-label"><span>Your stations</span><span>${state.owned.length} open</span></div>
-      ${owned}${rest ? '<div class="section-label" style="margin-top:16px">Available stations</div>'+rest : ''}`;
+    const group = (title,ids) => {
+      const rows = ids.map(id => {
+        const p = profiles[id], ready = reachable.includes(id);
+        const price = plans.get(id).total;
+        return `<button class="station-row" data-city-id="${id}" aria-pressed="${focus===id}">
+          ${tierMark(id)}
+          <span class="row-copy"><strong>${sortMode==='rank' && p.rank?'#'+p.rank+' ':''}${name(id)}</strong>
+          <small>${sortMode==='demand'?demand(id).toFixed(1)+' demand · ':sortMode==='rank'?'':p.label+' · '}${linkLabel(id)} links</small></span>
+          <span class="city-price ${ready?'operating':''}">${ready?'Connected':euro(price)}</span></button>`;
+      }).join('');
+      return rows ? `<div class="section-label"><span>${title}</span><span>${ids.length}</span></div>${rows}` : '';
+    };
+    const ids = network.groups.flatMap(g => g.ids);
+    let list;
+    if (sortMode==='rank') list = network.groups.map(g => group(g.name,g.ids)).join('');
+    else if (sortMode==='links') list = group('Most connecting lines',ids.sort((a,b)=>profiles[b].links-profiles[a].links));
+    else if (sortMode==='demand') list = group('Highest demand',ids.sort((a,b)=>demand(b)-demand(a)));
+    else list = group('Next extensions',ids.filter(id=>!reachable.includes(id)).sort((a,b)=>plans.get(a).total-plans.get(b).total)) || '<p>All cities connected.</p>';
+    return `${focus ? stationDetail(focus) : ''}
+      <div class="directory">
+        <label class="train-choice">View stations by
+          <select id="sort-stations">${[['rank','City ranking'],['links','Number of connections'],['demand','Passenger demand'],['price','Cost to connect']].map(([value,label]) =>
+            '<option value="'+value+'" '+(sortMode===value?'selected':'')+'>'+label+'</option>').join('')}</select>
+        </label>
+        <p>Prices include the route to your network. Links show open and possible connections.</p>
+        ${list}
+      </div>`;
   }
 
   function fleetPanel() {
@@ -267,7 +320,7 @@
   }
   const panels = {
     jobs:['Dispatch office','Choose a delivery to earn money for your next line.',dispatchPanel],
-    stations:['Station office','Open a station and connect it to your network.',stationPanel],
+    stations:['Station office','Compare cities or select a stop to plan a line.',stationPanel],
     fleet:['Train depot','Choose a train by its speed and load capacity.',fleetPanel]
   };
   function renderPanel() {
@@ -296,14 +349,17 @@
     $('route-list').innerHTML = state.tracks.map(([a,b]) =>
       `<span class="route-chip">${name(a)} – ${name(b)} · ${distance(a,b)} km</span>`
     ).join('');
-    $('build-btn').textContent = state.buildMode ? 'Cancel build' : '＋ Build track';
-    $('build-btn').setAttribute('aria-pressed',String(state.buildMode));
-    const origin = state.buildOrigin;
-    let hint = 'Zoom in and drag to explore the map.';
-    if (state.buildMode) hint = origin ? 'Building from '+name(origin)+'. Select a second open station.' : 'Select the first open station for your line.';
-    else if (state.selectedCity) hint = name(state.selectedCity)+' · '+city[state.selectedCity].region;
-    $('map-note').textContent = hint;
-    atlas.render(state);
+    reachable = connected();
+    plans = network.plan(reachable,state.owned,state.tracks);
+    const focus = tab==='stations' ? state.selectedCity : null;
+    const plan = focus && !reachable.includes(focus) ? plans.get(focus) : null;
+    $('build-btn').textContent = tab==='stations' ? 'Dispatch' : 'Plan a line';
+    $('show-lines').checked = !state.hideCorridors;
+    $('map-note').textContent = plan ? 'Gold route to '+name(focus)+' · '+euro(plan.total)+' including stations' :
+      focus ? name(focus)+' · '+linkLabel(focus)+' links open · '+profiles[focus].label :
+      'Select a city to see its connections and expansion cost.';
+    atlas.render({...state,selectedCity:focus},plan?.path);
+    document.querySelectorAll('.map-legend .proposed').forEach(el => el.hidden = state.hideCorridors && !plan);
     renderPanel();
     save();
   }
@@ -313,29 +369,47 @@
     if (!button || button.disabled) return;
     const action = button.dataset;
     if (action.dispatch) dispatch(action.dispatch);
-    else if (action.buy) openStation(action.buy);
+    else if (action.cityId) chooseCity(action.cityId);
+    else if (action.back) chooseCity(null);
+    else if (action.extend) {
+      const segments = missing(plans.get(state.selectedCity).path);
+      build(action.extend==='next' ? segments.slice(0,1) : segments);
+    } else if (action.link) build([[state.selectedCity,action.link]]);
     else if (action.train) buyTrain(action.train);
   });
   $('panel-content').addEventListener('change',e => {
+    if (e.target.id === 'sort-stations') {
+      sortMode = e.target.value;
+      chooseCity(null);
+      $('sort-stations').focus({preventScroll:true});
+      return;
+    }
     if (e.target.id !== 'train-choice') return;
     state.trainId = e.target.value;
     render();
   });
-  document.querySelectorAll('.tab').forEach(button => button.onclick = () => {
-    tab = button.dataset.tab;
+  function switchTab(next) {
+    tab = next;
+    state.selectedCity = null;
     $('panel-content').scrollTop = 0;
-    renderPanel();
-  });
+    render();
+  }
+  document.querySelectorAll('.tab').forEach(button => button.onclick = () => switchTab(button.dataset.tab));
   $('build-btn').onclick = () => {
-    state.buildMode = !state.buildMode;
-    state.buildOrigin = state.selectedCity = null;
-    if (state.buildMode) tab = 'stations';
+    if (tab==='stations') switchTab('jobs');
+    else { sortMode = 'price'; switchTab('stations'); }
+  };
+  $('show-lines').onchange = e => {
+    state.hideCorridors = !e.target.checked;
+    state.selectedCity = null;
     render();
   };
   const modal = $('modal-backdrop');
   $('map-help').onclick = () => {
     $('modal-copy').innerHTML = `<p>Your <b>Madrid Cercanías</b> network starts with direct lines to Segovia, Guadalajara and Toledo. Choose your first passenger trip in Dispatch.</p>
-      <p>Click a city or its name and open a station. Choose a second open station to build a track. For two existing stations, use <b>Build track</b> first.</p>
+      <p>Select a city to preview the cheapest route in gold. Build one link at a time or buy the full route. Prices include missing stations and track. To add a direct line, select a connected city and choose one of its neighbours.</p>
+      <p><b>Stars</b> mark major hubs and <b>squares</b> mark mid-sized cities. Circles mark the other provincial capitals. Hollow circles mark regional and Portuguese stops. Look under <b>Stations</b> to compare rankings.</p>
+      <p>Each open line adds 0.5 demand at both ends, up to eight lines. Higher demand brings more passengers and larger fares. High-speed trains can exceed 130 km/h only on the navy corridors.</p>
       <p>Use <b>+</b> and drag to explore. Press <b>Fit</b> or Escape on the map to see the whole peninsula.</p>
       <p>Buy trains in <b>Fleet</b> and select one in <b>Dispatch</b>. Each passenger or freight unit needs one slot. One delivery runs at a time.</p>`;
     modal.classList.add('show');
@@ -348,6 +422,9 @@
     if (modal.classList.contains('show') && e.key === 'Escape') closeHelp();
   });
   window.addEventListener('pagehide',save);
+  delete state.buildMode;
+  delete state.buildOrigin;
+  state.selectedCity = null;
   openCercanias();
   render();
   setInterval(tick,100);

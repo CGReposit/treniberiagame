@@ -23,7 +23,7 @@
       </div>
       <div class="top-metrics" aria-label="Railway company status">
         <div class="metric"><span>Treasury</span><strong id="cash">€1,450</strong></div>
-        <div class="metric"><span>Stations</span><strong id="station-count">4 / 55</strong></div>
+        <div class="metric"><span>Estaciones</span><strong id="station-count">4 / 55</strong></div>
         <div class="metric"><span>Rail lines</span><strong id="route-count">3</strong></div>
         <div class="season"><i></i><span id="season-label">Spring · Year 1</span></div>
       </div>
@@ -33,10 +33,10 @@
     <section class="layout">
       <article class="map-card">
         <div class="map-head">
-          <div><h2>Red ferroviaria</h2><p>Spain &amp; Portugal · 55 cities</p></div>
+          <div><h2>Red ferroviaria</h2><p>España y Portugal · 55 ciudades</p></div>
           <div class="map-actions">
-            <button class="btn" id="build-btn" type="button">Plan a line</button>
-            <button class="btn gold" id="map-help" type="button">How to play</button>
+            <button class="btn" id="build-btn" type="button">Planificar línea</button>
+            <button class="btn gold" id="map-help" type="button">Cómo jugar</button>
           </div>
         </div>
         <div class="map-wrap">
@@ -57,6 +57,11 @@
           </div>
         </div>
         <div class="tier-legend"><span><i class="tier-symbol hub">★</i>Major hub</span><span><i class="tier-symbol mid">■</i>Mid-sized city</span><span><i class="tier-symbol">●</i>Provincial capital</span><span><i class="tier-symbol"></i>Regional / Portugal</span></div>
+        <details style="margin:0 12px 8px;background:#152f43;color:white;border-radius:10px;padding:10px 14px;font-size:14px">
+          <summary style="cursor:pointer;color:#ffdf36;font-weight:bold">Corredor Mediterráneo · <span id="med-count"></span> · +50 %</summary>
+          <p>Algeciras ↔ Girona · Abre tramos consecutivos para ampliar el servicio especial de Viajes. Selecciona una parada para planificar la conexión.</p>
+          <div id="med-stops" style="display:flex;flex-wrap:wrap;gap:5px"></div>
+        </details>
         <div class="map-note" id="map-note" role="status">Zoom in and drag to explore the map.</div>
       </article>
 
@@ -66,9 +71,9 @@
           <p id="side-subtitle">Move people and goods to keep your railway growing.</p>
         </div>
         <nav class="tabs" aria-label="Management sections">
-          <button class="tab active" data-tab="jobs" type="button">Dispatch</button>
-          <button class="tab" data-tab="stations" type="button">Stations</button>
-          <button class="tab" data-tab="fleet" type="button">Fleet</button>
+          <button class="tab active" data-tab="jobs" type="button">Viajes</button>
+          <button class="tab" data-tab="stations" type="button">Estaciones</button>
+          <button class="tab" data-tab="fleet" type="button">Flota</button>
         </nav>
         <div id="panel-content"></div>
         <div class="panel-foot">Progress saves in this browser.</div>
@@ -88,7 +93,7 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal"><h2 id="modal-title">How to play</h2><div id="modal-copy"></div><div class="modal-actions"><button class="btn primary" id="modal-close" type="button">Let’s play</button></div></div>
+    <div class="modal"><h2 id="modal-title">Cómo jugar</h2><div id="modal-copy"></div><div class="modal-actions"><button class="btn primary" id="modal-close" type="button">¡A jugar!</button></div></div>
   </div>
 
 </body>

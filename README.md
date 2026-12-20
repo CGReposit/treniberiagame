@@ -14,11 +14,13 @@ Start with €1,450 and one Cercanías train. Reinvest your earnings from passen
 
 ## Network map
 
-The **red ferroviaria** has 78 links, including 28 high-speed corridors. You start with three Cercanías lines from **Madrid** to **Segovia**, **Guadalajara** and **Toledo**.
+The **red ferroviaria** has 80 links, including 28 high-speed corridors. You start with three Cercanías lines from **Madrid** to **Segovia**, **Guadalajara** and **Toledo**.
 
 [![Iberia Rail Co. map with all 55 cities, high-speed and conventional lines, and the three starting routes around Madrid.](docs/network.png)](docs/network.svg)
 
-**Red tracks** are open. **Navy lines** are high-speed corridors and **thin terracotta lines** are conventional routes. Pick a city to see the lowest-cost extension in **gold**.
+**Red tracks** are open. **Navy lines** are high-speed corridors and **thin terracotta lines** are conventional routes. Pick a city to see the lowest-cost extension in **turquoise**.
+
+**Corredor Mediterráneo** (yellow in the game) connects Algeciras → Málaga → Granada → Almería → Murcia → Alicante → Valencia → Castellón → Tarragona → Barcelona → Girona. Open any of its ten links to unlock a dedicated service paying 50% extra over your longest continuous section.
 
 [Open the full-size map](docs/network.svg)
 

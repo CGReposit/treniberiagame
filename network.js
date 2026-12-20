@@ -48,10 +48,12 @@ function createNetwork({ stations }) {
     'sevilla cadiz',
     'sevilla huelva',
     'sevilla malaga',
-    'malaga algeciras'
+    'malaga algeciras', 'malaga granada', 'almeria murcia'
   ];
   // Each set of waypoints is ordered from the first named city to the second.
   const bends = {
+    'malaga granada':[[-4.53,36.98],[-4.15,37.13]],
+    'almeria murcia':[[-2.25,36.92],[-1.95,37.24],[-1.70,37.67]],
     'guadalajara zaragoza':[[-2.65,41.02],[-1.64,41.36],[-1.3,41.5]],
     'zaragoza lleida':[[-.26,41.52],[.33,41.54]],
     'lleida tarragona':[[1.04,41.45],[1.23,41.27]],
@@ -189,6 +191,8 @@ function createNetwork({ stations }) {
     return paths(starts, a => neighbors(a).concat(extra.get(a)||[]), (a,b) =>
       built.has(key(a,b)) ? 0 : trackCost(a,b) + (ownedStarts.has(b) ? 0 : stationCost(b)));
   }
-  return {key,edge,edges,neighbors,groups,profiles,km,stationCost,trackCost,paths,plan};
+  const med = 'algeciras malaga granada almeria murcia alicante valencia castellon tarragona barcelona girona'.split(' ');
+  med.slice(1).forEach((b,i) => edge(med[i],b).med = true);
+  return {med,key,edge,edges,neighbors,groups,profiles,km,stationCost,trackCost,paths,plan};
 }
 if (typeof module !== 'undefined') module.exports = createNetwork;

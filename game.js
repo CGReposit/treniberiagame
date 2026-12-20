@@ -157,23 +157,40 @@
     const limit = network.edge(path[segment],path[segment+1])?.fast ? speed : Math.min(speed,130);
     return 3+km/(limit*.5);
   }
+  const {med} = network;
+  function express() {
+    let best = [], run = [];
+    for (const stop of med) {
+      if (!run.length || !linked(run.at(-1),stop)) run = [];
+      run.push(stop);
+      if (run.length > best.length) best = run.slice();
+    }
+    if (best.length < 2) return null;
+    const km = best.slice(1).reduce((sum,b,i)=>sum+distance(best[i],b),0);
+    const origin=best[0], destination=best.at(-1);
+    const fare= Math.round(103+km*.21)+Math.round(4*(demand(origin)+demand(destination)));
+    return {id:'med',origin,destination,km,units:2,kind:'passenger',load:'Mediterráneo',reward:Math.round(fare*1.5),path:best};
+  }
+  $('med-stops').onclick = e => { if(e.target.dataset.stop) chooseCity(e.target.dataset.stop); };
   function dispatch(id) {
-    const job = state.jobs.find(j => j.id === id);
+    const job = id === "med" ? express() : state.jobs.find(j => j.id === id);
     if (!job || state.trip) return;
-    const train = selectedTrain(), path = routesFrom(job.origin).get(job.destination)?.path;
+    const train = selectedTrain(), path = job.path || routesFrom(job.origin).get(job.destination)?.path;
     if (!path || job.units > service(train.service).capacity) return;
     state.jobs = state.jobs.filter(j => j.id !== id);
     train.busy = true;
-    state.trip = {job,trainId:train.id,path,segment:0,elapsed:0,segmentDuration:duration(path,0,train)};
-    log('Train dispatched',`${train.name} is on its way to ${name(job.destination)}.`);
+    state.trip = {job,updatedAt:Date.now(),trainId:train.id,path,segment:0,elapsed:0,segmentDuration:duration(path,0,train)};
+    log('Tren en marcha',`${train.name} is on its way to ${name(job.destination)}.`);
     render();
   }
   // Update only the travelling marker and timer between stops, so map focus is stable.
   function tick() {
     const trip = state.trip;
     if (!trip) return;
-    trip.elapsed += .1;
-    if (trip.elapsed >= trip.segmentDuration) {
+    const now = Date.now();
+    trip.elapsed += Math.max(0, now - (trip.updatedAt ?? now)) / 1000;
+    trip.updatedAt = now;
+    while (trip.elapsed >= trip.segmentDuration) {
       const train = state.trains.find(t => t.id === trip.trainId);
       trip.elapsed -= trip.segmentDuration;
       trip.segment++;
@@ -183,7 +200,7 @@
         state.delivered++;
         state.year = 1+Math.floor(state.delivered/16);
         state.trip = null;
-        log('Delivery complete',`${trip.job.load} delivered to ${name(trip.job.destination)} for ${euro(trip.job.reward)}.`);
+        log('Viaje completado',`${trip.job.load} delivered to ${name(trip.job.destination)} for ${euro(trip.job.reward)}.`);
         toast(state.logCopy);
         render();
         return;
@@ -206,11 +223,11 @@
     const t = state.trip, train = selectedTrain();
     const board = state.jobs.map(job => {
       const tooLarge = job.units > service(train.service).capacity;
-      const action = t ? 'Train in transit' : tooLarge ? 'Select a larger train' : 'Dispatch delivery';
+      const action = t ? 'En marcha' : tooLarge ? 'Elige un tren más grande' : 'Enviar tren';
       return `<article class="job">
         <div class="job-top">
           <div class="job-route">${name(job.origin)} to ${name(job.destination)}</div>
-          <span class="job-kind ${job.kind}">${job.kind==='passenger'?'Passengers':'Freight'}</span>
+          <span class="job-kind ${job.kind}">${job.kind==='passenger'?'Pasajeros':'Mercancías'}</span>
         </div>
         <div class="job-meta"><span>${job.load} · ${routesFrom(job.origin).get(job.destination).total} km</span><strong>${euro(job.reward)}</strong></div>
         ${job.bonus? `<div class="job-demand">${job.inaugural?'First service · ':''}Demand bonus included · ${euro(job.bonus)}</div>`:''}
@@ -225,7 +242,13 @@
     ).join('');
     const choice = state.trains.length>1 ? `<label class="train-choice">Train for next delivery
       <select id="train-choice">${options}</select></label>` : '';
-    return `${travel}${choice}<div class="section-label"><span>Available deliveries</span><span>${state.jobs.length} jobs</span></div>
+    const special = express();
+    const card = special && !t ? `<article class="job" style="border:2px solid #dbab19;background:#fff7d6">
+      <strong>Corredor Mediterráneo · +50 %</strong>
+      <div class="job-route">${name(special.origin)} → ${name(special.destination)}</div>
+      <div class="job-meta">2 pasajeros · ${special.km} km <strong>${euro(special.reward)}</strong></div>
+      <button class="btn gold" data-dispatch="med">Enviar tren</button></article>` : '';
+    return `${travel}${choice}${card}<div class="section-label"><span>Available deliveries</span><span>${state.jobs.length} jobs</span></div>
       ${board}<div class="tip">Pick a city on the map to preview the cheapest extension. More connections bring more passengers.</div>`;
   }
   function buildButton(action,title,price,primary=false) {
@@ -319,7 +342,7 @@
       ${fleet}<div class="section-label" style="margin-top:16px">Train shop</div>${shop}`;
   }
   const panels = {
-    jobs:['Dispatch office','Choose a delivery to earn money for your next line.',dispatchPanel],
+    jobs:['Centro de operaciones','Choose a delivery to earn money for your next line.',dispatchPanel],
     stations:['Station office','Compare cities or select a stop to plan a line.',stationPanel],
     fleet:['Train depot','Choose a train by its speed and load capacity.',fleetPanel]
   };
@@ -335,6 +358,8 @@
     renderTimer();
   }
   function render() {
+    $('med-count').textContent = med.slice(1).filter((b,i)=>linked(med[i],b)).length+'/'+(med.length-1)+' tramos';
+    $('med-stops').innerHTML = med.map(id=>`<button class="btn" data-stop="${id}" style="background:${state.owned.includes(id)?'#ffdf36':'#fff'};color:#18364a">${name(id)}</button>`).join('');
     offerJobs();
     $('cash').textContent = euro(state.cash);
     $('station-count').textContent = state.owned.length+' / '+stations.length;
@@ -355,7 +380,7 @@
     const plan = focus && !reachable.includes(focus) ? plans.get(focus) : null;
     $('build-btn').textContent = tab==='stations' ? 'Dispatch' : 'Plan a line';
     $('show-lines').checked = !state.hideCorridors;
-    $('map-note').textContent = plan ? 'Gold route to '+name(focus)+' · '+euro(plan.total)+' including stations' :
+    $('map-note').textContent = plan ? 'Ruta turquesa a '+name(focus)+' · '+euro(plan.total)+' including stations' :
       focus ? name(focus)+' · '+linkLabel(focus)+' links open · '+profiles[focus].label :
       'Select a city to see its connections and expansion cost.';
     atlas.render({...state,selectedCity:focus},plan?.path);
@@ -406,12 +431,8 @@
   };
   const modal = $('modal-backdrop');
   $('map-help').onclick = () => {
-    $('modal-copy').innerHTML = `<p>Your <b>Madrid Cercanías</b> network starts with direct lines to Segovia, Guadalajara and Toledo. Choose your first passenger trip in Dispatch.</p>
-      <p>Select a city to preview the cheapest route in gold. Build one link at a time or buy the full route. Prices include missing stations and track. To add a direct line, select a connected city and choose one of its neighbours.</p>
-      <p><b>Stars</b> mark major hubs and <b>squares</b> mark mid-sized cities. Circles mark the other provincial capitals. Hollow circles mark regional and Portuguese stops. Look under <b>Stations</b> to compare rankings.</p>
-      <p>Each open line adds 0.5 demand at both ends, up to eight lines. Higher demand brings more passengers and larger fares. High-speed trains can exceed 130 km/h only on the navy corridors.</p>
-      <p>Use <b>+</b> and drag to explore. Press <b>Fit</b> or Escape on the map to see the whole peninsula.</p>
-      <p>Buy trains in <b>Fleet</b> and select one in <b>Dispatch</b>. Each passenger or freight unit needs one slot. One delivery runs at a time.</p>`;
+    $("modal-copy").innerHTML = `<p>Tu red de <b>Cercanías Madrid</b> conecta con Segovia, Guadalajara y Toledo. En <b>Viajes</b>, elige un encargo y pulsa <b>Enviar tren</b>.</p><p>El viaje continúa aunque cierres la página. Al volver en el mismo navegador, cobrarás los viajes terminados. Solo puede circular un tren a la vez.</p><p>Selecciona una ciudad para ver en turquesa la ruta más económica. Puedes comprar un tramo o la ruta completa. Las estrellas indican los grandes centros ferroviarios y los cuadrados, las ciudades medianas.</p><p>Las nuevas líneas aumentan la demanda. En <b>Flota</b> puedes comprar trenes de mayor capacidad. Solo los corredores azul oscuro permiten superar los 130 km/h.</p>`;
+
     modal.classList.add('show');
     $('modal-close').focus();
   };
@@ -427,5 +448,7 @@
   state.selectedCity = null;
   openCercanias();
   render();
+  tick();
+  document.addEventListener('visibilitychange',tick);
   setInterval(tick,100);
 })();

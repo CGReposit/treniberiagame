@@ -248,23 +248,26 @@ function createAtlas({ stations, geography, madridCercanias, network }) {
     .corridor .line { stroke:#ad5445; stroke-width:3.6 }
     .corridor.express .rim { stroke-width:9 }
     .corridor.express .line { stroke:#243955; stroke-width:5.7 }
+    .corridor.med .rim { stroke:#534422; stroke-width:12 }
+    .corridor.med .line { stroke:#ffdc24; stroke-width:8 }
+    .track.med .rail { stroke:#ffdf29; stroke-width:6 }
     .corridor.planned .rim { stroke:#1c3e45; stroke-width:12 }
-    .corridor.planned .line { stroke:#ffda4b; stroke-width:7 }
+    .corridor.planned .line { stroke:#56eeeb; stroke-width:7 }
     .track .ties { stroke:#642e2d; stroke-width:15; stroke-linecap:butt; stroke-dasharray:3 7 }
     .track .railbed { stroke:#fff3ca; stroke-width:10 }
     .track .rail { stroke:#eb3022; stroke-width:6 }
     .track.active .rail { stroke:#ffb22b }
   `;
   function corridorMarkup() {
-    return [...network.edges.values()].sort((a,b)=>a.fast-b.fast).map(({a,b,fast}) => {
+    return [...network.edges.values()].sort((a,b)=>Number(!!a.med)-Number(!!b.med)||a.fast-b.fast).map(({a,b,fast}) => {
       const d = track(a,b).d;
-      return `<g class="corridor${fast?' express':''}" data-edge="${network.key(a,b)}">
+      return `<g class="corridor${network.edge(a,b).med?" med":""}${fast?' express':''}" data-edge="${network.key(a,b)}">
         <path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`;
     }).join('');
   }
   const trackMarkup = ([a,b]) => {
     const { d, from } = track(a,b);
-    return `<g class="track" data-pair="${[a,b].sort().join('/')}" data-from="${from}">
+    return `<g class="track${network.edge(a,b)?.med?" med":""}" data-pair="${[a,b].sort().join('/')}" data-from="${from}">
       <path d="${d}" class="ties"/><path d="${d}" class="railbed"/><path d="${d}" class="rail"/>
     </g>`;
   };

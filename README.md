@@ -88,3 +88,5 @@ The corridors take inspiration from the [Adif rail network maps](https://www.adi
 The map uses [Natural Earth](https://www.naturalearthdata.com/) public domain [country boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson) and [river lines](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_rivers_lake_centerlines.geojson) at 1:50 million scale. The game uses a mainland extract with a small adjustment at the Tagus estuary. The illustrated hills and trees are decorative.
 
 Station markers represent cities. Coordinate references include the [Instituto Geográfico Nacional](https://www.ign.es/web/resources/acercaDe/libDigPub/Anuario2027.pdf#page=162), the [Museo Nacional de Arte Romano](https://www.cultura.gob.es/mnromano/en/actividades/iconab/la-ciudad.html) for Mérida and the [Xunta de Galicia](https://oficinaeconomicagalicia.xunta.gal/es/concellos/santiago-de-compostela/) for Santiago de Compostela.
+
+For background on the rail network along Spain’s Mediterranean coast, see [Corredor Mediterráneo](https://es.wikipedia.org/wiki/Corredor_Mediterr%C3%A1neo) on Spanish Wikipedia.

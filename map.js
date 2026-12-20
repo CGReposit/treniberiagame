@@ -70,14 +70,57 @@ function createAtlas({ stations, geography, madridCercanias, network }) {
     for (let i = end; i !== undefined; i = previous[i]) route.unshift(corners[i]);
     return route;
   }
+  // Visual guides only. Keep network distances, fares and existing saves unchanged.
+  const guides = {
+    'lugo leon':[[-7.25,42.84],[-6.57,42.63],[-6.04,42.66]],
+    'ourense leon':[[-7.5,42.43],[-6.83,42.35],[-6.1,42.44]],
+    'vigo porto':[[-8.54,42.01],[-8.76,41.73],[-8.59,41.42]],
+    'porto lisboa':[[-8.57,40.86],[-8.4,40.24],[-8.62,39.46],[-9.23,39.06],[-9.22,38.84]],
+    'malaga algeciras':[[-4.7,36.64],[-5.02,36.57],[-5.27,36.45],[-5.42,36.24]],
+    'malaga granada':[[-4.36,37.01],[-4.08,37.12]],
+    'cordoba granada':[[-4.53,37.65],[-4.33,37.32],[-3.97,37.25]],
+    'cordoba malaga':[[-4.84,37.54],[-4.68,37.11]],
+    'sevilla malaga':[[-5.67,37.19],[-5.13,37.19],[-4.78,36.92]],
+    'jaen almeria':[[-3.28,37.65],[-2.81,37.41],[-2.52,37.05]],
+    'granada almeria':[[-3.13,37.14],[-2.83,37.02]],
+    'madrid jaen':[[-3.5,39.97],[-3.48,39.49],[-3.62,38.9],[-3.54,38.34]],
+    'madrid albacete':[[-3.29,39.99],[-3.05,39.66],[-2.48,39.46]],
+    'madrid caceres':[[-4.28,40.05],[-4.83,39.95],[-5.63,39.98],[-6.16,39.83]],
+    'merida ciudad-real':[[-5.8,38.88],[-5.03,38.81],[-4.4,38.85]],
+    'segovia zamora':[[-4.6,41.08],[-5.11,41.41]],
+    'avila valladolid':[[-4.65,41.04],[-4.64,41.37]],
+    'segovia valladolid':[[-4.27,41.31],[-4.55,41.5]],
+    'guadalajara soria':[[-2.98,40.89],[-2.66,41.15],[-2.52,41.5]],
+    'burgos bilbao':[[-3.54,42.68],[-3.13,42.95]],
+    'burgos logrono':[[-3.31,42.39],[-2.88,42.41]],
+    'pamplona zaragoza':[[-1.6,42.46],[-1.32,42.12],[-1.06,41.88]],
+    'logrono zaragoza':[[-1.99,42.3],[-1.59,41.94],[-1.36,41.8]],
+    'lleida barcelona':[[1.25,41.67],[1.84,41.62],[2.04,41.47]],
+    'zaragoza tarragona':[[-.32,41.29],[.38,41.2],[.86,41.18]],
+    'valencia alicante':[[-.42,39.14],[-.59,38.82],[-.57,38.57]],
+    'albacete alicante':[[-1.46,38.82],[-.94,38.51]],
+    'valencia castellon':[[-.28,39.69],[-.17,39.87]]
+  };
+  function railPath(route) {
+    // Quadratic fillets stay within each bend's triangle and cannot overshoot.
+    const fmt = p => p.map(x=>+x.toFixed(2)).join(',');
+    let d = 'M'+fmt(route[0]);
+    for (let i=1;i<route.length-1;i++) {
+      const p=route[i], left=mix(p,route[i-1],.48), right=mix(p,route[i+1],.48);
+      d+='L'+fmt(left)+'Q'+fmt(p)+' '+fmt(right);
+    }
+    return d+'L'+fmt(route.at(-1));
+  }
   function track(a,b) {
     const key = [a,b].sort().join('/');
     if (!paths.has(key)) {
       const corridor = network.edge(a,b);
-      const stops = corridor ? [positions[corridor.a], ...points(corridor.via), positions[corridor.b]] : [positions[a],positions[b]];
+      const via = corridor && (guides[corridor.a+' '+corridor.b] ||
+        guides[corridor.b+' '+corridor.a]?.slice().reverse() || corridor.via);
+      const stops = corridor ? [positions[corridor.a], ...points(via), positions[corridor.b]] : [positions[a],positions[b]];
       const route = [stops[0]];
       for (let i=1;i<stops.length;i++) route.push(...(corridor ? [stops[i]] : routing(stops[i-1],stops[i]).slice(1)));
-      paths.set(key, { from:corridor?.a || a, d:line(route) });
+      paths.set(key, { from:corridor?.a || a, d:railPath(route) });
     }
     return paths.get(key);
   }
@@ -192,14 +235,14 @@ function createAtlas({ stations, geography, madridCercanias, network }) {
       gijon:[-1,-21], oviedo:[-14,6,'end'], lugo:[0,-19],
       pontevedra:[-13,-4,'end'], vigo:[-14,13,'end'], compostela:[-14,6,'end'],
       ourense:[14,8,'start'], leon:[-17,-10,'end'], vitoria:[-17,6,'end'],
-      burgos:[-19,-7,'end'], logrono:[12,33,'start'], soria:[-17,-3,'end'],
+      burgos:[-19,-7,'end'], logrono:[-4,38,'end'], soria:[-17,-3,'end'],
       valladolid:[14,8,'start'], segovia:[15,0,'start'], avila:[-14,13,'end'],
       zamora:[-17,6,'end'], madrid:[-28,15,'end'], toledo:[-17,15,'end'],
       guadalajara:[16,1,'start'], cuenca:[16,7,'start'], teruel:[18,6,'start'],
       albacete:[18,8,'start'], huesca:[12,-18], zaragoza:[-16,25,'end'],
       lleida:[24,-22], tarragona:[18,31,'start'], barcelona:[24,10,'start'],
       cordoba:[-21,0,'end'], sevilla:[-23,-6,'end'], malaga:[22,24,'start'],
-      cadiz:[-17,7,'end'], 'ciudad-real':[22,12,'start'],
+      cadiz:[-17,7,'end'], 'ciudad-real':[-30,-14,'end'],
       merida:[12,20,'start'], caceres:[-14,-9,'end'], badajoz:[-13,-10,'end'],
       almeria:[14,13,'start'], jaen:[17,7,'start'], murcia:[13,22,'start'],
       granada:[21,5,'start'], pamplona:[19,3,'start']
